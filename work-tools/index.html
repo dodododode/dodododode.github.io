@@ -63,6 +63,16 @@ textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
 .piece .hint{font-size:13px;color:var(--mute);margin:0 0 10px}
 .paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-height:72px;font-family:"휴먼명조","Batang","바탕","Noto Serif KR",serif;overflow-x:auto}
 .paper table{border-collapse:collapse}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.lbrow{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap;margin-bottom:6px}.lbrow label{margin:0}
+.ins{display:flex;gap:6px;flex-wrap:wrap}.ins button{min-height:36px;padding:5px 10px;font-size:14px}
+#f-x{font-family:Consolas,"맑은 고딕",monospace;font-size:15px;tab-size:2;min-height:300px;white-space:pre;overflow-x:auto}
+.rules{margin:8px 0 0;padding-left:1.1em;font-size:13px;color:var(--mute);display:grid;gap:2px}.rules b{color:var(--ink)}
+.docpv{padding:28px 30px;min-height:420px}.docpv table{border-collapse:collapse}.docpv p{margin:0}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.drop{display:grid;place-items:center;text-align:center;min-height:110px;border:2px dashed var(--line);border-radius:10px;background:var(--side);color:var(--mute);font-weight:400;cursor:pointer;padding:12px;margin:0}
+.drop.on,.drop:hover{border-color:var(--blue);color:var(--blue)}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:2px solid var(--blue)}
+@media (max-width:760px){.two2,.trow{grid-template-columns:1fr}}
 .pc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 textarea.sm{min-height:110px}
 .two{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
@@ -350,37 +360,53 @@ h1,h2,h3,.paper{word-break:keep-all}
 
 
  <section id="v-form" hidden>
-  <h1>보고서 서식 조각</h1>
-  <p class="lead">제목 박스, 구간 띠, 표 같은 조각을 만들어 <b>복사</b>한 뒤 한글 문서에 <b>Ctrl+V</b> 하세요. 글꼴은 한글 보고서에 많이 쓰는 HY헤드라인M·휴먼명조로 들어가요.</p>
-  <div class="pieces">
-   <div class="piece"><div class="card"><h2>제목 박스</h2><p class="hint">보고서 맨 위 위·아래 두 줄 박스</p>
-     <label for="p-t">제목</label><input id="p-t" value="2026년 교육활동 안전관리 계획">
-     <div class="f"><label for="p-tm">부서·날짜 (오른쪽 아래, 선택)</label><input id="p-tm" value="2026. 12. 2. 학생안전부"></div></div>
-    <div><div class="paper" id="pv-t"></div><div class="pc"><button class="pri" data-pc="t">복사</button></div></div></div>
-   <div class="piece"><div class="card"><h2>구간 띠</h2><p class="hint">Ⅰ. 목적, Ⅱ. 추진 계획 같은 큰 제목</p>
-     <div class="two"><div><label for="p-bn">번호</label><select id="p-bn"></select></div><div><label for="p-b">제목</label><input id="p-b" value="추진 배경"></div></div>
-     <div class="f"><label for="p-bs">모양</label><select id="p-bs"><option value="band">파란 띠</option><option value="line">밑줄형</option><option value="box">테두리 상자</option></select></div></div>
-    <div><div class="paper" id="pv-b"></div><div class="pc"><button class="pri" data-pc="b">복사</button></div></div></div>
-   <div class="piece"><div class="card"><h2>본문 (개조식)</h2><p class="hint">줄 앞 들여쓰기로 기호가 바뀌어요. 없음 □ · 2칸 ○ · 4칸 - · 6칸 ·<br>※로 시작하면 참고 문장</p>
-     <label for="p-x">본문</label><textarea id="p-x" class="sm">학교 교육활동 중 안전사고 예방 체계 구축
+  <h1>보고서 한글 파일 만들기</h1>
+  <p class="lead">작년 문서를 올리고 새 제목만 적으면, 양식은 그대로 두고 제목·연도·요일을 바꾼 새 초안(.hwpx)을 만들어 드려요. 예전 문서가 없으면 제목만으로 틀과 예시 내용을 채워 드려요.</p>
+  <div class="seg" role="group" aria-label="만드는 방식" style="margin-bottom:16px"><button type="button" data-fm="old" aria-pressed="true">예전 문서로 만들기</button><button type="button" data-fm="new" aria-pressed="false">새로 쓰기</button></div>
+  <div class="tool" id="fm-old">
+   <div class="card">
+    <label for="o-file">예전 문서 (.hwpx)</label>
+    <label class="drop" id="o-drop"><input type="file" id="o-file" accept=".hwpx,.hwp"><span id="o-fname">여기를 눌러 파일을 고르거나 끌어다 놓으세요</span></label>
+    <div id="o-form" hidden>
+     <div class="f"><label for="o-old">원래 제목 (찾은 것)</label><input id="o-old"></div>
+     <div class="f"><label for="o-new">새 제목</label><input id="o-new" placeholder="예: 2026년 교육활동 안전관리 계획"></div>
+     <div class="two2 f"><div><label for="o-from">원래 연도</label><input id="o-from" inputmode="numeric"></div><div><label for="o-to">바꿀 연도</label><input id="o-to" inputmode="numeric"></div></div>
+     <div class="f"><label class="lb"><input type="checkbox" id="o-wd" checked style="width:auto;min-height:0;margin-right:6px">날짜 옆 요일도 새 연도에 맞게 고치기</label>
+      <label class="lb"><input type="checkbox" id="o-ref" checked style="width:auto;min-height:0;margin-right:6px">'관련:' 근거 문서 줄의 연도는 그대로 두기</label></div>
+     <div class="pc"><button class="pri" id="o-dl">새 초안 받기 (.hwpx)</button></div>
+    </div>
+    <p class="note">파일은 이 컴퓨터 브라우저 안에서만 열고 고쳐요. 인터넷으로 보내지 않아요.</p>
+   </div>
+   <div class="res" aria-live="polite" id="o-res"><div class="out"><span class="k">이렇게 쓰세요</span><span>① 작년 같은 문서(.hwpx)를 올려요<br>② 새 제목과 연도를 확인해요<br>③ <b>새 초안 받기</b>를 눌러 한글에서 열고, 바뀐 내용만 고쳐 쓰면 돼요</span></div>
+    <p class="note">.hwp 파일은 한글에서 <b>다른 이름으로 저장 → 파일 형식 'HWPX'</b>로 저장한 뒤 올려 주세요. 표·그림·글꼴 같은 양식은 원래 문서 그대로 남아요.</p></div>
+  </div>
+  <div class="tool" id="fm-new" hidden>
+   <div class="card">
+    <label for="f-t">제목</label><div class="trow"><input id="f-t" value="2026년 교육활동 안전관리 계획"><button type="button" id="f-tpl">제목으로 틀 채우기</button></div><p class="note" style="margin:6px 0 0">제목에 맞는 목차와 예시 문장을 본문에 채워요. (계획·교육·점검·캠페인·회의·결과 보고)</p>
+    <div class="two2 f"><div><label for="f-m">부서·날짜 (선택)</label><input id="f-m" value="2026. 12. 2. 학생안전부"></div>
+     <div><label for="f-bs">큰 제목 모양</label><select id="f-bs"><option value="band">Ⅰ 두 칸 띠</option><option value="dark">진한 띠 (흰 글씨)</option><option value="line">밑줄형</option><option value="plain">글자만</option></select></div></div>
+    <div class="f"><div class="lbrow"><label for="f-x">본문</label><span class="ins"><button type="button" data-ins="band">+ 큰 제목</button><button type="button" data-ins="table">+ 표</button><button type="button" data-ins="note">+ ※ 참고</button></span></div>
+    <textarea id="f-x" rows="14" spellcheck="false">◇ 교육활동 중 안전사고 예방 체계 확립
+◇ 교직원 안전 의식 제고
+# 추진 배경
+학교 교육활동 중 안전사고 예방 체계 구축
   현장체험학습 사전 답사 및 안전교육 의무화
     인솔교사 1인당 학생 20명 이내
+※ 「학교안전사고 예방 및 보상에 관한 법률」 제8조
+# 추진 계획
 교직원 안전 연수 연 2회 실시
-※ 「학교안전사고 예방 및 보상에 관한 법률」 제8조</textarea></div>
-    <div><div class="paper" id="pv-x"></div><div class="pc"><button class="pri" data-pc="x">복사</button></div></div></div>
-   <div class="piece"><div class="card"><h2>표</h2><p class="hint">한 줄에 한 행, 칸은 | 로 나눠요. 첫 줄은 머리글(색칠)이에요. 엑셀에서 복사해 붙여도 돼요.</p>
-     <label for="p-tb">표 내용</label><textarea id="p-tb" class="sm">구분 | 일시 | 대상 | 비고
-1차 연수 | 2026. 3. 15. | 전 교직원 | 대면
-2차 연수 | 2026. 9. 10. | 전 교직원 | 온라인
-합계 | | 2회 |</textarea>
-     <div class="f"><label class="lb"><input type="checkbox" id="p-tbs" checked style="width:auto;min-height:0;margin-right:6px">숫자 칸 합계 행 자동 계산 (마지막 행이 '합계'일 때)</label></div></div>
-    <div><div class="paper" id="pv-tb"></div><div class="pc"><button class="pri" data-pc="tb">복사</button></div></div></div>
-   <div class="piece"><div class="card"><h2>붙임 · 끝</h2><p class="hint">한 줄에 붙임 하나. 번호·"1부."·끝 표시는 저절로 붙어요.</p>
-     <label for="p-at">붙임 목록</label><textarea id="p-at" class="sm">안전관리 계획서
+구분 | 일시 | 대상 | 인원
+1차 연수 | 2026. 3. 15. | 전 교직원 | 45명
+2차 연수 | 2026. 9. 10. | 전 교직원 | 40명
+합계 | | |</textarea>
+    <ul class="rules"><li><b>#</b>으로 시작하면 큰 제목 (Ⅰ, Ⅱ… 번호는 저절로)</li><li>줄 앞 칸 띄우기로 기호가 바뀌어요: 없음 □ · 2칸 ○ · 4칸 - · 6칸 · (Tab 키로 들여쓰기, Shift+Tab 내어쓰기)</li><li><b>|</b>로 칸을 나누면 표, 첫 줄은 머리글. 엑셀에서 복사해 붙여도 돼요. 마지막 줄이 '합계'면 숫자를 더해요</li><li><b>※</b>로 시작하면 참고 문장</li><li><b>◇</b>로 시작하는 줄은 맨 위 요약 상자(목적)로 묶여요</li></ul></div>
+    <div class="f"><label for="f-at">붙임 (한 줄에 하나, 없으면 비워 두세요)</label><textarea id="f-at" class="sm" rows="3">안전관리 계획서
 연수 참석자 명단</textarea></div>
-    <div><div class="paper" id="pv-at"></div><div class="pc"><button class="pri" data-pc="at">복사</button></div></div></div>
+    <div class="pc"><button class="pri" id="f-dl">한글 파일 받기 (.hwpx)</button><button type="button" id="f-reset">예시로 되돌리기</button></div>
+    <p class="note">글은 이 컴퓨터 브라우저에만 저장돼요. 인터넷으로 보내지 않아요. 한글 2014 이후 버전에서 열려요. 여백·글꼴·표 모양은 실제 기관 보고서 양식을 참고했어요.</p>
+   </div>
+   <div><div class="paper docpv" id="f-pv" aria-label="미리보기"></div><p class="note">미리보기는 대략적인 모양이에요. 글꼴은 휴먼명조·HY헤드라인M·함초롬돋움으로 들어가요.</p></div>
   </div>
-  <p class="note" style="margin-top:14px">한글에 붙였을 때 모양이 다르게 나오면 알려 주세요. 기관별 양식(제목 박스, 띠 모양)도 계속 추가할 예정이에요.</p>
  </section>
  <section id="v-count" hidden>
   <h1>글자 수 세기</h1>
@@ -671,38 +697,439 @@ rVat();rFee();rTrip();rOtRows();rRate();rCount();
 $('#cal').innerHTML=Array.from({length:35},(_,i)=>{const x=104+(i%7)*28,y=44+Math.floor(i/7)*36;const ev=[2,3,9,16,23][[2,3,9,16,23].indexOf(i)]!==undefined;return `<rect x="${x}" y="${y}" width="26" height="34" rx="3" fill="var(--side)"/>${ev?`<rect x="${x+2}" y="${y+18}" width="22" height="6" rx="2" fill="${i===3?'#fbe1df':'#dbe7fb'}"/>`:''}`}).join('');
 
 
-/* ===== 보고서 서식 조각 ===== */
-const HF="font-family:'HY헤드라인M','맑은 고딕',sans-serif;",BF="font-family:'휴먼명조','바탕',serif;",NAVY='#1f3a68';
-const ROMAN='ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ';$('#p-bn').innerHTML=[...ROMAN].map((r,i)=>`<option value="${r}"${i===0?' selected':''}>${r}</option>`).join('');
-const PC={
- t(){const t=esc($('#p-t').value.trim()),m=esc($('#p-tm').value.trim());return `<table width="100%" cellspacing="0" cellpadding="10" style="border-collapse:collapse;border-top:3px double ${NAVY};border-bottom:3px double ${NAVY}"><tr><td align="center" style="${HF}font-size:20pt;font-weight:bold;color:#111">${t||'제목'}</td></tr></table>`+(m?`<p align="right" style="${BF}font-size:12pt;margin:4px 0 0">${m}</p>`:'')},
- b(){const n=$('#p-bn').value,t=esc($('#p-b').value.trim()||'제목'),st=$('#p-bs').value;
-  if(st==='line')return `<p style="${HF}font-size:16pt;font-weight:bold;border-bottom:2px solid ${NAVY};padding-bottom:3px;margin:0">${n}. ${t}</p>`;
-  if(st==='box')return `<table width="100%" cellspacing="0" cellpadding="6" style="border-collapse:collapse"><tr><td style="border:1.5px solid ${NAVY};${HF}font-size:16pt;font-weight:bold">${n}. ${t}</td></tr></table>`;
-  return `<table width="100%" cellspacing="0" cellpadding="6" style="border-collapse:collapse;border:1px solid ${NAVY}"><tr><td width="44" align="center" bgcolor="${NAVY}" style="background:${NAVY};color:#fff;${HF}font-size:16pt;font-weight:bold">${n}</td><td bgcolor="#e4ebf5" style="background:#e4ebf5;${HF}font-size:16pt;font-weight:bold;color:#111">&nbsp;${t}</td></tr></table>`},
- x(){const S=['□','○','-','·'];return $('#p-x').value.replace(/\t/g,'  ').split('\n').filter(l=>l.trim()).map(l=>{const s=l.trim();
-  if(s.startsWith('※'))return `<p style="${BF}font-size:12pt;margin:2px 0 2px 30pt">${esc(s)}</p>`;
-  const lv=Math.min(3,Math.floor((l.length-l.trimStart().length)/2));const body=s.replace(/^(□|○|ㅇ|◦|-|·|▪|■)\s*/,'');
-  return `<p style="${BF}font-size:${lv>=2?14:15}pt;margin:3px 0 3px ${lv*15}pt;line-height:160%">${S[lv]} ${esc(body)}</p>`}).join('')},
- tb(){let rows=$('#p-tb').value.split('\n').filter(l=>l.trim()).map(l=>l.includes('\t')?l.split('\t'):l.replace(/^\||\|$/g,'').split('|')).map(r=>r.map(c=>c.trim()));
-  if(!rows.length)return '';const n=Math.max(...rows.map(r=>r.length));rows=rows.map(r=>[...r,...Array(n-r.length).fill('')]);
-  const last=rows[rows.length-1];if($('#p-tbs').checked&&rows.length>2&&/^(합계|계|총계)$/.test(last[0])){for(let j=1;j<n;j++){const nums=rows.slice(1,-1).map(r=>r[j].replace(/[,원명건회개]/g,'')).filter(v=>v!=='');
-   if(nums.length&&nums.every(v=>/^-?\d+(\.\d+)?$/.test(v))){const sum=nums.reduce((a,v)=>a+Number(v),0);const unit=(rows[1][j].match(/[원명건회개]$/)||[''])[0];last[j]=sum.toLocaleString('ko-KR')+unit}}}
-  return `<table width="100%" cellspacing="0" cellpadding="5" style="border-collapse:collapse">`+rows.map((r,i)=>'<tr>'+r.map((c,j)=>{const head=i===0,sum=i===rows.length-1&&/^(합계|계|총계)$/.test(r[0]);
-   return `<td align="${head||j===0||sum?'center':'left'}"${head||sum?' bgcolor="#e4ebf5"':''} style="border:1px solid #444;${head||sum?'background:#e4ebf5;font-weight:bold;':''}${BF}font-size:12pt;padding:4px 6px">${esc(c)||'&nbsp;'}</td>`}).join('')+'</tr>').join('')+'</table>'},
- at(){const L=$('#p-at').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length)return `<p style="${BF}font-size:15pt">끝.</p>`;
-  const one=L.length===1,lines=L.map((t,i)=>{const name=t.replace(/\s*\d+부\.?$/,'').replace(/\.$/,'');return (one?'':`${i+1}. `)+name+' 1부.'});
-  return lines.map((t,i)=>`<p style="${BF}font-size:15pt;margin:0">${i===0?'붙임&nbsp;&nbsp;':'<span style="color:transparent">붙임</span>&nbsp;&nbsp;'}${esc(t)}${i===lines.length-1?'&nbsp;&nbsp;끝.':''}</p>`).join('')}
-};
-const PCtext={t:()=>$('#p-t').value+($('#p-tm').value?'\n'+$('#p-tm').value:''),b:()=>`${$('#p-bn').value}. ${$('#p-b').value}`,x:()=>$('#p-x').value,tb:()=>$('#p-tb').value,at:()=>$('#p-at').value};
-function rForm(){for(const k in PC)$('#pv-'+k).innerHTML=PC[k]()}
-['p-t','p-tm','p-bn','p-b','p-bs','p-x','p-tb','p-tbs','p-at'].forEach(id=>{$('#'+id).addEventListener('input',rForm);$('#'+id).addEventListener('change',rForm)});
-document.querySelectorAll('[data-pc]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.pc,html=`<html><body>${PC[k]()}</body></html>`,plain=PCtext[k]();
- const done=()=>toast('복사했어요. 한글에서 Ctrl+V 하세요'),fail=()=>navigator.clipboard.writeText(plain).then(()=>toast('글자만 복사됐어요 (이 브라우저는 서식 복사를 막아요)'),()=>toast('복사가 막혀 있어요'));
- try{navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]).then(done,fail)}catch(e){fail()}}));
-rForm();
+/* ===== 한글 파일(.hwpx) 만들기: 서버 없이 브라우저에서 ===== */
+const HWPX=(()=>{
+const NS='xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hp10="http://www.hancom.co.kr/hwpml/2016/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" xmlns:hhs="http://www.hancom.co.kr/hwpml/2011/history" xmlns:hm="http://www.hancom.co.kr/hwpml/2011/master-page" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf/" xmlns:ooxmlchart="http://www.hancom.co.kr/hwpml/2016/ooxmlchart" xmlns:hwpunitchar="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0"';
+const XH='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>';
+const x=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NAVY='#1C3D62',LIGHT='#DFE6F7',W=48190; // 본문 폭 (A4, 좌우 20mm: 예시 공문 기준)
+/* 글꼴: 0 휴먼명조, 1 HY헤드라인M, 2 맑은 고딕, 3 함초롬돋움 */
+const FONTS=['휴먼명조','HY헤드라인M','맑은 고딕','함초롬돋움'];
+const LANGS=['HANGUL','LATIN','HANJA','JAPANESE','OTHER','SYMBOL','USER'];
+const L7=v=>`hangul="${v}" latin="${v}" hanja="${v}" japanese="${v}" other="${v}" symbol="${v}" user="${v}"`;
+/* 글자 모양: [크기pt, 글꼴, 색, 굵게, 자간] */
+const CH=[[10,0],[20,1],[16,1],[16,1,'#FFFFFF'],[16,1],[15,0,,,-2],[15,0,,,-2],[14,0,,,-2],[12,2,,,-2],[12,3],[12,3,,1],[13,0],[15,0,,,-2],[15,3,,,-2],[15,2,'#FFFFFF',1],[17,1]];
+const C={base:0,title:1,band:2,bandNo:3,lv:[4,5,6,7],note:8,cell:9,head:10,meta:11,att:12,box:13,dark:14,plain:15};
+// 4 □ HY헤드라인M 16, 5 ○ 휴먼명조 15, 6 - 휴먼명조 15, 7 · 휴먼명조 14, 8 ※ 맑은 고딕 12, 9·10 표 함초롬돋움 12, 13 요약 상자, 14 진한 띠(흰 글씨), 15 글자형 큰 제목
+const charPr=([pt,f,col='#000000',bold,sp=0],i)=>`<hh:charPr id="${i}" height="${pt*100}" textColor="${col}" shadeColor="none" useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="2"><hh:fontRef ${L7(f)}/><hh:ratio ${L7(100)}/><hh:spacing ${L7(sp)}/><hh:relSz ${L7(100)}/><hh:offset ${L7(0)}/>${bold?'<hh:bold/>':''}<hh:underline type="NONE" shape="SOLID" color="#000000"/><hh:strikeout shape="NONE" color="#000000"/><hh:outline type="NONE"/><hh:shadow type="NONE" color="#C0C0C0" offsetX="10" offsetY="10"/></hh:charPr>`;
+/* 문단 모양: [정렬, 왼쪽, 첫줄(음수=내어쓰기), 위, 아래, 줄간격%] (HWPUNIT, 1pt=100) */
+const PA=[['JUSTIFY',0,0,0,0,160],['CENTER',0,0,0,0,140],['RIGHT',0,0,400,0,160],['LEFT',0,0,0,0,130],
+ ['JUSTIFY',2100,-2100,1200,0,160],['JUSTIFY',3600,-2000,500,0,160],['JUSTIFY',4100,-1300,200,0,160],['JUSTIFY',5000,-1100,100,0,160],
+ ['JUSTIFY',4900,-1400,200,0,160],['CENTER',0,0,0,0,130],['LEFT',0,0,0,0,130],['JUSTIFY',4500,-4500,800,0,160],['LEFT',0,0,1600,300,130],['LEFT',0,0,400,200,130],['JUSTIFY',4500,0,0,0,160],
+ ['JUSTIFY',2000,-2000,0,0,150],['LEFT',0,0,600,200,130]];
+// 0 기본, 1 가운데, 2 오른쪽(부서·날짜), 3 띠 칸, 4 □, 5 ○, 6 -, 7 ·, 8 ※, 9 표 가운데, 10 표 왼쪽, 11 붙임, 12 띠를 담는 문단, 13 표를 담는 문단, 14 붙임 둘째 줄부터, 15 요약 상자 줄, 16 요약 상자를 담는 문단
+const P={base:0,center:1,right:2,cellL:3,lv:[4,5,6,7],note:8,tc:9,tl:10,att:11,att2:14,band:12,tbl:13,boxL:15,box:16};
+const paraPr=([al,left,ind,prev,next,ls],i)=>{const m=k=>`<hh:margin><hc:intent value="${ind*k}" unit="HWPUNIT"/><hc:left value="${left*k}" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/><hc:prev value="${prev*k}" unit="HWPUNIT"/><hc:next value="${next*k}" unit="HWPUNIT"/></hh:margin><hh:lineSpacing type="PERCENT" value="${ls}" unit="HWPUNIT"/>`;
+ return `<hh:paraPr id="${i}" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="1" suppressLineNumbers="0" checked="0" textDir="LTR"><hh:align horizontal="${al}" vertical="BASELINE"/><hh:heading type="NONE" idRef="0" level="0"/><hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="KEEP_WORD" widowOrphan="0" keepWithNext="0" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/><hh:autoSpacing eAsianEng="0" eAsianNum="0"/><hp:switch><hp:case hp:required-namespace="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar">${m(1)}</hp:case><hp:default>${m(2)}</hp:default></hp:switch><hh:border borderFillIDRef="2" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" connect="0" ignoreMargin="0"/></hh:paraPr>`};
+/* 테두리·배경: id는 1부터. 각 변 [종류, 굵기, 색] */
+const N=['NONE','0.1 mm','#000000'],S=(w='0.12 mm',c='#000000')=>['SOLID',w,c];
+const BF=[
+ [N,N,N,N],[N,N,N,N,'none'],                                    // 1 없음, 2 없음(글자용)
+ [N,N,S('0.5 mm',NAVY),S('0.5 mm',NAVY),LIGHT],                  // 3 제목 박스(위·아래 굵은 선, 연한 바탕)
+ [S('0.12 mm',NAVY),S('0.12 mm',NAVY),S('0.12 mm',NAVY),S('0.12 mm',NAVY),NAVY],  // 4 띠 번호 칸
+ [S('0.12 mm',NAVY),S('0.12 mm',NAVY),S('0.12 mm',NAVY),S('0.12 mm',NAVY),LIGHT], // 5 띠 제목 칸
+ [N,N,N,N,NAVY],                                                 // 6 진한 띠
+ [S('0.12 mm','#7F8FA6'),S('0.12 mm','#7F8FA6'),S('0.12 mm','#7F8FA6'),S('0.12 mm','#7F8FA6'),'#EEF3FA'], // 7 요약 상자(◇)
+ [N,N,N,N],                                                      // 8 (빈칸)
+ [N,N,N,S('0.5 mm',NAVY)]];                                      // 9 밑줄형
+/* 표 칸: 바깥 테두리 0.4mm, 안쪽 0.12mm (예시 공문 표 모양). id = 10 + (머리글?16:0) + 위치 */
+const TB=10;for(let hd=0;hd<2;hd++)for(let m=0;m<16;m++)BF.push([S(m&1?'0.4 mm':'0.12 mm'),S(m&2?'0.4 mm':'0.12 mm'),S(m&4?'0.4 mm':'0.12 mm'),S(m&8?'0.4 mm':'0.12 mm'),hd?'#E5ECF6':undefined]);
+const cellBF=(hd,ri,ci,R,Cn)=>TB+(hd?16:0)+(ci===0?1:0)+(ci===Cn-1?2:0)+(ri===0?4:0)+(ri===R-1?8:0);
+const line=(n,[t,w,c])=>`<hh:${n} type="${t}" width="${w}" color="${c}"/>`;
+const borderFill=([l,r,t,b,fill],i)=>`<hh:borderFill id="${i+1}" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0"><hh:slash type="NONE" Crooked="0" isCounter="0"/><hh:backSlash type="NONE" Crooked="0" isCounter="0"/>${line('leftBorder',l)}${line('rightBorder',r)}${line('topBorder',t)}${line('bottomBorder',b)}<hh:diagonal type="SOLID" width="0.1 mm" color="#000000"/>${fill?`<hc:fillBrush><hc:winBrush faceColor="${fill}" hatchColor="#999999" alpha="0"/></hc:fillBrush>`:''}</hh:borderFill>`;
+const header=()=>XH+`<hh:head ${NS} version="1.5" secCnt="1"><hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:refList>`+
+ `<hh:fontfaces itemCnt="7">${LANGS.map(l=>`<hh:fontface lang="${l}" fontCnt="${FONTS.length}">${FONTS.map((f,i)=>`<hh:font id="${i}" face="${f}" type="TTF" isEmbedded="0"><hh:typeInfo familyType="${i===0?'FCAT_OLDSTYLE':'FCAT_GOTHIC'}" weight="6" proportion="4" contrast="0" strokeVariation="1" armStyle="1" letterform="1" midline="1" xHeight="1"/></hh:font>`).join('')}</hh:fontface>`).join('')}</hh:fontfaces>`+
+ `<hh:borderFills itemCnt="${BF.length}">${BF.map(borderFill).join('')}</hh:borderFills>`+
+ `<hh:charProperties itemCnt="${CH.length}">${CH.map(charPr).join('')}</hh:charProperties>`+
+ `<hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties>`+
+ `<hh:paraProperties itemCnt="${PA.length}">${PA.map(paraPr).join('')}</hh:paraProperties>`+
+ `<hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Normal" paraPrIDRef="0" charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles>`+
+ `</hh:refList><hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/></hh:compatibleDocument><hh:docOption><hh:linkinfo path="" pageInherit="0" footnoteInherit="0"/></hh:docOption><hh:trackchageConfig flags="56"/></hh:head>`;
+
+/* 본문 */
+let pid=0,oid=0;
+const run=(c,t)=>`<hp:run charPrIDRef="${c}"><hp:t>${x(t)}</hp:t></hp:run>`;
+const para=(p,inner)=>`<hp:p id="${pid++}" paraPrIDRef="${p}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">${inner}</hp:p>`;
+/* rows: [[{t,c,p,bf}]], widths: 각 열 폭 */
+function table(rows,widths,heights,{head=0}={}){
+ const H=heights.reduce((a,b)=>a+b,0),Wt=widths.reduce((a,b)=>a+b,0);
+ return `<hp:tbl id="${1000+oid++}" zOrder="${oid}" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="${head?1:0}" rowCnt="${rows.length}" colCnt="${widths.length}" cellSpacing="0" borderFillIDRef="1" noAdjust="0">`+
+ `<hp:sz width="${Wt}" widthRelTo="ABSOLUTE" height="${H}" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>`+
+ `<hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="510" right="510" top="141" bottom="141"/>`+
+ rows.map((r,ri)=>'<hp:tr>'+r.map((c,ci)=>`<hp:tc name="" header="${ri<head?1:0}" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="${c.bf}"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">`+
+  String(c.t).split('\n').map(t=>para(c.p,run(c.c,t))).join('')+
+  `</hp:subList><hp:cellAddr colAddr="${ci}" rowAddr="${ri}"/><hp:cellSpan colSpan="1" rowSpan="1"/><hp:cellSz width="${widths[ci]}" height="${heights[ri]}"/><hp:cellMargin left="510" right="510" top="141" bottom="141"/></hp:tc>`).join('')+'</hp:tr>').join('')+
+ `</hp:tbl>`}
+const tblPara=(p,tbl)=>para(p,`<hp:run charPrIDRef="0">${tbl}</hp:run>`);
+const SEC=`<hp:run charPrIDRef="0"><hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0"><hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/><hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/><hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/><hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/><hp:pagePr landscape="WIDELY" width="59528" height="84186" gutterType="LEFT_ONLY"><hp:margin header="4251" footer="2834" gutter="0" left="5669" right="5669" top="2834" bottom="4251"/></hp:pagePr><hp:footNotePr><hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/><hp:noteLine length="-1" type="SOLID" width="0.12 mm" color="#000000"/><hp:noteSpacing betweenNotes="283" belowLine="567" aboveLine="850"/><hp:numbering type="CONTINUOUS" newNum="1"/><hp:placement place="EACH_COLUMN" beneathText="0"/></hp:footNotePr><hp:endNotePr><hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/><hp:noteLine length="14692344" type="SOLID" width="0.12 mm" color="#000000"/><hp:noteSpacing betweenNotes="0" belowLine="567" aboveLine="850"/><hp:numbering type="CONTINUOUS" newNum="1"/><hp:placement place="END_OF_DOCUMENT" beneathText="0"/></hp:endNotePr>`+
+ ['BOTH','EVEN','ODD'].map(t=>`<hp:pageBorderFill type="${t}" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>`).join('')+
+ `</hp:secPr><hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl></hp:run>`;
+
+/* 표 열 폭: 글자 수에 맞춰 나누기 */
+function colWidths(rows){const n=rows[0].length,len=s=>[...String(s)].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?2:1),0);
+ const w=Array.from({length:n},(_,j)=>Math.min(30,Math.max(6,...rows.map(r=>len(r[j]||'')))));const sum=w.reduce((a,b)=>a+b,0);
+ const out=w.map(v=>Math.floor(W*v/sum));out[n-1]+=W-out.reduce((a,b)=>a+b,0);return out}
+
+function section(doc){
+ pid=0;oid=0;let body='';
+ // 제목 박스
+ const titleTbl=table([[{t:doc.title||'제목',c:C.title,p:P.center,bf:3}]],[W],[5000]);
+ body+=para(P.base,SEC+`<hp:run charPrIDRef="0">${titleTbl}</hp:run>`);
+ if(doc.meta)body+=para(P.right,run(C.meta,doc.meta));
+ const bs=doc.bandStyle||'band';
+ doc.blocks.forEach((b,i)=>{
+  if(b.type==='band'){
+   if(bs==='plain'){body+=para(P.band,run(C.plain,`${b.n}. ${b.text}`));return}
+   let t;
+   if(bs==='line')t=table([[{t:`${b.n}. ${b.text}`,c:C.band,p:P.cellL,bf:9}]],[W],[2400]);
+   else if(bs==='dark')t=table([[{t:` ${b.i}. ${b.text}`,c:C.dark,p:P.cellL,bf:6}]],[W],[2600]);
+   else t=table([[{t:b.n,c:C.bandNo,p:P.center,bf:4},{t:b.text,c:C.band,p:P.cellL,bf:5}]],[2600,W-2600],[2400]);
+   body+=tblPara(P.band,t);
+  }else if(b.type==='item'){body+=para(P.lv[b.lv],run(C.lv[b.lv],`${'□○-·'[b.lv]} ${b.text}`))}
+  else if(b.type==='note'){body+=para(P.note,run(C.note,b.text))}
+  else if(b.type==='box'){body+=tblPara(P.box,table([[{t:b.items.map(t=>'◇ '+t).join('\n'),c:C.box,p:P.boxL,bf:7}]],[W],[Math.max(2400,b.items.length*1600+800)]))}
+  else if(b.type==='table'){
+   const R=b.rows,last=R.length-1,isSum=r=>/^(합계|계|총계|소계)$/.test((r[0]||'').trim()),Cn=R[0].length;
+   const cells=R.map((r,ri)=>r.map((t,ci)=>{const hd=ri===0||(ri===last&&isSum(r)&&R.length>2);return{t,c:hd?C.head:C.cell,p:hd||ci===0||/^[\d,.\s%△-]+[원명건회개%]?$/.test(t)||t.length<=8?P.tc:P.tl,bf:cellBF(hd,ri,ci,R.length,Cn)}}));
+   body+=tblPara(P.tbl,table(cells,colWidths(R),R.map(()=>1800),{head:1}));
+  }
+ });
+ // 붙임 · 끝.
+ const A=doc.attach||[];
+ if(A.length){const one=A.length===1;A.forEach((t,i)=>{const name=t.replace(/\s*\d+\s*부\.?$/,'').replace(/\.$/,'');
+   const s=(i===0?'붙임  ':'')+(one?'':`${i+1}. `)+name+' 1부.'+(i===A.length-1?'  끝.':'');
+   body+=para(i===0?P.att:P.att2,run(C.att,s))});
+ }else if(doc.end!==false){const lb=doc.blocks[doc.blocks.length-1];
+  if(lb&&(lb.type==='item'||lb.type==='note')){const k=body.lastIndexOf('</hp:t>');body=body.slice(0,k)+'  끝.'+body.slice(k)}
+  else body+=para(P.base,run(C.att,'끝.'))}
+ return XH+`<hs:sec ${NS}>${body}</hs:sec>`}
+
+/* 저장(무압축) ZIP */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ const d=new Date(),dt=((d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate()),tm=(d.getHours()<<11|d.getMinutes()<<5|(d.getSeconds()>>1));
+ for(const[name,str]of files){const nm=enc.encode(name),data=typeof str==='string'?enc.encode(str):str,crc=crc32(data);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);
+  h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);
+  c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  parts.push(new Uint8Array(h.buffer),nm,data);cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+data.length}
+ const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ const all=[...parts,...cen,new Uint8Array(e.buffer)],out=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let p=0;for(const a of all){out.set(a,p);p+=a.length}return out}
+
+function build(doc){
+ const now=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+ const prv=[doc.title,doc.meta,...doc.blocks.map(b=>b.type==='band'?`${b.n}. ${b.text}`:b.type==='table'?b.rows.map(r=>r.join(' | ')).join('\r\n'):b.text)].filter(Boolean).join('\r\n').slice(0,1000);
+ return zip([
+  ['mimetype','application/hwp+zip'],
+  ['version.xml',XH+'<hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="1" buildNumber="0" os="1" xmlVersion="1.5" application="Hancom Office Hangul" appVersion="12, 0, 0, 0 WIN32LEWindows_10"/>'],
+  ['Contents/header.xml',header()],
+  ['Contents/section0.xml',section(doc)],
+  ['Preview/PrvText.txt',prv],
+  ['settings.xml',XH+'<ha:HWPApplicationSetting xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0"><ha:CaretPosition listIDRef="0" paraIDRef="0" pos="0"/></ha:HWPApplicationSetting>'],
+  ['META-INF/container.rdf',XH+'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about=""><ns0:hasPart xmlns:ns0="http://www.hancom.co.kr/hwpml/2016/meta/pkg#" rdf:resource="Contents/header.xml"/></rdf:Description><rdf:Description rdf:about="Contents/header.xml"><rdf:type rdf:resource="http://www.hancom.co.kr/hwpml/2016/meta/pkg#HeaderFile"/></rdf:Description><rdf:Description rdf:about=""><ns0:hasPart xmlns:ns0="http://www.hancom.co.kr/hwpml/2016/meta/pkg#" rdf:resource="Contents/section0.xml"/></rdf:Description><rdf:Description rdf:about="Contents/section0.xml"><rdf:type rdf:resource="http://www.hancom.co.kr/hwpml/2016/meta/pkg#SectionFile"/></rdf:Description><rdf:Description rdf:about=""><rdf:type rdf:resource="http://www.hancom.co.kr/hwpml/2016/meta/pkg#Document"/></rdf:Description></rdf:RDF>'],
+  ['Contents/content.hpf',XH+`<opf:package ${NS} version="" unique-identifier="" id=""><opf:metadata><opf:title>${x(doc.title||'')}</opf:title><opf:language>ko</opf:language><opf:meta name="creator" content="text">업무 도구 모음</opf:meta><opf:meta name="subject" content="text"/><opf:meta name="description" content="text"/><opf:meta name="lastsaveby" content="text">업무 도구 모음</opf:meta><opf:meta name="CreatedDate" content="text">${now}</opf:meta><opf:meta name="ModifiedDate" content="text">${now}</opf:meta><opf:meta name="keyword" content="text"/></opf:metadata><opf:manifest><opf:item id="header" href="Contents/header.xml" media-type="application/xml"/><opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/><opf:item id="settings" href="settings.xml" media-type="application/xml"/></opf:manifest><opf:spine><opf:itemref idref="header" linear="yes"/><opf:itemref idref="section0" linear="yes"/></opf:spine></opf:package>`],
+  ['META-INF/container.xml',XH+'<ocf:container xmlns:ocf="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf"><ocf:rootfiles><ocf:rootfile full-path="Contents/content.hpf" media-type="application/hwpml-package+xml"/><ocf:rootfile full-path="Preview/PrvText.txt" media-type="text/plain"/><ocf:rootfile full-path="META-INF/container.rdf" media-type="application/rdf+xml"/></ocf:rootfiles></ocf:container>'],
+  ['META-INF/manifest.xml',XH+'<odf:manifest xmlns:odf="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"/>']
+ ])}
+
+/* 입력 글 → 블록. # 큰 제목, 들여쓰기 □○-·, ※ 참고, | 또는 탭이 든 줄은 표 */
+const ROMAN=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ','Ⅹ'];
+function parse(text){const out=[];let bn=0,tb=null,bx=null;
+ for(const raw of text.replace(/\r/g,'').split('\n')){
+  const lead=raw.match(/^[ \t　]*/)[0],s=raw.trim();
+  const isRow=s&&(s.includes('|')||/\S\t/.test(raw.slice(lead.length)));
+  if(isRow){const cells=(s.includes('\t')&&!s.includes('|')?raw.slice(lead.length).split('\t'):s.replace(/^\||\|$/g,'').split('|')).map(c=>c.trim());
+   if(!tb){tb={type:'table',rows:[]};out.push(tb)}tb.rows.push(cells);continue}
+  tb=null;if(!s){bx=null;continue}
+  let m;
+  if((m=s.match(/^(?:#+|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ][.．]|[IVX]+\.)\s*(.*)$/))){out.push({type:'band',n:ROMAN[bn]||String(bn+1),i:++bn,text:m[1]||'제목'});bx=null;continue}
+  if((m=s.match(/^[◇◆]\s*(.*)$/))){if(!bx){bx={type:'box',items:[]};out.push(bx)}bx.items.push(m[1]);continue}
+  bx=null;
+  if(s.startsWith('※')){out.push({type:'note',text:s});continue}
+  const w=lead.replace(/\t/g,'  ').replace(/　/g,'  ').length;
+  let lv=Math.min(3,Math.floor(w/2));
+  const sym=s.match(/^(□|■|○|ㅇ|◦|◯|❍|-|－|·|ㆍ|•|∙)\s*/)||s.match(/^(o)\s+/);
+  if(sym&&w===0){lv={'□':0,'■':0,'○':1,'ㅇ':1,'◦':1,'◯':1,'❍':1,'o':1,'-':2,'－':2,'·':3,'ㆍ':3,'•':3,'∙':3}[sym[1]]}
+  out.push({type:'item',lv,text:sym?s.slice(sym[0].length):s})}
+ // 표: 칸 수 맞추고 합계 계산
+ out.filter(b=>b.type==='table').forEach(b=>{const n=Math.max(...b.rows.map(r=>r.length));b.rows=b.rows.map(r=>[...r,...Array(n-r.length).fill('')]);
+  const R=b.rows,last=R[R.length-1];
+  if(R.length>2&&/^(합계|계|총계)$/.test(last[0])){for(let j=1;j<n;j++){if(last[j])continue;const nums=R.slice(1,-1).map(r=>r[j].replace(/[,원명건회개]/g,'')).filter(v=>v!=='');
+   if(nums.length&&nums.every(v=>/^-?\d+(\.\d+)?$/.test(v))){const unit=(R[1][j].match(/[원명건회개]$/)||[''])[0];last[j]=nums.reduce((a,v)=>a+Number(v),0).toLocaleString('ko-KR')+unit}}}});
+ return out}
+return{build,parse,zip}})();
+/* ===== 예전 한글 파일(.hwpx)로 새 초안: 양식은 그대로, 제목·연도·요일만 바꾸기 ===== */
+const REMAKE=(()=>{
+const HP='http://www.hancom.co.kr/hwpml/2011/paragraph',HH='http://www.hancom.co.kr/hwpml/2011/head';
+const XH='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>';
+/* ZIP 읽기 */
+async function unzip(buf){const u=new Uint8Array(buf),dv=new DataView(u.buffer,u.byteOffset,u.byteLength);
+ let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('zip');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=[],dec=new TextDecoder();
+ for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)throw new Error('zip');
+  const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+  const name=dec.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  const ds=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),raw=u.subarray(ds,ds+csize);
+  let data;if(method===0)data=raw.slice();else if(method===8){const s=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));data=new Uint8Array(await new Response(s).arrayBuffer())}else throw new Error('method');
+  out.push([name,data])}
+ const mi=out.findIndex(f=>f[0]==='mimetype');if(mi>0)out.unshift(out.splice(mi,1)[0]);return out}
+const isHwp=u=>u[0]===0xD0&&u[1]===0xCF&&u[2]===0x11&&u[3]===0xE0;
+const WD='일월화수목금토';
+/* 문단 글자 모으기(표 안 문단은 따로) */
+const ownTs=p=>[...p.getElementsByTagNameNS(HP,'t')].filter(t=>{let a=t.parentNode;while(a&&a!==p){if(a.localName==='p')return false;a=a.parentNode}return true});
+const textOf=p=>ownTs(p).map(t=>t.textContent).join('');
+function yearsIn(s){const c={};for(const m of s.matchAll(/(?<![\d])(20\d\d)(?=[년.\s\-~)'’,]|$)/g))c[m[1]]=(c[m[1]]||0)+1;return c}
+/* 파일 읽기: 제목·연도 찾기 */
+async function open(buf){const u=new Uint8Array(buf);if(isHwp(u))throw new Error('hwp');
+ const files=await unzip(buf),dec=new TextDecoder(),get=n=>{const f=files.find(f=>f[0]===n);return f?dec.decode(f[1]):''};
+ if(!get('mimetype').includes('hwp+zip'))throw new Error('nothwpx');
+ const secs=files.filter(f=>/^Contents\/section\d+\.xml$/.test(f[0])).map(f=>f[0]);
+ const hd=new DOMParser().parseFromString(get('Contents/header.xml'),'application/xml'),H={};
+ for(const c of hd.getElementsByTagNameNS(HH,'charPr'))H[c.getAttribute('id')]=+c.getAttribute('height');
+ const sx=new DOMParser().parseFromString(get(secs[0]),'application/xml');
+ // 제목: 앞쪽 문단 중 글자가 가장 큰 것
+ let best=null,bh=0,all='';const ps=[...sx.getElementsByTagNameNS(HP,'p')];
+ const ph=p=>Math.max(0,...[...p.children].filter(r=>r.localName==='run'&&[...r.children].some(t=>t.localName==='t'&&t.textContent.trim())).map(r=>H[r.getAttribute('charPrIDRef')]||0));
+ ps.forEach((p,i)=>{const t=textOf(p).trim();all+=t+'\n';if(i>60||t.length<4||t.length>80)return;const h=ph(p);if(h>bh){bh=h;best=p}});
+ // 제목이 두 줄(문단 두 개)로 나뉜 경우 이어 붙이기
+ const tps=[];if(best){let q=best;while(q&&q.localName==='p'&&ph(q)===bh&&tps.length<3){tps.push(q);q=q.nextElementSibling}}
+ const title=tps.map(p=>textOf(p).trim()).join(' ');
+ for(const n of secs.slice(1))all+=new DOMParser().parseFromString(get(n),'application/xml').documentElement.textContent;
+ const yc=yearsIn(all),yrs=Object.keys(yc).sort((a,b)=>yc[b]-yc[a]||b-a);
+ return{files,secs,title,tparts:tps.map(p=>textOf(p).trim()),year:yrs[0]?+yrs[0]:null,years:yc}}
+/* 새 파일 만들기 */
+function make(o,{newTitle,from,to,weekday=true,skipRef=true}){
+ const dec=new TextDecoder(),enc=new TextEncoder(),log={title:0,year:0,wd:0,skip:0};const ser=new XMLSerializer(),tdone={};
+ const files=o.files.map(([n,d])=>{
+  if(!o.secs.includes(n))return[n,d];
+  const x=new DOMParser().parseFromString(dec.decode(d),'application/xml');
+  for(const p of [...x.getElementsByTagNameNS(HP,'p')]){const ts=ownTs(p);if(!ts.length)continue;const full=ts.map(t=>t.textContent).join('');let changed=false;
+   // 제목 바꾸기: 문단 글이 원래 제목과 같으면 첫 칸에 새 제목, 나머지는 비움
+   const ti=newTitle&&o.tparts?o.tparts.indexOf(full.trim()):-1;
+   if(ti>=0&&!tdone[ti]){tdone[ti]=1;let first=true;for(const t of ts){const txt=[...t.childNodes].filter(c=>c.nodeType===3);
+     txt.forEach((c,i)=>{c.nodeValue=ti===0&&first&&i===0?newTitle:''});if(txt.length)first=false}log.title++;changed=true}
+   else if(from&&to&&from!==to){
+    if(skipRef&&/^\s*(관련|근거)\s*[:：)]?/.test(full)&&!/^\s*관련\s*(사항|부서)/.test(full)){log.skip++;continue}
+    for(const t of ts)for(const c of t.childNodes){if(c.nodeType!==3)continue;let v=c.nodeValue;
+     // 기준 연도와 앞뒤 1년을 같은 만큼 옮김 (예: 2025→2026이면 2024→2025, 2026→2027)
+     const dY=to-from,near=y=>Math.abs(y-from)<=1;
+     v=v.replace(/(?<!\d)(20\d\d)(?!\d)/g,(m,y)=>near(+y)?(log.year++,String(+y+dY)):m);
+     v=v.replace(/([’'‘])(\d\d)(?=\s*[.년])/g,(m,q,y)=>near(2000+ +y)?(log.year++,q+String(2000+ +y+dY).slice(2)):m);
+     if(weekday)v=v.replace(/(?:(20\d\d)\s*[.년]\s*)?(\d{1,2})\s*[.월]\s*(\d{1,2})\s*[.일]?\s*\(\s*([일월화수목금토])\s*\)/g,(m,y,mo,da,w)=>{const yy=y?+y:to,dt=new Date(yy,mo-1,da);
+      if(dt.getMonth()!==mo-1)return m;const nw=WD[dt.getDay()];if(nw!==w){log.wd++;return m.replace(/\(\s*[일월화수목금토]/,x=>x.replace(w,nw))}return m});
+     if(v!==c.nodeValue){c.nodeValue=v;changed=true}}}
+   if(changed)for(const l of [...p.childNodes].filter(c=>c.localName==='linesegarray'))p.removeChild(l)}
+  let s=ser.serializeToString(x);if(!s.startsWith('<?xml'))s=XH+s;return[n,enc.encode(s)]});
+ // 미리보기 글·문서 제목 정보도 새 제목으로
+ const fix=(n,f)=>{const i=files.findIndex(e=>e[0]===n);if(i>=0)files[i]=[n,enc.encode(f(dec.decode(files[i][1])))]};
+ if(newTitle&&o.title){fix('Preview/PrvText.txt',s=>s.split(o.title).join(newTitle));}
+ fix('Contents/content.hpf',s=>s.replace(/<opf:title>[^<]*<\/opf:title>|<opf:title\/>/,`<opf:title>${(newTitle||o.title).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</opf:title>`));
+ return{bytes:HWPX.zip(files),log}}
+return{open,make}})();
+/* ===== 제목만으로 틀과 예시 내용 만들기 ===== */
+const TEMPL=(()=>{
+const T={
+ plan:{k:/./,b:t=>`◇ ${t}을(를) 체계적으로 추진하여 업무 효율 향상
+◇ 관계 부서 협업으로 안정적인 추진 기반 마련
+# 추진 배경
+${t} 관련 수요 증가 및 체계적 관리 필요
+  전년도 추진 결과 미흡 사항 보완 필요
+※ 관련 근거: 「○○○ 규정」 제○조
+# 추진 개요
+기간: Y. 1. 1. ~ Y. 12. 31.
+대상: ○○○
+주관: ○○과(팀)
+# 세부 추진 계획
+단계별 추진
+  1단계(준비): 현황 조사 및 계획 수립
+  2단계(시행): 세부 과제 추진
+  3단계(평가): 결과 분석 및 환류
+추진 일정
+구분 | 내용 | 기간 | 비고
+준비 | 계획 수립 | Y. 1월 |
+시행 | 세부 추진 | Y. 2월 ~ 11월 |
+평가 | 결과 보고 | Y. 12월 |
+# 소요 예산
+총 ○,○○○천원 (재원: ○○비)
+# 기대 효과
+${t}의 내실 있는 추진으로 업무 만족도 향상
+# 행정 사항
+각 부서는 추진 실적을 매월 말까지 제출
+추진 중 문제점 발생 시 즉시 보고`},
+ edu:{k:/교육|연수|설명회|강의|아카데미|워크숍/,b:t=>`◇ ${t}을(를) 통한 직무 역량 강화
+◇ 현장 중심 교육으로 업무 이해도 향상
+# 추진 배경
+${t} 관련 법령·제도 변경에 따른 교육 필요
+  현장 실무자 대상 실무 교육 요구 증가
+# 교육 개요
+일시: Y. ○. ○.(○) 14:00 ~ 17:00
+장소: ○○ 대회의실
+대상: ○○ 직원 ○○명
+강사: ○○○ (○○기관)
+# 세부 운영 계획
+시간 | 내용 | 강사 | 비고
+14:00 ~ 14:10 | 개회 및 인사 | 과장 |
+14:10 ~ 15:30 | ${t} 주요 내용 | 외부 강사 |
+15:40 ~ 16:50 | 사례 중심 실무 | 담당자 |
+16:50 ~ 17:00 | 질의응답 및 정리 | |
+# 소요 예산
+강사료 ○○○천원, 교재 인쇄비 ○○천원
+# 행정 사항
+교육 대상자는 시작 10분 전까지 입실
+※ 교육 이수 시간은 상시학습 시간으로 인정`},
+ check:{k:/점검|단속|지도|감사|조사|실태/,b:t=>`◇ ${t}을(를) 통한 안전사고 사전 예방
+◇ 취약 요인 조기 발견 및 개선
+# 추진 배경
+${t} 대상 시설의 위험 요인 증가
+  계절별 취약 시기 대비 선제 점검 필요
+# 점검 개요
+기간: Y. ○. ○. ~ ○. ○.
+대상: ○○ 시설 ○○개소
+점검반: ○개 반 ○○명 (반장: ○○○)
+# 점검 내용
+주요 점검 사항
+  시설 관리 상태 및 안전 수칙 준수 여부
+  관련 서류 비치 및 관리 상태
+점검 일정
+구분 | 대상 | 일정 | 담당
+1반 | ○○ 지역 | Y. ○. ○. ~ ○. ○. | ○○○
+2반 | ○○ 지역 | Y. ○. ○. ~ ○. ○. | ○○○
+# 조치 계획
+경미한 사항: 현지 시정 조치
+중대한 사항: 개선 명령 후 이행 여부 확인
+# 행정 사항
+점검 결과는 종료 후 7일 이내 보고`},
+ event:{k:/캠페인|행사|홍보|축제|기념|대회|체험/,b:t=>`◇ ${t}을(를) 통한 시민 공감대 형성
+◇ 참여형 홍보로 안전 의식 확산
+# 추진 개요
+일시: Y. ○. ○.(○) 14:00 ~ 16:00
+장소: ○○ 일원
+참여 인원: ○○명 (○○, ○○ 등)
+# 세부 추진 계획
+주요 활동
+  홍보물 배부 및 거리 캠페인
+  체험 부스 운영
+역할 분담
+구분 | 담당 | 인원 | 비고
+총괄 | ○○과 | 2명 |
+현장 운영 | ○○팀 | 10명 |
+홍보 | ○○팀 | 3명 |
+# 소요 예산
+홍보물 제작 ○○○천원
+# 행정 사항
+행사 전 위험 요인 사전 점검 및 안전 교육 실시
+활동 후 결과 사진과 함께 보고`},
+ meet:{k:/회의|간담회|협의회|위원회|토론/,b:t=>`◇ ${t}을(를) 통한 현안 공유 및 해결 방안 모색
+# 회의 개요
+일시: Y. ○. ○.(○) 10:00
+장소: ○○ 회의실 (영상회의 병행)
+참석: ○○과장 등 ○○명
+# 회의 안건
+현안 보고
+  ○○ 추진 상황 보고
+  ○○ 관련 협조 사항
+토의 및 건의 사항
+# 진행 순서
+시간 | 내용 | 담당
+10:00 ~ 10:10 | 인사 말씀 | 과장
+10:10 ~ 10:40 | 안건 보고 | 담당 팀장
+10:40 ~ 11:00 | 토의 및 마무리 | 전원
+# 행정 사항
+참석 대상자는 건의 사항을 회의 전날까지 제출`},
+ result:{k:/결과|실적|성과/,b:t=>`◇ ${t.replace(/\s*결과\s*$/,'')}을(를) 계획대로 완료
+# 추진 개요
+기간: Y. ○. ○. ~ ○. ○.
+대상: ○○○
+# 추진 결과
+주요 실적
+  ○○ 건 추진 (목표 대비 ○○%)
+  ○○ 개선 ○○건
+세부 실적
+구분 | 목표 | 실적 | 달성률
+○○ | 100 | 95 | 95%
+○○ | 50 | 52 | 104%
+# 성과 및 문제점
+성과: ○○ 향상
+문제점: ○○ 부족
+# 향후 계획
+미흡 사항 보완하여 차년도 계획에 반영`}};
+function make(title){const y=(title.match(/(20\d\d)/)||[])[1]||String(new Date().getFullYear());
+ const topic=title.replace(/^\s*(20\d\d)\s*년(도)?\s*/,'').replace(/\s*(추진\s*)?(세부\s*)?(계획|결과\s*보고|결과|보고|운영\s*계획)(\s*\(안\))?\s*$/,'').trim()||'사업';
+ const probe=title.replace(/교육(활동|청|지원청|과정|기관|부)/g,'');const order=['result','edu','check','event','meet'];const key=order.find(k=>T[k].k.test(probe))||'plan';
+ const last=topic.charCodeAt(topic.length-1),j=last>=0xAC00&&last<=0xD7A3?((last-0xAC00)%28?'을':'를'):'을(를)';
+ return{key,body:T[key].b(topic).replace(/\bY\./g,y+'.').replace(/을\(를\)/g,j).replace(/^([^#◇※|\s][^|:\n]{0,10}): /gm,'  $1: '),attach:key==='result'?['관련 사진']:key==='plan'?['세부 추진 일정']:[]}}
+return{make}})();
+/* ===== 보고서 한글 파일 만들기 ===== */
+{
+const NAVY='#1c3d62',HF="font-family:'HY헤드라인M','맑은 고딕',sans-serif;",BF="font-family:'휴먼명조','바탕',serif;";
+const FK='wt-report-v1',DEF={t:$('#f-t').value,m:$('#f-m').value,bs:'band',x:$('#f-x').value,at:$('#f-at').value};
+const IDS={t:'f-t',m:'f-m',bs:'f-bs',x:'f-x',at:'f-at'};
+try{const s=JSON.parse(localStorage.getItem(FK)||'null');if(s)for(const k in IDS)if(typeof s[k]==='string')$('#'+IDS[k]).value=s[k]}catch(e){}
+const getDoc=()=>({title:$('#f-t').value.trim(),meta:$('#f-m').value.trim(),bandStyle:$('#f-bs').value,blocks:HWPX.parse($('#f-x').value),attach:$('#f-at').value.split('\n').map(s=>s.trim()).filter(Boolean)});
+function pv(){const d=getDoc(),GF="font-family:'함초롬돋움','맑은 고딕',sans-serif;",MG="font-family:'맑은 고딕',sans-serif;";
+ let h=`<table width="100%" style="border-top:2px solid ${NAVY};border-bottom:2px solid ${NAVY};background:#dfe6f7;margin-bottom:4px"><tr><td align="center" style="${HF}font-size:20pt;padding:14px 6px;color:#111">${esc(d.title||'제목')}</td></tr></table>`;
+ if(d.meta)h+=`<p style="${BF}text-align:right;font-size:13pt;margin:4px 0 0">${esc(d.meta)}</p>`;
+ d.blocks.forEach(b=>{const t=esc(b.text||'');
+  if(b.type==='band'){h+=d.bandStyle==='line'?`<p style="${HF}font-size:16pt;border-bottom:2px solid ${NAVY};padding-bottom:3px;margin:18px 0 6px">${b.n}. ${t}</p>`:d.bandStyle==='plain'?`<p style="${HF}font-size:17pt;margin:18px 0 4px">${b.n}. ${t}</p>`:d.bandStyle==='dark'?`<p style="${MG}font-weight:bold;font-size:15pt;background:${NAVY};color:#fff;padding:5px 10px;margin:18px 0 6px">${b.i}. ${t}</p>`:
+   `<table width="100%" style="margin:18px 0 6px;border:1px solid ${NAVY}"><tr><td width="44" align="center" style="background:${NAVY};color:#fff;${HF}font-size:16pt;padding:4px">${b.n}</td><td style="background:#dfe6f7;${HF}font-size:16pt;color:#111;padding:4px 8px">${t}</td></tr></table>`}
+  else if(b.type==='item'){const F=[`${HF}font-size:16pt`,`${BF}font-size:15pt`,`${BF}font-size:15pt`,`${BF}font-size:14pt`][b.lv],ind=[0,1.1,2.1,2.8][b.lv];h+=`<p style="${F};margin:${[12,5,2,1][b.lv]}px 0 0 ${ind}em;padding-left:1.2em;text-indent:-1.2em;line-height:1.6;letter-spacing:-.02em">${'□○-·'[b.lv]} ${t}</p>`}
+  else if(b.type==='note')h+=`<p style="${MG}font-size:12pt;margin:2px 0 0 2.6em;padding-left:1.2em;text-indent:-1.2em">${t}</p>`;
+  else if(b.type==='box')h+=`<div style="border:1px solid #7f8fa6;background:#eef3fa;padding:8px 12px;margin:10px 0 4px">${b.items.map(x=>`<p style="${GF}font-size:15pt;padding-left:1.3em;text-indent:-1.3em;line-height:1.5">◇ ${esc(x)}</p>`).join('')}</div>`;
+  else if(b.type==='table'){const R=b.rows,L=R.length-1,sum=r=>/^(합계|계|총계|소계)$/.test(r[0]);
+   h+=`<table width="100%" style="margin:8px 0 4px;border:2px solid #000">`+R.map((r,i)=>'<tr>'+r.map(c=>{const hd=i===0||(i===L&&R.length>2&&sum(r));return `<td align="center" style="border:1px solid #000;${hd?'background:#e5ecf6;font-weight:bold;':''}${GF}font-size:12pt;padding:4px 6px">${esc(c)||'&nbsp;'}</td>`}).join('')+'</tr>').join('')+'</table>'}});
+ if(d.attach.length){const one=d.attach.length===1;h+=d.attach.map((t,i)=>{const n=t.replace(/\s*\d+\s*부\.?$/,'').replace(/\.$/,'');return `<p style="${BF}font-size:15pt;margin:${i?0:10}px 0 0;padding-left:${i?3:0}em">${i?'':'붙임&nbsp;&nbsp;'}${one?'':(i+1)+'. '}${esc(n)} 1부.${i===d.attach.length-1?'&nbsp;&nbsp;끝.':''}</p>`}).join('')}
+ else h+=`<p style="${BF}font-size:15pt;margin:6px 0 0">끝.</p>`;
+ $('#f-pv').innerHTML=h;
+ try{localStorage.setItem(FK,JSON.stringify(Object.fromEntries(Object.entries(IDS).map(([k,id])=>[k,$('#'+id).value]))))}catch(e){}}
+Object.values(IDS).forEach(id=>{$('#'+id).addEventListener('input',pv);$('#'+id).addEventListener('change',pv)});
+$('#f-dl').addEventListener('click',()=>{const d=getDoc();if(!d.title&&!d.blocks.length){toast('제목이나 본문을 먼저 적어 주세요');return}
+ const bytes=HWPX.build(d),name=(d.title||'보고서').replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim().slice(0,80)+'.hwpx',blob=new Blob([bytes],{type:'application/hwp+zip'});
+ if(navigator.msSaveOrOpenBlob){navigator.msSaveOrOpenBlob(blob,name);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('한글 파일을 받았어요. 열어서 확인해 보세요')});
+$('#f-reset').addEventListener('click',()=>{for(const k in IDS)$('#'+IDS[k]).value=DEF[k];pv();toast('예시로 되돌렸어요')});
+/* 본문 칸: 넣기 버튼, Tab 들여쓰기 */
+const ta=$('#f-x'),INS={band:'# 큰 제목',table:'구분 | 내용 | 비고\n | | ',note:'※ '};
+function insert(s){const v=ta.value,p=ta.selectionStart,ls=v.lastIndexOf('\n',p-1)+1,le=v.indexOf('\n',p),e=le<0?v.length:le,cur=v.slice(ls,e).trim();
+ const pre=cur?v.slice(0,e)+'\n':v.slice(0,ls),post=cur?v.slice(e):v.slice(e);ta.value=pre+s+post;const c=pre.length+s.length;ta.focus();ta.setSelectionRange(c,c);pv()}
+document.querySelectorAll('[data-ins]').forEach(b=>b.addEventListener('click',()=>insert(INS[b.dataset.ins])));
+let esc1=false;
+ta.addEventListener('keydown',e=>{if(e.key==='Escape'){esc1=true;return}
+ if(e.key!=='Tab'||esc1){esc1=false;return}e.preventDefault();
+ const v=ta.value,a=ta.selectionStart,b=ta.selectionEnd,ls=v.lastIndexOf('\n',a-1)+1,le=v.indexOf('\n',b>a&&v[b-1]==='\n'?b-1:b),e2=le<0?v.length:le;
+ const lines=v.slice(ls,e2).split('\n'),nl=lines.map(l=>e.shiftKey?l.replace(/^ {1,2}/,''):'  '+l),nv=nl.join('\n'),d0=nl[0].length-lines[0].length;
+ ta.value=v.slice(0,ls)+nv+v.slice(e2);if(a===b){const c=Math.max(ls,a+d0);ta.setSelectionRange(c,c)}else ta.setSelectionRange(ls,ls+nv.length);pv()});
+pv();
+/* 제목으로 틀 채우기 */
+$('#f-tpl').addEventListener('click',()=>{const t=$('#f-t').value.trim();if(!t){toast('제목을 먼저 적어 주세요');return}
+ if($('#f-x').value.trim()&&$('#f-x').value!==DEF.x&&!confirm('지금 본문을 지우고 예시 틀로 바꿀까요?'))return;
+ const r=TEMPL.make(t);$('#f-x').value=r.body;$('#f-at').value=r.attach.join('\n');pv();toast('틀을 채웠어요. ○ 부분을 고쳐 쓰세요')});
+/* 방식 고르기 */
+function setFm(m){document.querySelectorAll('[data-fm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fm===m));$('#fm-old').hidden=m!=='old';$('#fm-new').hidden=m!=='new'}
+document.querySelectorAll('[data-fm]').forEach(b=>b.addEventListener('click',()=>setFm(b.dataset.fm)));
+/* 예전 문서로 만들기 */
+let OD=null;
+async function loadOld(f){if(!f)return;$('#o-fname').textContent=f.name;$('#o-form').hidden=true;OD=null;
+ try{OD=await REMAKE.open(await f.arrayBuffer())}catch(e){const m=e.message==='hwp'?'옛 한글 파일(.hwp)이에요. 한글에서 「다른 이름으로 저장」→ 파일 형식 HWPX로 저장한 뒤 다시 올려 주세요.':typeof DecompressionStream==='undefined'?'이 브라우저는 너무 오래돼서 파일을 열 수 없어요. 크롬이나 엣지 최신 버전에서 해 주세요.':'한글 파일(.hwpx)을 열지 못했어요. 파일이 맞는지 확인해 주세요.';
+  $('#o-res').innerHTML=`<div class="out"><span class="k">열 수 없어요</span><span>${m}</span></div>`;return}
+ $('#o-old').value=OD.title;const ny=new Date().getFullYear(),fy=OD.year||ny-1,ty=fy<ny?ny:fy+1;$('#o-from').value=fy;$('#o-to').value=ty;
+ $('#o-new').value=OD.title?OD.title.replace(new RegExp(String(fy)),String(ty)):'';$('#o-form').hidden=false;
+ const yl=Object.entries(OD.years).sort((a,b)=>b[1]-a[1]).map(([y,c])=>`${y}년 ${c}번`).join(', ');
+ $('#o-res').innerHTML=`<div class="out"><span class="k">찾은 내용</span><span>제목: <b>${esc(OD.title||'(못 찾음)')}</b></span><span>문서에 나온 연도: ${yl||'없음'}</span></div><p class="note">제목을 잘못 찾았으면 '원래 제목' 칸을 문서에 적힌 그대로 고쳐 주세요. 연도는 원래 연도와 앞뒤 1년이 같은 만큼 옮겨져요 (예: 2025→2026이면 2026→2027도 함께).</p>`}
+$('#o-file').addEventListener('change',e=>loadOld(e.target.files[0]));
+const dz=$('#o-drop');['dragover','dragenter'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,()=>dz.classList.remove('on')));
+dz.addEventListener('drop',e=>{e.preventDefault();loadOld(e.dataTransfer.files[0])});
+$('#o-dl').addEventListener('click',()=>{if(!OD)return;const from=digits($('#o-from').value),to=digits($('#o-to').value),nt=$('#o-new').value.trim(),ot=$('#o-old').value.trim();
+ if(ot!==OD.title){OD.title=ot;OD.tparts=[ot]}
+ let r;try{r=REMAKE.make(OD,{newTitle:nt&&nt!==ot?nt:'',from,to,weekday:$('#o-wd').checked,skipRef:$('#o-ref').checked})}catch(e){toast('만들지 못했어요');return}
+ const name=(nt||ot||'새 문서').replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim().slice(0,80)+'.hwpx',blob=new Blob([r.bytes],{type:'application/hwp+zip'});
+ if(navigator.msSaveOrOpenBlob)navigator.msSaveOrOpenBlob(blob,name);else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ const L=r.log;$('#o-res').innerHTML=`<div class="out"><span class="k">새 초안을 받았어요</span><span><b>${esc(name)}</b></span></div><div class="kv"><div><span>제목 바꿈</span><b>${L.title?'예':'아니요'}</b></div><div><span>연도 바꿈</span><b>${L.year}곳</b></div><div><span>요일 고침</span><b>${L.wd}곳</b></div>${L.skip?`<div><span>그대로 둔 '관련' 줄</span><b>${L.skip}줄</b></div>`:''}</div><p class="note">한글에서 열어 날짜·인원·예산처럼 해마다 바뀌는 내용을 확인해 고쳐 쓰세요.${L.title?'':' 제목은 문서에서 같은 글을 찾지 못해 그대로예요.'}</p>`;
+ toast('새 초안을 받았어요')});
+}
 /* 화면 전환: 분류 4개 + 분류 안 도구 */
-const GRP={amt:[['money','한글 금액'],['vat','부가세'],['fee','강사료 세금'],['budget','예산 비율']],day:[['date','날짜 계산'],['trip','출장 여비'],['ot','초과근무']],rep:[['form','보고서 서식'],['rate','증감률'],['count','글자 수'],['doc','공문서 교정 <span class="beta">테스트 중</span>']],unit:[['unit','단위 환산']]};
+const GRP={amt:[['money','한글 금액'],['vat','부가세'],['fee','강사료 세금'],['budget','예산 비율']],day:[['date','날짜 계산'],['trip','출장 여비'],['ot','초과근무']],rep:[['form','한글 보고서'],['rate','증감률'],['count','글자 수'],['doc','공문서 교정 <span class="beta">테스트 중</span>']],unit:[['unit','단위 환산']]};
 const VIEWS=Object.values(GRP).flat().map(x=>x[0]);
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'form';const g=Object.keys(GRP).find(k=>GRP[k].some(x=>x[0]===v));
  VIEWS.forEach(k=>$('#v-'+k).hidden=k!==v);
