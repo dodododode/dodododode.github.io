@@ -124,7 +124,7 @@ footer{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 40px;font-size:13
   <a class="dl" href="#download">PC 프로그램 무료 다운로드</a>
  </div>
  <nav aria-label="도구 분류">
-  <a href="#money" data-grp="amt">금액</a><a href="#date" data-grp="day">날짜·복무</a><a href="#rate" data-grp="rep">보고서</a><a href="#unit" data-grp="unit">단위 환산</a>
+  <a href="#rate" data-grp="rep">보고서</a><a href="#money" data-grp="amt">금액</a><a href="#date" data-grp="day">날짜·복무</a><a href="#unit" data-grp="unit">단위 환산</a>
  </nav>
 </header>
 <main>
@@ -628,7 +628,7 @@ $('#cal').innerHTML=Array.from({length:35},(_,i)=>{const x=104+(i%7)*28,y=44+Mat
 /* 화면 전환: 분류 4개 + 분류 안 도구 */
 const GRP={amt:[['money','한글 금액'],['vat','부가세'],['fee','강사료 세금'],['budget','예산 비율']],day:[['date','날짜 계산'],['trip','출장 여비'],['ot','초과근무']],rep:[['rate','증감률'],['count','글자 수'],['doc','공문서 교정 <span class="beta">테스트 중</span>']],unit:[['unit','단위 환산']]};
 const VIEWS=Object.values(GRP).flat().map(x=>x[0]);
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'money';const g=Object.keys(GRP).find(k=>GRP[k].some(x=>x[0]===v));
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'rate';const g=Object.keys(GRP).find(k=>GRP[k].some(x=>x[0]===v));
  VIEWS.forEach(k=>$('#v-'+k).hidden=k!==v);
  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.grp===g)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#subnav').innerHTML=GRP[g].length>1?GRP[g].map(([k,n])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${n}</a>`).join(''):'';
