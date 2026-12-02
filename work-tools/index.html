@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>업무 도구 모음</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용하고 정확한 사무용 도구. 공문서 옆에 펴 두는 계산표.
+   IDEA: 결재 서류의 기입란. 입력은 왼쪽, 결과는 오른쪽에 크게, 바로 복사.
+   PICTURE: 각 도구의 큰 결과 패널 (금액 한글, 환산값, 날짜, 도넛).
+   COLOUR and TYPE: PC 프로그램과 같은 흰 바탕, 먹색, 파랑 #1f5bc4 하나. Noto Sans KR.
+   LAYOUT: 상단 탭, 도구 2단(입력|결과), 광고 자리 2곳, 프로그램 다운로드 띠. 600px 아래 1단. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#131313);--win:light-dark(#fff,#1d1d1d);--side:light-dark(#f7f6f3,#232323);--ink:light-dark(#37352f,#e6e4df);--mute:light-dark(#66655f,#a8a7a3);--line:light-dark(#e3e2df,#343434);--blue:light-dark(#1f5bc4,#6fa0f2);--sel:light-dark(#e7eefb,#26324a);--red:light-dark(#c13a35,#ee827d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+header{background:var(--win);border-bottom:1px solid var(--line)}
+.top{max-width:1240px;margin:auto;padding:14px max(4vw,16px) 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo svg{width:28px;height:28px}
+.dl{background:var(--blue);color:var(--win);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav{max-width:1240px;margin:auto;padding:6px max(4vw,16px) 0;display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 14px;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;font-weight:500;min-height:44px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--blue);font-weight:700}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 40px}
+textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--win);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;resize:vertical;line-height:1.6}
+textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:4px;padding:clamp(18px,4vw,40px) clamp(16px,4vw,44px);font:16px/1.75 "Noto Serif KR","Batang",serif;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.06);white-space:pre-wrap;overflow-wrap:anywhere;min-height:420px}
+.sheet .h{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px}
+.sheet .t{font-weight:700}
+.sheet hr{border:0;border-top:1px solid #999;margin:10px 0 14px}
+.sheet>div{min-height:1.75em}
+.sheet .p{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.3em;padding-left:calc(var(--lv)*1em)}
+.sheet mark{background:#fff1a8;color:inherit;border-radius:2px;padding:0 1px}
+.log{margin:8px 0 0;padding-left:1.4em;font-size:14px;display:grid;gap:4px}
+.log s{color:var(--red)}.log b{color:var(--blue);font-weight:500}
+.res.plainres{background:none;border:0;padding:0}
+.fixes{display:flex;flex-wrap:wrap;gap:6px}
+.fixes span{background:var(--sel);color:var(--blue);border-radius:999px;padding:4px 10px;font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;min-height:36px;margin:0}
+.chk input{width:18px;height:18px;min-height:0}
+.beta{font-size:12px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.betanote{background:var(--side);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+.subnav{display:flex;gap:6px;overflow-x:auto;margin:0 0 22px;padding-bottom:2px}
+.subnav:empty{display:none}
+.subnav a{flex:none;text-decoration:none;color:var(--ink);background:var(--win);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.subnav a[aria-current=page]{background:var(--blue);border-color:var(--blue);color:var(--win);font-weight:700}
+.subnav a[aria-current=page] .beta{color:var(--win)}
+.kv{display:grid;gap:0;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.kv div span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+.kv div.sum{font-weight:700;font-size:18px;border-bottom:2px solid var(--ink)}
+.kv div small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.ots{display:grid;gap:8px;margin-top:8px}
+.ot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--side)}
+.ot .d{grid-column:1/3}
+.ot .chk{font-size:14px;white-space:nowrap}
+.ot input[type=time]{padding:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.stats div{background:var(--side);border-radius:10px;padding:12px}
+.stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mute)}
+table.lvx{width:100%;border-collapse:collapse;font-size:15px}
+table.lvx td,table.lvx th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left}
+table.lvx td:last-child,table.lvx th:last-child{text-align:right}
+table.lvx tr.on td{background:var(--sel);font-weight:700}
+.ad{border:1px dashed var(--line);background:var(--side);color:var(--mute);font-size:13px;display:grid;place-items:center;border-radius:8px;text-align:center}
+.ad.top{min-height:90px;margin-bottom:24px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
+.card{background:var(--win);border:1px solid var(--line);border-radius:12px;padding:22px}
+label,.lb{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--win);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-height:44px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;margin-top:14px}
+.f{margin-top:14px}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--win);border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover{background:var(--side)}
+button.pri{background:var(--blue);border-color:var(--blue);color:var(--win);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{min-height:36px;padding:6px 12px;font-size:14px}
+.res{background:var(--win);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:14px}
+.big{font-size:clamp(28px,4.4vw,44px);font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.out{display:grid;gap:4px;padding:14px;border-radius:10px;background:var(--side)}
+.out .k{font-size:13px;color:var(--mute)}
+.out .v{font-size:18px;font-weight:500;overflow-wrap:anywhere}
+.out .c{justify-self:start;margin-top:4px;min-height:36px;padding:5px 12px;font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+.seg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.seg button[aria-pressed=true]{background:var(--sel);border-color:var(--blue);color:var(--blue);font-weight:700}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.list div{background:var(--side);border-radius:8px;padding:8px 10px;font-size:14px}
+.list b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.items{display:grid;gap:8px;margin-top:10px}
+.it{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:6px}
+.it input:nth-child(2){text-align:right}
+.donut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+.donut svg{width:150px;height:150px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px}
+.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--blue);border-radius:5px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.fill.over{background:var(--red)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.side-ad{min-height:250px;margin-top:20px}
+.band{background:var(--win);border-top:1px solid var(--line)}
+.promo{max-width:1240px;margin:auto;padding:clamp(28px,4vw,56px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.promo h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.promo ul{margin:0 0 18px;padding-left:1.2em;color:var(--mute)}
+.shot{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px}
+footer{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 40px;font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--win);padding:10px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+[hidden]{display:none!important}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.tool,.promo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.donut{grid-template-columns:minmax(0,1fr);justify-items:center}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .sw{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.fill,.toast{transition:none}}
+</style></head><body>
+<header>
+ <div class="top">
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="12" fill="#1f5bc4"/><rect x="14" y="20" width="36" height="30" rx="4" fill="#fff"/><g fill="#1f5bc4"><rect x="19" y="28" width="6" height="6"/><rect x="29" y="28" width="6" height="6"/><rect x="39" y="28" width="6" height="6"/><rect x="19" y="38" width="6" height="6"/><rect x="29" y="38" width="6" height="6"/></g></svg>업무 도구 모음</div>
+  <a class="dl" href="#download">PC 프로그램 무료 다운로드</a>
+ </div>
+ <nav aria-label="도구 분류">
+  <a href="#money" data-grp="amt">금액</a><a href="#date" data-grp="day">날짜·복무</a><a href="#rate" data-grp="rep">보고서</a><a href="#unit" data-grp="unit">단위 환산</a>
+ </nav>
+</header>
+<main>
+ <div class="subnav" id="subnav" role="navigation" aria-label="도구"></div>
+
+
+
+ <section id="v-doc" hidden>
+  <p class="betanote"><b>테스트 중인 기능이에요.</b> 아직 잘못 고치는 곳이 있을 수 있으니, 결과를 꼭 한 번 더 확인하고 쓰세요.</p>
+  <h1>예전 공문을 붙여 넣으면 작성 규칙대로</h1>
+  <p class="lead">작년 공문이나 다른 부서 공문을 통째로 붙여 넣으세요. 날짜·시간·금액 표기, 항목 들여쓰기, 붙임, "끝." 표시를 공문서 작성 규칙에 맞게 고치고, 고친 곳을 표시합니다.</p>
+  <div class="seg" role="group" aria-label="방식">
+   <button data-gm="fix" aria-pressed="true">예전 공문 고치기</button><button data-gm="new" aria-pressed="false">새로 쓰기</button>
+  </div>
+  <div class="tool">
+   <div class="card">
+    <div id="gm-fix">
+     <label for="g-src">공문 내용 (한글에서 복사해 붙여넣기)</label>
+     <textarea id="g-src" rows="16">수신 : 내부결재
+제목 : 2025년 직원 역량강화 교육 실시 계획
+1.관련 : 총무과-1234(2025.11.03.)
+2. 위호와 관련하여 2025년 직원 역량강화 교육을 다음과 같이 실시하고자 합니다.
+가. 일시 : 2025-12-16(월) 오후 2시 ~ 5시
+ 나. 장소 : 본관 3층 대회의실
+다. 대상 : 전 직원 45명
+3. 소요예산 : 150만원(금일백오십만원)
+4. 협조사항 : 부서별 참석자 명단을 12월 10일까지 제출하여 주시기 바랍니다. 끝.
+붙임 : 1. 교육 계획서
+2. 참석자 명단 양식 1부</textarea>
+     <label class="chk f" id="g-yrw" hidden><input type="checkbox" id="g-yr"><span id="g-yrl"></span></label>
+    </div>
+    <div id="gm-new" hidden>
+     <div class="two">
+      <div><label for="g-to">수신</label><input id="g-to" value="내부결재" list="g-tol"><datalist id="g-tol"><option>내부결재</option><option>수신자 참조</option></datalist></div>
+      <div><label for="g-via">(경유)</label><input id="g-via" placeholder="없으면 비워 두세요"></div>
+     </div>
+     <div class="f"><label for="g-ti">제목</label><input id="g-ti" value="2026년 연말 직원 역량강화 교육 실시 계획"></div>
+     <div class="f"><label for="g-rel">관련 (한 줄에 하나)</label><textarea id="g-rel" rows="2">총무과-1234 (2026/11/03)</textarea></div>
+     <div class="f"><label for="g-body">본문 (한 줄에 하나, 아래 항목은 앞에 띄어쓰기 2칸이나 - 표시)</label>
+      <textarea id="g-body" rows="9">위 호와 관련하여 연말 직원 역량강화 교육을 다음과 같이 실시하고자 합니다
+교육 개요
+  - 일시 : 2026-12-15 오후 2시~5시
+  - 장소 : 본관 3층 대회의실
+  - 대상 : 전 직원 45명
+소요 예산 : 1500000원 (강사료 및 다과)
+협조 사항
+  - 부서별 참석자 명단을 12월 10일까지 제출하여 주시기 바랍니다</textarea></div>
+     <div class="f"><label for="g-att">붙임 (한 줄에 하나)</label><textarea id="g-att" rows="2">교육 계획서
+참석자 명단 양식</textarea></div>
+    </div>
+    <div class="f acts">
+     <label class="chk"><input type="checkbox" id="g-fixm" checked>금액에 한글 병기</label>
+     <label class="chk"><input type="checkbox" id="g-wd" checked>요일 맞는지 확인</label>
+    </div>
+    <p class="note">예시 내용이 들어 있습니다. 행정업무운영 편람의 공문서 작성 규칙(경기도교육청 「한 곳에 정리한 공문서 작성법」 정리본)을 따릅니다. 기관 지침이 다르면 기관 지침을 따르세요.</p>
+   </div>
+   <div class="res plainres">
+    <div class="acts"><button class="pri" id="g-copy">전체 복사 (한글에 붙여넣기)</button><button id="g-plain">글자만 복사</button></div>
+    <div class="fixes" id="g-fixes" aria-live="polite"></div>
+    <div class="sheet" id="g-sheet"></div>
+    <details id="g-logw"><summary class="lb" style="cursor:pointer;min-height:32px">고친 내용 자세히 보기</summary><ol class="log" id="g-log"></ol></details>
+   </div>
+  </div>
+ </section>
+ <section id="v-money">
+  <h1>숫자를 한글 금액으로</h1>
+  <p class="lead">공문서·계약서에 쓰는 형식으로 바로 바꾸고 복사합니다.</p>
+  <div class="tool">
+   <div class="card">
+    <label for="m-in">금액 (원)</label>
+    <input id="m-in" inputmode="numeric" autocomplete="off" value="192,312,001">
+    <div class="chips" aria-label="자주 쓰는 금액">
+     <button data-m="1000000">100만</button><button data-m="5000000">500만</button><button data-m="10000000">1,000만</button><button data-m="20000000">2,000만</button><button data-m="100000000">1억</button>
+    </div>
+    <p class="note">숫자만 입력하면 쉼표는 자동으로 들어갑니다. 1경 미만까지 됩니다.</p>
+   </div>
+   <div class="res" aria-live="polite">
+    <div class="big" id="m-big"></div>
+    <div id="m-outs"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="v-unit" hidden>
+  <h1>단위 환산</h1>
+  <p class="lead">평·㎡, 근·돈, 홉·되 같은 우리 단위까지 10가지 종류를 바꿉니다.</p>
+  <div class="tool">
+   <div class="card">
+    <label for="u-cat">종류</label><select id="u-cat"></select>
+    <div class="f"><label for="u-v">값</label><input id="u-v" inputmode="decimal" value="84"></div>
+    <div class="row">
+     <div><label for="u-f">이 단위를</label><select id="u-f"></select></div>
+     <button class="sw" id="u-sw" aria-label="단위 서로 바꾸기">⇄</button>
+     <div><label for="u-t">이 단위로</label><select id="u-t"></select></div>
+    </div>
+   </div>
+   <div class="res" aria-live="polite">
+    <div class="big" id="u-big"></div>
+    <div class="note" id="u-sub"></div>
+    <details><summary class="lb" style="cursor:pointer;min-height:32px">다른 단위 모두 보기</summary><div class="list" id="u-all" style="margin-top:10px"></div></details>
+   </div>
+  </div>
+ </section>
+
+ <section id="v-date" hidden>
+  <h1>날짜 계산</h1>
+  <p class="lead">D-Day, 처리 기한, 두 날짜 사이의 근무일(주말·공휴일 제외)을 셉니다.</p>
+  <div class="seg" role="group" aria-label="계산 방식">
+   <button data-dm="dday" aria-pressed="true">D-Day</button><button data-dm="add" aria-pressed="false">기한 계산</button><button data-dm="work" aria-pressed="false">근무일 수</button>
+  </div>
+  <div class="tool">
+   <div class="card" id="d-form"></div>
+   <div class="res" aria-live="polite"><div class="big" id="d-big"></div><div id="d-outs"></div></div>
+  </div>
+ </section>
+
+ <section id="v-budget" hidden>
+  <h1>예산 사용률 계산</h1>
+  <p class="lead">총 예산과 쓴 항목을 적으면 몇 퍼센트 썼고 얼마 남았는지 보여 줍니다.</p>
+  <div class="tool">
+   <div class="card">
+    <label for="b-total">총 예산 (원)</label><input id="b-total" inputmode="numeric" value="5,000,000">
+    <div class="note" id="b-kr"></div>
+    <div class="lb" style="margin-top:16px">사용 항목</div>
+    <div class="items" id="b-items"></div>
+    <button id="b-add" style="margin-top:10px">+ 항목 추가</button>
+    <p class="note">예시 값이 들어 있습니다. 지우고 직접 입력하세요.</p>
+   </div>
+   <div class="res" aria-live="polite">
+    <div class="donut"><svg viewBox="0 0 150 150" id="b-svg" role="img" aria-label="남은 예산 비율"></svg><div><div class="big" id="b-big"></div><div class="note" id="b-sum"></div></div></div>
+    <div class="bars" id="b-bars"></div>
+   </div>
+  </div>
+ </section>
+
+
+ <section id="v-vat" hidden>
+  <h1>부가세 계산</h1>
+  <p class="lead">합계금액을 공급가액과 세액(10%)으로 나누거나, 공급가액으로 합계를 구합니다.</p>
+  <div class="seg" role="group" aria-label="계산 방향"><button data-vm="t" aria-pressed="true">합계금액으로</button><button data-vm="s" aria-pressed="false">공급가액으로</button></div>
+  <div class="tool">
+   <div class="card"><label for="v-in" id="v-lb">합계금액 (부가세 포함, 원)</label><input id="v-in" inputmode="numeric" value="3,300,000"><div class="note" id="v-kr"></div>
+    <p class="note">세액은 합계의 11분의 1에서 원 단위 미만을 버려 계산합니다.</p></div>
+   <div class="res" aria-live="polite"><div class="big" id="v-big"></div><div class="kv" id="v-kv"></div><div id="v-outs"></div></div>
+  </div>
+ </section>
+
+ <section id="v-fee" hidden>
+  <h1>강사료·원고료 세금 계산</h1>
+  <p class="lead">원천징수 세금을 떼고 실제로 받는 금액, 또는 실수령액을 맞추려면 줘야 할 금액을 계산합니다.</p>
+  <div class="seg" role="group" aria-label="소득 구분"><button data-fk="etc" aria-pressed="true">기타소득 8.8% (일회성 강의·원고)</button><button data-fk="biz" aria-pressed="false">사업소득 3.3% (프리랜서)</button></div>
+  <div class="tool">
+   <div class="card">
+    <label for="f-dir">계산 방향</label><select id="f-dir"><option value="g">지급액 → 실수령액</option><option value="n">실수령액 → 지급액</option></select>
+    <div class="f"><label for="f-in" id="f-lb">지급액 (원)</label><input id="f-in" inputmode="numeric" value="300,000"></div>
+    <p class="note" id="f-note"></p>
+   </div>
+   <div class="res" aria-live="polite"><div class="big" id="f-big"></div><div class="kv" id="f-kv"></div></div>
+  </div>
+ </section>
+
+ <section id="v-trip" hidden>
+  <h1>출장 여비 계산</h1>
+  <p class="lead">공무원 여비 규정(제2호 기준)으로 일비·식비·숙박비를 계산합니다.</p>
+  <div class="seg" role="group" aria-label="출장 구분"><button data-tk="out" aria-pressed="true">관외 출장</button><button data-tk="in" aria-pressed="false">관내 출장</button></div>
+  <div class="tool">
+   <div class="card" id="t-out">
+    <div class="two"><div><label for="t-days">출장 일수</label><input id="t-days" inputmode="numeric" value="2"></div><div><label for="t-nights">숙박 (박)</label><input id="t-nights" inputmode="numeric" value="1"></div></div>
+    <div class="f"><label for="t-area">숙박 지역</label><select id="t-area"><option value="100000">서울특별시 (상한 100,000원)</option><option value="80000" selected>광역시 (상한 80,000원)</option><option value="70000">그 밖의 지역 (상한 70,000원)</option></select></div>
+    <div class="f"><label for="t-room">실제 숙박비 (1박, 원)</label><input id="t-room" inputmode="numeric" value="85,000"></div>
+    <div class="f"><label for="t-fare">교통비 실비 (왕복 합계, 원)</label><input id="t-fare" inputmode="numeric" value="59,800"></div>
+    <label class="chk f"><input type="checkbox" id="t-car">공용차량 이용 (일비 절반, 운임 없음)</label>
+   </div>
+   <div class="card" id="t-in" hidden>
+    <label for="t-hr">출장 시간</label><select id="t-hr"><option value="20000">4시간 이상</option><option value="10000">4시간 미만</option></select>
+    <label class="chk f"><input type="checkbox" id="t-car2">공용차량 이용 (1만원 감액)</label>
+    <p class="note">같은 시·군 안이나 왕복 12km 미만 출장입니다. 하루 합계 20,000원까지입니다.</p>
+   </div>
+   <div class="res" aria-live="polite"><div class="big" id="t-big"></div><div class="kv" id="t-kv"></div><p class="note">2026년 공무원 여비 규정 기준입니다. 세종시 숙박 상한, 친지 집 숙박, 자가용 유류비는 기관 지침을 확인하세요.</p></div>
+  </div>
+ </section>
+
+ <section id="v-ot" hidden>
+  <h1>초과근무 시간 계산</h1>
+  <p class="lead">날마다 시간외근무 시작·종료 시각을 적으면 인정 시간과 이번 달 합계를 계산합니다.</p>
+  <div class="tool">
+   <div class="card">
+    <div class="two"><div><label for="o-ded">평일 공제</label><select id="o-ded"><option value="60">1시간 빼기 (석식 시간)</option><option value="0">빼지 않기</option></select></div>
+     <div><label for="o-cap">하루 인정 상한</label><select id="o-cap"><option value="240">4시간</option><option value="0">상한 없음 (개정안)</option></select></div></div>
+    <div class="f"><label for="o-rate">시간당 수당 (선택, 원)</label><input id="o-rate" inputmode="numeric" placeholder="예: 12,368"></div>
+    <div class="lb" style="margin-top:16px">날짜별 근무 (시작~종료, 주말·공휴일은 자동 체크)</div>
+    <div class="ots" id="o-rows"></div>
+    <button id="o-add" style="margin-top:10px">+ 날짜 추가</button>
+    <p class="note">하루 4시간 상한을 없애는 개정안이 2026년 7월 입법예고됐어요. 시행 여부는 기관에 확인하세요. 월 상한은 57시간입니다.</p>
+   </div>
+   <div class="res" aria-live="polite"><div class="big" id="o-big"></div><div class="kv" id="o-kv"></div></div>
+  </div>
+ </section>
+
+ <section id="v-rate" hidden>
+  <h1>증감률 계산</h1>
+  <p class="lead">두 값을 넣으면 증감액과 증감률을 구하고, 보고서에 쓸 문장까지 만들어 줍니다.</p>
+  <div class="tool">
+   <div class="card">
+    <div class="two"><div><label for="r-a">이전 값</label><input id="r-a" inputmode="decimal" value="1,250"></div><div><label for="r-b">현재 값</label><input id="r-b" inputmode="decimal" value="1,404"></div></div>
+    <div class="two f"><div><label for="r-cmp">비교 기준</label><select id="r-cmp"><option>전년 대비</option><option>전년 동기 대비</option><option>전월 대비</option><option>전분기 대비</option><option>목표 대비</option></select></div><div><label for="r-unit">단위</label><input id="r-unit" value="명" placeholder="원, 명, 건, %"></div></div>
+    <p class="note">단위가 %이면 차이를 %p(퍼센트포인트)로도 보여 줍니다.</p>
+   </div>
+   <div class="res" aria-live="polite"><div class="big" id="r-big"></div><div id="r-outs"></div></div>
+  </div>
+ </section>
+
+ <section id="v-count" hidden>
+  <h1>글자 수 세기</h1>
+  <p class="lead">보도자료, 제안서, 자기소개서 글자 수를 공백 포함·제외와 바이트로 셉니다.</p>
+  <div class="tool">
+   <div class="card"><label for="c-in">글</label><textarea id="c-in" rows="12">우리 시는 연말을 맞아 직원 역량강화 교육을 실시한다. 이번 교육은 12월 15일 본관 대회의실에서 열리며, 전 직원 45명이 참석할 예정이다.</textarea>
+    <div class="f"><label for="c-lim">글자 수 제한 (선택)</label><input id="c-lim" inputmode="numeric" placeholder="예: 500"></div></div>
+   <div class="res" aria-live="polite"><div class="stats" id="c-st"></div><div id="c-bar"></div></div>
+  </div>
+ </section>
+
+ <div class="ad side-ad">광고 자리 (사각형, 애드센스)</div>
+</main>
+
+<section class="band" id="download">
+ <div class="promo">
+  <div>
+   <h2>이 도구들이 들어 있는 업무 캘린더, PC에 무료로 설치하세요</h2>
+   <ul><li>달력과 일정, 일정마다 메모·표를 쓰는 페이지</li><li>바탕화면에 띄우는 포스트잇과 D-Day</li><li>예산 관리(엑셀 내보내기), 계산기, 단위 환산</li><li>내 PC에만 저장, 인터넷으로 보내지 않음</li></ul>
+   <a class="dl" href="#download">Windows용 무료 다운로드 (준비 중)</a>
+  </div>
+  <div class="shot" aria-hidden="true"><svg viewBox="0 0 400 230" width="100%"><rect width="400" height="230" rx="8" fill="var(--win)"/><rect width="90" height="230" fill="var(--side)"/><g fill="var(--line)"><rect x="12" y="20" width="60" height="8" rx="3"/><rect x="12" y="40" width="50" height="8" rx="3"/><rect x="12" y="60" width="64" height="8" rx="3"/><rect x="12" y="90" width="44" height="8" rx="3"/><rect x="12" y="110" width="58" height="8" rx="3"/></g><text x="104" y="30" font-size="15" font-weight="700" fill="var(--ink)">2026년 12월</text><g id="cal"></g><rect x="300" y="120" width="86" height="80" rx="6" fill="#fdf3b0" stroke="#f5d94a"/><text x="310" y="142" font-size="11" fill="#37352f">오늘 할 일</text><text x="310" y="160" font-size="10" fill="#37352f">- 공문 회신</text></svg></div>
+ </div>
+</section>
+<footer>공휴일은 2025~2027년 기준입니다. 계산 결과는 참고용이며, 중요한 문서는 한 번 더 확인하세요.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D='영일이삼사오육칠팔구',U=['','십','백','천'],B=['','만','억','조'];
+const HD='零壹貳參肆伍陸柒捌玖',HU=['','拾','佰','仟'],HB=['','萬','億','兆'];
+function kr(n,d=D,u=U,b=B){if(!n)return d[0];let s='',i=0;while(n>0){const c=n%10000;if(c){let t='';const ds=String(c).padStart(4,'0');for(let j=0;j<4;j++){const v=+ds[j];if(v)t+=d[v]+u[3-j]}s=t+b[i]+s}n=Math.floor(n/10000);i++}return s}
+const digits=s=>{const v=String(s).replace(/[^\d]/g,'');return v?Math.min(+v,9999999999999999):0};
+const comma=n=>n.toLocaleString('ko-KR');
+function money(el){el.addEventListener('input',()=>{const n=digits(el.value);const e=el.value.length-el.selectionStart;el.value=n?comma(n):'';const p=Math.max(0,el.value.length-e);el.setSelectionRange(p,p)})}
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>toast('복사했어요'),()=>toast('복사가 막혀 있어요. 글자를 드래그해 복사하세요'))});
+const out=(k,v,copy=true)=>`<div class="out"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span>${copy?`<button class="c" data-copy="${esc(v)}">복사</button>`:''}</div>`;
+
+/* 한글 금액 */
+const mIn=$('#m-in');money(mIn);
+function rMoney(){const n=digits(mIn.value);$('#m-big').textContent=n?kr(n)+'원':'금액을 입력하세요';
+ $('#m-outs').innerHTML=n?[out('공문서 형식',`금${comma(n)}원(금${kr(n)}원)`),out('한글만',`금${kr(n)}원정`),out('한자 갖은자 (계약서·영수증)',`金${kr(n,HD,HU,HB)}圓整`),out('숫자',`${comma(n)}원`)].join(''):''}
+mIn.addEventListener('input',rMoney);
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mIn.value=comma(+b.dataset.m);rMoney()}));
+
+/* 단위 환산 */
+const T=[c=>c,c=>c],UN={'길이':{'mm':.001,'cm':.01,'m':1,'km':1000,'in':.0254,'ft':.3048,'yd':.9144,'mile':1609.344,'해리':1852,'자':.30303,'간':1.81818,'정':109.0909,'리':392.7273},
+'넓이':{'㎠':.0001,'㎡':1,'a':100,'ha':10000,'㎢':1e6,'ft²':.09290304,'yd²':.83612736,'acre':4046.8564,'평':3.305785,'단보':991.7355,'정보':9917.355},
+'무게':{'mg':.001,'g':1,'kg':1000,'t':1e6,'gr':.06479891,'oz':28.349523,'lb':453.59237,'돈':3.75,'냥':37.5,'근':600,'관':3750},
+'부피':{'㎖(cc)':.001,'dL':.1,'L':1,'㎥':1000,'gal':3.785411784,'qt':.946352946,'pt':.473176473,'fl oz':.0295735,'홉':.180391,'되':1.80391,'말':18.0391},
+'온도':{'섭씨 ℃':T,'화씨 ℉':[f=>(f-32)*5/9,c=>c*9/5+32],'켈빈 K':[k=>k-273.15,c=>c+273.15]},
+'압력':{'Pa':1,'hPa':100,'kPa':1000,'MPa':1e6,'bar':1e5,'atm':101325,'mmHg':133.322,'psi':6894.757,'kgf/㎠':98066.5},
+'속도':{'m/s':1,'km/h':1/3.6,'mph':.44704,'노트':.514444,'ft/s':.3048},
+'연비':{'km/L':T,'L/100km':[x=>x?100/x:0,x=>x?100/x:0],'mpg(미국)':[x=>x*.425144,x=>x/.425144],'mpg(영국)':[x=>x*.354006,x=>x/.354006]},
+'데이터양':{'bit':.125,'B':1,'KB':1024,'MB':1048576,'GB':1073741824,'TB':1099511627776},
+'시간':{'초':1,'분':60,'시간':3600,'일':86400,'주':604800,'개월(30일)':2592000,'년(365일)':31536000}};
+const DEF={'넓이':['㎡','평'],'무게':['g','돈'],'온도':['섭씨 ℃','화씨 ℉'],'길이':['m','자'],'부피':['L','되']};
+const cv=(c,f,t,v)=>{const a=UN[c][f],b=UN[c][t],x=Array.isArray(a)?a[0](v):v*a;return Array.isArray(b)?b[1](x):x/b};
+const nf=x=>!isFinite(x)?'-':x===0?'0':Math.abs(x)>=1e15||Math.abs(x)<1e-6?x.toPrecision(6):(+x.toFixed(6)).toLocaleString('ko-KR',{maximumFractionDigits:6});
+const uc=$('#u-cat'),uf=$('#u-f'),ut=$('#u-t'),uv=$('#u-v');
+uc.innerHTML=Object.keys(UN).map(k=>`<option>${k}</option>`).join('');uc.value='넓이';
+function setCat(){const ks=Object.keys(UN[uc.value]),o=ks.map(k=>`<option>${esc(k)}</option>`).join('');uf.innerHTML=ut.innerHTML=o;const d=DEF[uc.value]||[ks[1],ks[2]||ks[0]];uf.value=d[0];ut.value=d[1];rUnit()}
+function rUnit(){const v=parseFloat(uv.value.replace(/,/g,''));if(isNaN(v)){$('#u-big').textContent='숫자를 입력하세요';return}
+ $('#u-big').textContent=`${nf(cv(uc.value,uf.value,ut.value,v))} ${ut.value}`;$('#u-sub').textContent=`${nf(v)} ${uf.value} 기준`;
+ $('#u-all').innerHTML=Object.keys(UN[uc.value]).filter(u=>u!==uf.value).map(u=>`<div><b>${nf(cv(uc.value,uf.value,u,v))}</b>${esc(u)}</div>`).join('')}
+uc.addEventListener('change',setCat);[uf,ut].forEach(e=>e.addEventListener('change',rUnit));uv.addEventListener('input',rUnit);
+$('#u-sw').addEventListener('click',()=>{[uf.value,ut.value]=[ut.value,uf.value];rUnit()});setCat();
+
+/* 날짜 계산 */
+const HOL=new Set(['2025-01-01','2025-01-28','2025-01-29','2025-01-30','2025-03-01','2025-03-03','2025-05-05','2025-05-06','2025-06-03','2025-06-06','2025-08-15','2025-10-03','2025-10-05','2025-10-06','2025-10-07','2025-10-08','2025-10-09','2025-12-25',
+'2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-03-01','2026-03-02','2026-05-05','2026-05-24','2026-05-25','2026-06-03','2026-06-06','2026-08-15','2026-08-17','2026-09-24','2026-09-25','2026-09-26','2026-10-03','2026-10-05','2026-10-09','2026-12-25',
+'2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-05','2027-05-13','2027-06-06','2027-08-15','2027-08-16','2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-04','2027-10-09','2027-10-11','2027-12-25']);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const W='일월화수목금토',fmt=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${W[d.getDay()]})`;
+const isOff=d=>d.getDay()===0||d.getDay()===6||HOL.has(iso(d));
+const today=new Date();today.setHours(0,0,0,0);
+const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+let dm='dday';
+const FORMS={
+ dday:`<label for="d1">목표 날짜</label><input type="date" id="d1" value="${iso(plus(today,24))}"><div class="f"><label for="d0">기준 날짜</label><input type="date" id="d0" value="${iso(today)}"></div><p class="note">기준 날짜는 보통 오늘입니다.</p>`,
+ add:`<label for="d0">시작 날짜 (접수일 등)</label><input type="date" id="d0" value="${iso(today)}"><div class="f"><label for="dn">기간</label><input id="dn" inputmode="numeric" value="14"></div>
+  <div class="f"><label for="du">세는 방법</label><select id="du"><option value="cal">달력 날짜로 (주말 포함)</option><option value="work">근무일로 (주말·공휴일 제외)</option></select></div>
+  <div class="f"><label for="df">첫날</label><select id="df"><option value="0">첫날 빼고 다음 날부터 세기</option><option value="1">첫날 포함해서 세기</option></select></div><p class="note">민원 처리 기한은 보통 "근무일, 첫날 빼고"로 셉니다. 기관 규정을 확인하세요.</p>`,
+ work:`<label for="d0">시작 날짜</label><input type="date" id="d0" value="${iso(today)}"><div class="f"><label for="d1">끝 날짜</label><input type="date" id="d1" value="${iso(plus(today,30))}"></div><p class="note">시작일과 끝 날짜를 모두 포함해서 셉니다.</p>`};
+function setDm(m){dm=m;document.querySelectorAll('[data-dm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dm===m));$('#d-form').innerHTML=FORMS[m];rDate()}
+function rDate(){const g=id=>{const e=$('#'+id);return e&&e.value?pd(e.value):null};let big='',o=[];
+ if(dm==='dday'){const a=g('d0'),b=g('d1');if(a&&b){const n=Math.round((b-a)/864e5);big=n===0?'D-Day':n>0?`D-${n}`:`D+${-n}`;o=[out('목표 날짜',fmt(b),false),out('그날까지 근무일',`${countWork(plus(a,1),b)}일 (주말·공휴일 제외)`,false)]}}
+ else if(dm==='add'){const a=g('d0'),n=digits($('#dn').value),wk=$('#du').value==='work',inc=$('#df').value==='1';if(a){let d=new Date(a),k=0;
+   if(!n){big='기간을 입력하세요'}else{if(!inc)d=plus(d,1);while(true){if(!wk||!isOff(d)){k++;if(k===n)break}d=plus(d,1)}big=fmt(d);o=[out('기한',fmt(d)),out('계산',`${fmt(a)}부터 ${wk?'근무일':'달력 날짜'} ${n}일, ${inc?'첫날 포함':'다음 날부터'}`,false)]}}}
+ else{const a=g('d0'),b=g('d1');if(a&&b){if(b<a){big='끝 날짜가 더 빨라요'}else{const all=Math.round((b-a)/864e5)+1,w=countWork(a,b);big=`근무일 ${w}일`;o=[out('전체 일수',`${all}일`,false),out('쉬는 날',`${all-w}일 (주말·공휴일)`,false)]}}}
+ $('#d-big').textContent=big||'날짜를 고르세요';$('#d-outs').innerHTML=o.join('')}
+function countWork(a,b){let n=0;for(let d=new Date(a);d<=b;d=plus(d,1))if(!isOff(d))n++;return n}
+document.querySelectorAll('[data-dm]').forEach(b=>b.addEventListener('click',()=>setDm(b.dataset.dm)));
+$('#d-form').addEventListener('input',rDate);$('#d-form').addEventListener('change',rDate);setDm('dday');
+
+/* 예산 비율 */
+let items=[['대관료',1500000],['홍보물',800000],['다과',350000]];
+const bt=$('#b-total');money(bt);
+function rItems(){$('#b-items').innerHTML=items.map((it,i)=>`<div class="it"><input aria-label="항목 이름" data-i="${i}" data-k="0" value="${esc(it[0])}" placeholder="항목"><input aria-label="금액" inputmode="numeric" data-i="${i}" data-k="1" value="${it[1]?comma(it[1]):''}" placeholder="0"><button aria-label="항목 삭제" data-del="${i}">×</button></div>`).join('');rBudget(true)}
+function rBudget(intro){const total=digits(bt.value),used=items.reduce((s,i)=>s+i[1],0),r=total?used/total:0,left=1-r;
+ $('#b-kr').textContent=total?`금${kr(total)}원`:'';
+ $('#b-big').textContent=total?`남은 예산 ${Math.round(left*100)}%`:'총 예산을 입력하세요';
+ $('#b-sum').innerHTML=total?`사용 <span class="num">${comma(used)}원</span> (${(r*100).toFixed(1)}%)<br>남음 <span class="num">${comma(total-used)}원</span>${used>total?' · 예산 초과':''}`:'';
+ const C=2*Math.PI*60,svg=$('#b-svg'),over=used>total;
+ svg.innerHTML=`<circle cx="75" cy="75" r="60" fill="none" stroke="var(--line)" stroke-width="18"/><circle id="b-arc" cx="75" cy="75" r="60" fill="none" stroke="${over?'var(--red)':'var(--blue)'}" stroke-width="18" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)"/><text x="75" y="70" text-anchor="middle" font-size="12" fill="var(--mute)">사용</text><text x="75" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)">${total?Math.round(r*100):0}%</text>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=$('#b-arc');if(a)a.setAttribute('stroke-dashoffset',C*(1-Math.min(1,r)))}));
+ const bars=$('#b-bars'),prev=[...bars.querySelectorAll('.fill')].map(f=>f.style.width);
+ bars.innerHTML=items.filter(i=>i[1]).map((it,k)=>`<div class="bar"><span>${esc(it[0]||'항목')}</span><div class="track"><div class="fill${it[1]>total?' over':''}" style="width:${intro?0:(prev[k]||'0%')}" data-w="${total?Math.min(100,it[1]/total*100):0}"></div></div><span class="num">${total?(it[1]/total*100).toFixed(0):0}%</span></div>`).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')))}
+$('#b-items').addEventListener('input',e=>{const t=e.target,i=+t.dataset.i;if(isNaN(i))return;if(t.dataset.k==='1'){const n=digits(t.value);items[i][1]=n;const p=t.value.length-t.selectionStart;t.value=n?comma(n):'';const q=Math.max(0,t.value.length-p);t.setSelectionRange(q,q)}else items[i][0]=t.value;rBudget(false)});
+$('#b-items').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){items.splice(+b.dataset.del,1);rItems()}});
+$('#b-add').addEventListener('click',()=>{items.push(['',0]);rItems();const ins=$('#b-items').querySelectorAll('input');ins[ins.length-2].focus()});
+bt.addEventListener('input',()=>rBudget(false));
+
+
+/* 공문서 교정 / 작성 */
+const KO='가나다라마바사아자차카타파하';
+const MKF=[n=>`${n}.`,n=>`${KO[n-1]||n}.`,n=>`${n})`,n=>`${KO[n-1]||n})`,n=>`(${n})`,n=>`(${KO[n-1]||n})`,n=>'①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮'[n-1]||`(${n})`,n=>'㉮㉯㉰㉱㉲㉳㉴㉵㉶㉷㉸㉹㉺㉻'[n-1]||`(${n})`];
+const MKRE=/^(\d{1,2}\.(?!\s*\d)|[가-하]\.|\d{1,2}\)|[가-하]\)|\(\d{1,2}\)|\([가-하]\)|[①-⑮]|[㉮-㉻])\s*/;
+const mkLevel=m=>/^\d+\.$/.test(m)?0:/^[가-하]\.$/.test(m)?1:/^\d+\)$/.test(m)?2:/^[가-하]\)$/.test(m)?3:/^\(\d+\)$/.test(m)?4:/^\([가-하]\)$/.test(m)?5:/^[①-⑮]$/.test(m)?6:7;
+const WD='일월화수목금토', A='\u0001', Z='\u0002';
+const FOOT=/^(기안자|검토자|결재권자|협조자|시행|접수|우\s*\d|전화|전송|홈페이지|공개|\(공개\)|비공개)/;
+function correct(src,opt){
+ const log=[],cnt={},bump=(k,from,to)=>{cnt[k]=(cnt[k]||0)+1;if(log.length<60)log.push([k,from,to])};
+ const R=(t,re,fn,k)=>t.replace(re,(...m)=>{const out=fn(...m);if(out!==m[0]){bump(k,m[0],out);return A+out+Z}return m[0]});
+ const years=new Set();
+ function inline(t,noYr){
+  const yrNow=noYr?0:opt.yr;
+  // 시간: 오전/오후, ~시 ~분 → 24시각
+  const hm=(ap,h,mi)=>{h=+h;if(ap==='오후'&&h<12)h+=12;if(ap==='오전'&&h===12)h=0;return `${String(h).padStart(2,'0')}:${String(+(mi||0)).padStart(2,'0')}`};
+  t=R(t,/(오전|오후)?\s*(\d{1,2})시\s*(?:(\d{1,2})분|반)?\s*[~∼-]\s*(오전|오후)?\s*(\d{1,2})시\s*(?:(\d{1,2})분|반)?/g,(m,a1,h1,m1,a2,h2,m2)=>`${hm(a1,h1,/반/.test(m.split(/[~∼-]/)[0])?30:m1)}~${hm(a2||a1,h2,/반/.test(m.split(/[~∼-]/)[1])?30:m2)}`,'시간');
+  t=R(t,/(오전|오후)\s*(\d{1,2})시\s*(?:(\d{1,2})분|(반))?|(?<![\d:])(\d{1,2})시\s*(?:(\d{1,2})분|(반))?(?!간|경|부터의|대)/g,(m,a,h,mi,ban,h2,mi2,ban2)=>a?hm(a,h,ban?30:mi):hm('',h2,ban2?30:mi2),'시간');
+  t=R(t,/(?<![\d:])(\d):(\d{2})(?!\d)/g,(m,h,mi)=>`0${h}:${mi}`,'시간');
+  // 날짜
+  t=R(t,/(\d{4})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})(?:\s*일|\.(?!\d))?(\s*\(([월화수목금토일])\))?/g,(m,y,mo,d,w,wd)=>{
+    let Y2=+y;if(!noYr)years.add(Y2);if(yrNow&&Y2<yrNow)Y2=yrNow;let o=`${Y2}. ${+mo}. ${+d}.`;
+    if(w){const real=WD[new Date(Y2,mo-1,d).getDay()];o+=`(${opt.wd?real:wd})`}
+    return o},'날짜');
+  t=R(t,/(?<![\d.])(\d{4})(년도?)(?![\d.])/g,(m,y,suf)=>{if(!noYr)years.add(+y);return yrNow&&+y<yrNow&&+y>1990?`${yrNow}${suf}`:m},'연도');
+  t=R(t,/(?<![\d.])(\d{1,2})월\s*(\d{1,2})일/g,(m,mo,d)=>`${+mo}. ${+d}.`,'날짜');
+  // 기간 물결표는 붙여 씀
+  t=R(t,/(\S)\s*[~∼]\s*(?=\S)/g,(m,c)=>`${c}~`,'물결표');
+  // 금액
+  if(opt.money)t=R(t,/(금\s*)?(\d{1,3}(?:,\d{3})+|\d+)\s*(천원|만원|원)(\s*\(\s*금?\s*[가-힣\s]+원?\s*\))?/g,(m,g,num,u,par)=>{let n=+num.replace(/,/g,'')*(u==='천원'?1e3:u==='만원'?1e4:1);if(n<1000||n>=1e16)return m;return `금${comma(n)}원(금${kr(n)}원)`},'금액');
+  // 쌍점: 앞은 붙이고 뒤는 한 칸
+  t=R(t,/(?<=[^\s\d])\s*:\s*(?=[^\s\d/])/g,()=>': ','쌍점');
+  t=R(t,/위호와/g,()=>'위 호와','띄어쓰기');
+  return t}
+ const raw=src.replace(/\r/g,'').split('\n'),out=[];let inAtt=false,att=[],lastBody=-1,foot=false,topCount=0;
+ for(let line of raw){
+  const tr=line.trim();
+  if(!tr){out.push({k:'blank'});continue}
+  if(foot||FOOT.test(tr)){foot=true;out.push({k:'foot',t:tr});continue}
+  let m;
+  if(m=tr.match(/^(수\s*신|제\s*목|\(\s*경\s*유\s*\))\s*[:：]?\s*(.*)$/)){const key=m[1].replace(/\s/g,'');const t=`${key}  ${m[2]}`;if(t!==tr)bump('수신·제목 줄',tr,t);out.push({k:'head',key,t:inline(m[2])});continue}
+  if(m=tr.match(/^붙\s*임\s*[:：]?\s*(.*)$/)){inAtt=true;att.push(m[1]);out.push({k:'attmark'});if(/^붙\s*임\s*[:：]|^붙\s+임/.test(tr))bump('붙임',tr.slice(0,6),'붙임  ');continue}
+  if(inAtt){att.push(tr);continue}
+  const body=tr.replace(/\s*끝\s*\.?\s*$/,'');
+  if(body!==tr&&body)bump('끝 표시','끝','(맨 끝으로 옮김)');
+  if(m=body.match(MKRE)){const mk=m[1].trim(),lv=mkLevel(mk),txt=body.slice(m[0].length);if(lv===0)topCount++;
+   const want='  '.repeat(lv)+mk+' '+txt;if(want!==line.replace(/\s+$/,'').replace(/\s*끝\s*\.?$/,''))bump('항목 들여쓰기',line.trim().slice(0,12)+'…',`${lv?lv*2+'칸 들여쓰기':'왼쪽 끝'}, 기호 뒤 한 칸`);
+   out.push({k:'item',lv,mk,t:inline(txt,/^관련/.test(txt))})}
+  else out.push({k:'text',t:inline(body,/^관련|^[가-하]\.\s*\S+-\d+/.test(body))});
+  lastBody=out.length-1}
+ // 붙임 정리
+ let attLines=[];
+ if(att.length){const items=att.map(a=>a.replace(/^\d{1,2}\.\s*/,'').trim()).filter(Boolean).map(a=>{let x=inline(a);if(!/\d+\s*부\.?$|각\s*\d+\s*부\.?$/.test(a)){bump('붙임 수량',a,a+' 1부.');x+=' '+A+'1부.'+Z}else x=x.replace(/(\d+)\s*부\.?$/,(m,n)=>m===`${n}부.`?m:(bump('붙임 수량',m,`${n}부.`),A+`${n}부.`+Z));return x});
+  attLines=items.length===1?[`붙임  ${items[0]}`]:items.map((x,i)=>`${i?'      ':'붙임  '}${i+1}. ${x}`)}
+ // 끝 표시
+ const endMark=`  ${A}끝.${Z}`;
+ if(attLines.length)attLines[attLines.length-1]+=endMark;else if(lastBody>=0)out[lastBody].t+=endMark;
+ cnt['끝 표시']=cnt['끝 표시']||1;
+ if(topCount===1)cnt['확인: 항목이 하나면 1. 을 쓰지 않아요']=1;
+ const oldYears=[...years].filter(y=>y<new Date().getFullYear());
+ return {out,attLines,cnt,log,oldYears}}
+function render(res){const {out,attLines}=res,mk=t=>esc(t).replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>'),strip=t=>t.replace(/[\u0001\u0002]/g,'');
+ const hs=[],ps=[],hh=[];let attDone=false;
+ const pushAtt=()=>{if(attDone)return;attDone=true;attLines.forEach(a=>{hs.push(`<div style="white-space:pre-wrap">${mk(a)}</div>`);ps.push(strip(a));hh.push(`<p>${esc(strip(a)).replace(/ /g,'&nbsp;')}</p>`)})};
+ for(const o of out){
+  if(o.k==='blank'){hs.push('<div></div>');ps.push('');hh.push('<p>&nbsp;</p>')}
+  else if(o.k==='head'){hs.push(`<div class="h${o.key==='제목'?' t':''}"><span>${o.key}</span><span>${mk(o.t)}</span></div>`);ps.push(`${o.key}  ${strip(o.t)}`);hh.push(`<p>${o.key}&nbsp;&nbsp;${esc(strip(o.t))}</p>`)}
+  else if(o.k==='item'){hs.push(`<div class="p" style="--lv:${o.lv}"><span>${esc(o.mk)}</span><span>${mk(o.t)}</span></div>`);ps.push('  '.repeat(o.lv)+o.mk+' '+strip(o.t));hh.push(`<p style="margin-left:${o.lv}em">${esc(o.mk)} ${esc(strip(o.t)).replace(/  /g,'&nbsp;&nbsp;')}</p>`)}
+  else if(o.k==='attmark')pushAtt();
+  else{hs.push(`<div>${mk(o.t)}</div>`);ps.push(strip(o.t||''));hh.push(`<p>${esc(strip(o.t||'')).replace(/  /g,'&nbsp;&nbsp;')}</p>`)}}
+ pushAtt();
+ $('#g-sheet').innerHTML=hs.join('');
+ const c=res.cnt;$('#g-fixes').innerHTML=Object.entries(c).map(([k,v])=>`<span>${esc(k)}${k.startsWith('확인')?'':` ${v}곳`}</span>`).join('');
+ $('#g-log').innerHTML=res.log.map(([k,f,t])=>`<li>${esc(k)}: <s>${esc(f)}</s> → <b>${esc(t)}</b></li>`).join('')||'<li>고칠 곳이 없어요.</li>';
+ return {plain:ps.join('\n').replace(/\n{3,}/g,'\n\n'),html:`<div style="font-family:'휴먼명조','바탕'">${hh.join('')}</div>`}}
+let gm='fix';
+function buildNew(){const lines=[`수신  ${$('#g-to').value.trim()||'내부결재'}`];if($('#g-via').value.trim())lines.push(`(경유)  ${$('#g-via').value.trim()}`);lines.push(`제목  ${$('#g-ti').value.trim()}`);
+ const parse=txt=>txt.split('\n').filter(l=>l.trim()).map(l=>{const sp=l.replace(/\t/g,'  ').match(/^ */)[0].length;let t=l.trim(),lv=Math.floor(sp/2);if(/^[-*•·○□]\s*/.test(t)){t=t.replace(/^[-*•·○□]\s*/,'');if(!sp)lv=1}const m=t.match(MKRE);if(m){t=t.slice(m[0].length);if(!sp)lv=mkLevel(m[1].trim())}return {t,lv:Math.min(lv,7)}});
+ const rel=parse($('#g-rel').value),items=[];
+ if(rel.length===1)items.push({lv:0,t:'관련: '+rel[0].t.replace(/\s+\(/,'(')});else if(rel.length){items.push({lv:0,t:'관련'});rel.forEach(r=>items.push({lv:1,t:r.t.replace(/\s+\(/,'(')}))}
+ parse($('#g-body').value).forEach(b=>items.push(b));
+ const c=[0,0,0,0,0,0,0,0];let prev=-1;const tops=items.filter(i=>i.lv===0).length;
+ items.forEach(it=>{if(it.lv>prev+1)it.lv=prev+1;c[it.lv]++;for(let k=it.lv+1;k<8;k++)c[k]=0;prev=it.lv;
+  let t=it.t;if(/다$/.test(t))t+='.';lines.push(tops===1&&it.lv===0&&items.length===1?t:'  '.repeat(it.lv)+MKF[it.lv](c[it.lv])+' '+t)});
+ const att=$('#g-att').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(att.length)lines.push('',`붙임  ${att[0]}`,...att.slice(1));
+ return lines.join('\n')}
+function buildDoc(){const yr=$('#g-yr').checked?new Date().getFullYear():0,opt={money:$('#g-fixm').checked,wd:$('#g-wd').checked,yr};
+ const src=gm==='fix'?$('#g-src').value:buildNew();const res=correct(src,opt);
+ const w=$('#g-yrw');if(gm==='fix'&&(res.oldYears.length||yr)){w.hidden=false;$('#g-yrl').textContent=`예전 연도(${res.oldYears.join(', ')||'이전'}년) 날짜를 ${new Date().getFullYear()}년으로 바꾸기 (요일도 다시 계산)`;if(res.oldYears.length&&!yr)res.cnt['확인: 예전 연도 날짜가 있어요']=1}else w.hidden=true;
+ return render(res)}
+document.querySelectorAll('[data-gm]').forEach(b=>b.addEventListener('click',()=>{gm=b.dataset.gm;document.querySelectorAll('[data-gm]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#gm-fix').hidden=gm!=='fix';$('#gm-new').hidden=gm!=='new';buildDoc()}));
+['g-src','g-yr','g-to','g-via','g-ti','g-rel','g-body','g-att','g-fixm','g-wd'].forEach(id=>{const e=$('#'+id);e.addEventListener('input',buildDoc);e.addEventListener('change',buildDoc)});
+$('#g-copy').addEventListener('click',()=>{const {plain,html}=buildDoc();
+ const done=()=>toast('복사했어요. 한글에서 Ctrl+V 하세요'),fail=()=>navigator.clipboard.writeText(plain).then(done,()=>toast('복사가 막혀 있어요. 미리보기를 드래그해 복사하세요'));
+ try{navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]).then(done,fail)}catch(e){fail()}});
+$('#g-plain').addEventListener('click',()=>{navigator.clipboard.writeText(buildDoc().plain).then(()=>toast('글자만 복사했어요'),()=>toast('복사가 막혀 있어요. 미리보기를 드래그해 복사하세요'))});
+buildDoc();
+
+
+/* ===== 새 도구 ===== */
+const won=n=>`${comma(Math.round(n))}원`;
+const kvh=rows=>rows.map(r=>`<div${r[2]?' class="sum"':''}><span>${esc(r[0])}${r[3]?`<small>${esc(r[3])}</small>`:''}</span><span>${esc(r[1])}</span></div>`).join('');
+const segOn=(attr,v)=>document.querySelectorAll(`[${attr}]`).forEach(b=>b.setAttribute('aria-pressed',b.getAttribute(attr)===v));
+// 부가세
+let vm='t';const vin=$('#v-in');money(vin);
+function rVat(){const n=digits(vin.value);let sup,tax,tot;if(vm==='t'){tot=n;tax=Math.floor(n/11);sup=n-tax}else{sup=n;tax=Math.floor(n/10);tot=sup+tax}
+ $('#v-lb').textContent=vm==='t'?'합계금액 (부가세 포함, 원)':'공급가액 (부가세 별도, 원)';$('#v-kr').textContent=n?`금${kr(n)}원`:'';
+ $('#v-big').textContent=n?(vm==='t'?`공급가액 ${won(sup)}`:`합계 ${won(tot)}`):'금액을 입력하세요';
+ $('#v-kv').innerHTML=n?kvh([['공급가액',won(sup)],['부가세 (10%)',won(tax)],['합계금액',won(tot),1]]):'';
+ $('#v-outs').innerHTML=n?out('공문서 형식 (합계)',`금${comma(tot)}원(금${kr(tot)}원, 부가세 포함)`):''}
+vin.addEventListener('input',rVat);document.querySelectorAll('[data-vm]').forEach(b=>b.addEventListener('click',()=>{vm=b.dataset.vm;segOn('data-vm',vm);rVat()}));
+// 강사료
+let fk='etc';const fin=$('#f-in');money(fin);const t10=x=>Math.floor(x/10)*10;
+function feeTax(g){if(fk==='etc'){const inc=g*0.4;if(inc<=50000)return {it:0,lt:0,inc};const it=t10(inc*0.2);return {it,lt:t10(it*0.1),inc}}
+ let it=t10(g*0.03);if(it<1000)it=0;return {it,lt:t10(it*0.1)}}
+function rFee(){const dir=$('#f-dir').value,n=digits(fin.value);let g=n;
+ if(dir==='n'&&n){g=Math.floor(n/(fk==='etc'?0.912:0.967));for(let i=0;i<5000;i++){const t=feeTax(g);if(g-t.it-t.lt>=n)break;g++}while(g>n){const t=feeTax(g-1);if(g-1-t.it-t.lt>=n)g--;else break}}
+ const t=feeTax(g),net=g-t.it-t.lt;
+ $('#f-lb').textContent=dir==='g'?'지급액 (원)':'받을 실수령액 (원)';
+ $('#f-note').textContent=fk==='etc'?'기타소득은 지급액의 60%를 필요경비로 빼고 남은 40%에 20%(지방소득세 별도 2%)를 매깁니다. 지급액 125,000원 이하면 세금이 없습니다.':'사업소득은 지급액의 3%(지방소득세 0.3% 별도)를 뗍니다. 소득세가 1,000원 미만이면 떼지 않습니다.';
+ $('#f-big').textContent=n?(dir==='g'?`실수령 ${won(net)}`:`지급액 ${won(g)}`):'금액을 입력하세요';
+ $('#f-kv').innerHTML=n?kvh([['지급액',won(g)],['소득세',`- ${won(t.it)}`,0,fk==='etc'?`과세 대상 ${won(t.inc)} × 20%`:'지급액 × 3%'],['지방소득세',`- ${won(t.lt)}`,0,'소득세 × 10%'],['실수령액',won(net),1]]):''}
+[fin,$('#f-dir')].forEach(e=>{e.addEventListener('input',rFee);e.addEventListener('change',rFee)});document.querySelectorAll('[data-fk]').forEach(b=>b.addEventListener('click',()=>{fk=b.dataset.fk;segOn('data-fk',fk);rFee()}));
+// 출장 여비
+let tk='out';['t-room','t-fare'].forEach(id=>money($('#'+id)));
+function rTrip(){let rows=[],tot=0;
+ if(tk==='out'){const d=digits($('#t-days').value),nn=Math.min(digits($('#t-nights').value),Math.max(0,d-1)),cap=+$('#t-area').value,room=digits($('#t-room').value),car=$('#t-car').checked,fare=car?0:digits($('#t-fare').value);
+  const day=(car?12500:25000)*d,food=25000*d,stay=Math.min(room,cap)*nn;tot=day+food+stay+fare;
+  rows=[['일비',won(day),0,`${car?'12,500':'25,000'}원 × ${d}일${car?' (공용차량 절반)':''}`],['식비',won(food),0,`25,000원 × ${d}일`],['숙박비',won(stay),0,`${comma(Math.min(room,cap))}원 × ${nn}박${room>cap?` (상한 ${comma(cap)}원 적용)`:''}`],['교통비',won(fare),0,car?'공용차량 이용으로 운임 없음':'실비']]}
+ else{const v=Math.max(0,+$('#t-hr').value-($('#t-car2').checked?10000:0));tot=v;rows=[['관내 출장비',won(v),0,$('#t-car2').checked?'공용차량 이용 1만원 감액':'']]}
+ rows.push(['합계',won(tot),1]);$('#t-big').textContent=`여비 ${won(tot)}`;$('#t-kv').innerHTML=kvh(rows)}
+document.querySelectorAll('#t-out input,#t-out select,#t-in input,#t-in select').forEach(e=>{e.addEventListener('input',rTrip);e.addEventListener('change',rTrip)});
+document.querySelectorAll('[data-tk]').forEach(b=>b.addEventListener('click',()=>{tk=b.dataset.tk;segOn('data-tk',tk);$('#t-out').hidden=tk!=='out';$('#t-in').hidden=tk!=='in';rTrip()}));
+// 초과근무
+const orate=$('#o-rate');money(orate);
+let ots=[[iso(plus(today,-2)),'09:00','13:00'],[iso(plus(today,-1)),'18:00','21:30'],[iso(today),'18:00','23:00']].map(r=>[...r,isOff(pd(r[0]))]);
+const mins=t=>{const [h,m]=(t||'0:0').split(':').map(Number);return h*60+(m||0)};
+function rOtRows(){$('#o-rows').innerHTML=ots.map((r,i)=>`<div class="ot"><input class="d" type="date" data-oi="${i}" data-ok="0" value="${r[0]}" aria-label="날짜"><button data-odel="${i}" aria-label="이 날짜 삭제">×</button><input type="time" data-oi="${i}" data-ok="1" value="${r[1]}" aria-label="시작 시각"><input type="time" data-oi="${i}" data-ok="2" value="${r[2]}" aria-label="종료 시각"><label class="chk"><input type="checkbox" data-oi="${i}" data-ok="3" ${r[3]?'checked':''}>휴일</label></div>`).join('');rOt()}
+function rOt(){const ded=+$('#o-ded').value,cap=+$('#o-cap').value;let sum=0;const rows=ots.map(r=>{let m=mins(r[2])-mins(r[1]);if(m<0)m+=1440;let a=Math.max(0,m-(r[3]?0:ded));if(cap)a=Math.min(a,cap);sum+=a;const d=r[0]?pd(r[0]):null;return [d?`${d.getMonth()+1}. ${d.getDate()}.(${W[d.getDay()]})${r[3]?' 휴일':''}`:'날짜',`${Math.floor(a/60)}시간 ${a%60}분`,0,`${r[1]}~${r[2]}${!r[3]&&ded?' · 1시간 공제':''}${cap&&m-(r[3]?0:ded)>cap?' · 상한 적용':''}`]});
+ const capM=57*60,ok=Math.min(sum,capM),rate=digits(orate.value);
+ rows.push(['인정 합계',`${Math.floor(ok/60)}시간 ${ok%60}분`,1,sum>capM?`월 57시간 상한 적용 (실제 ${Math.floor(sum/60)}시간 ${sum%60}분)`:'']);
+ if(rate)rows.push(['예상 수당',won(Math.floor(ok/60)*rate),0,'시간 단위로만 계산 (분은 버림)']);
+ $('#o-big').textContent=`${Math.floor(ok/60)}시간 ${ok%60}분 인정`;$('#o-kv').innerHTML=kvh(rows)}
+$('#o-rows').addEventListener('input',e=>{const t=e.target,i=+t.dataset.oi;if(isNaN(i))return;ots[i][+t.dataset.ok]=t.type==='checkbox'?t.checked:t.value;rOt()});
+$('#o-rows').addEventListener('change',e=>{const t=e.target,i=+t.dataset.oi;if(isNaN(i))return;ots[i][+t.dataset.ok]=t.type==='checkbox'?t.checked:t.value;if(t.dataset.ok==='0'&&t.value){ots[i][3]=isOff(pd(t.value));rOtRows();return}rOt()});
+$('#o-rows').addEventListener('click',e=>{const b=e.target.closest('[data-odel]');if(b){ots.splice(+b.dataset.odel,1);rOtRows()}});
+$('#o-add').addEventListener('click',()=>{ots.push([iso(today),'18:00','20:00',false]);rOtRows()});
+['o-ded','o-cap'].forEach(id=>$('#'+id).addEventListener('change',rOt));orate.addEventListener('input',rOt);
+// 증감률
+const num=v=>{const x=parseFloat(String(v).replace(/,/g,''));return isNaN(x)?null:x};
+const fmtN=x=>(+x.toFixed(2)).toLocaleString('ko-KR',{maximumFractionDigits:2});
+function rRate(){const a=num($('#r-a').value),b=num($('#r-b').value),u=$('#r-unit').value.trim(),cmp=$('#r-cmp').value;
+ if(a===null||b===null){$('#r-big').textContent='두 값을 입력하세요';$('#r-outs').innerHTML='';return}
+ const diff=b-a,up=diff>0?'증가':diff<0?'감소':'변동 없음';
+ if(a===0){$('#r-big').textContent=`${fmtN(diff)}${u} ${up}`;$('#r-outs').innerHTML=out('보고서 문장',`${cmp} ${fmtN(Math.abs(diff))}${u} ${up}`)+'<p class="note">이전 값이 0이면 증감률을 계산할 수 없어요.</p>';return}
+ const r=diff/Math.abs(a)*100;const pct=`${Math.abs(r).toFixed(1)}%`;
+ $('#r-big').textContent=diff?`${pct} ${up}`:'변동 없음';
+ const o=[out('보고서 문장',diff?`${cmp} ${fmtN(Math.abs(diff))}${u==='%'?'%p':u}(${pct}) ${up}`:`${cmp} 변동 없음`),out('괄호형',`${fmtN(b)}${u}(${cmp.replace(' 대비','')} ${diff>=0?'+':'△'}${fmtN(Math.abs(diff))}${u==='%'?'%p':u}, ${diff>=0?'+':'△'}${Math.abs(r).toFixed(1)}%)`)];
+ $('#r-outs').innerHTML=o.join('')+`<p class="note">감소는 공문서 관례대로 △로도 표시했어요. 계산: (${fmtN(b)} − ${fmtN(a)}) ÷ ${fmtN(Math.abs(a))} × 100</p>`}
+['r-a','r-b','r-unit','r-cmp'].forEach(id=>{$('#'+id).addEventListener('input',rRate);$('#'+id).addEventListener('change',rRate)});
+// 글자 수
+function rCount(){const t=$('#c-in').value,lim=digits($('#c-lim').value);const all=[...t.replace(/\r?\n/g,'')].length,ns=[...t.replace(/\s/g,'')].length,
+ b2=[...t].reduce((s,c)=>s+(c.charCodeAt(0)>127?2:1),0),b3=new TextEncoder().encode(t).length,words=t.trim()?t.trim().split(/\s+/).length:0,lines=t?t.split('\n').length:0;
+ $('#c-st').innerHTML=[[all,'공백 포함'],[ns,'공백 제외'],[words,'단어'],[lines,'줄'],[b2,'바이트 (한글 2)'],[b3,'바이트 (UTF-8)']].map(x=>`<div><b>${comma(x[0])}</b><span>${x[1]}</span></div>`).join('');
+ $('#c-bar').innerHTML=lim?`<div class="bar" style="grid-template-columns:minmax(0,1fr) 7em"><div class="track"><div class="fill${all>lim?' over':''}" style="width:${Math.min(100,all/lim*100)}%"></div></div><span class="num">${comma(all)} / ${comma(lim)}</span></div><p class="note">${all>lim?`${comma(all-lim)}자 넘었어요.`:`${comma(lim-all)}자 남았어요.`} (공백 포함 기준)</p>`:''}
+['c-in','c-lim'].forEach(id=>$('#'+id).addEventListener('input',rCount));
+rVat();rFee();rTrip();rOtRows();rRate();rCount();
+
+/* 미리보기 달력 그림 */
+$('#cal').innerHTML=Array.from({length:35},(_,i)=>{const x=104+(i%7)*28,y=44+Math.floor(i/7)*36;const ev=[2,3,9,16,23][[2,3,9,16,23].indexOf(i)]!==undefined;return `<rect x="${x}" y="${y}" width="26" height="34" rx="3" fill="var(--side)"/>${ev?`<rect x="${x+2}" y="${y+18}" width="22" height="6" rx="2" fill="${i===3?'#fbe1df':'#dbe7fb'}"/>`:''}`}).join('');
+
+/* 화면 전환: 분류 4개 + 분류 안 도구 */
+const GRP={amt:[['money','한글 금액'],['vat','부가세'],['fee','강사료 세금'],['budget','예산 비율']],day:[['date','날짜 계산'],['trip','출장 여비'],['ot','초과근무']],rep:[['rate','증감률'],['count','글자 수'],['doc','공문서 교정 <span class="beta">테스트 중</span>']],unit:[['unit','단위 환산']]};
+const VIEWS=Object.values(GRP).flat().map(x=>x[0]);
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'money';const g=Object.keys(GRP).find(k=>GRP[k].some(x=>x[0]===v));
+ VIEWS.forEach(k=>$('#v-'+k).hidden=k!==v);
+ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.grp===g)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('#subnav').innerHTML=GRP[g].length>1?GRP[g].map(([k,n])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${n}</a>`).join(''):'';
+ if(v==='budget')rItems()}
+window.addEventListener('hashchange',()=>{if(location.hash!=='#download')route()});route();rMoney();
+}
+</script></body></html>
