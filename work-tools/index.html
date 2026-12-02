@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>업무 도구 모음</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
 /* VOICE: 조용하고 정확한 사무용 도구. 공문서 옆에 펴 두는 계산표.
    IDEA: 결재 서류의 기입란. 입력은 왼쪽, 결과는 오른쪽에 크게, 바로 복사.
    PICTURE: 각 도구의 큰 결과 패널 (금액 한글, 환산값, 날짜, 도넛).
-   COLOUR and TYPE: PC 프로그램과 같은 흰 바탕, 먹색, 파랑 #1f5bc4 하나. Noto Sans KR.
+   COLOUR and TYPE: PC 프로그램과 같은 흰 바탕, 먹색, 파랑 #1f5bc4 하나. 맑은 고딕 (외부 글꼴 안 씀: 행정망에서 느려짐).
    LAYOUT: 상단 탭, 도구 2단(입력|결과), 광고 자리 2곳, 프로그램 다운로드 띠. 600px 아래 1단. */
 :root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#131313);--win:light-dark(#fff,#1d1d1d);--side:light-dark(#f7f6f3,#232323);--ink:light-dark(#37352f,#e6e4df);--mute:light-dark(#66655f,#a8a7a3);--line:light-dark(#e3e2df,#343434);--blue:light-dark(#1f5bc4,#6fa0f2);--sel:light-dark(#e7eefb,#26324a);--red:light-dark(#c13a35,#ee827d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
 a{color:var(--blue)}
 header{background:var(--win);border-bottom:1px solid var(--line)}
 .top{max-width:1240px;margin:auto;padding:14px max(4vw,16px) 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
@@ -25,7 +25,7 @@ main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 40px}
 textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--win);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;resize:vertical;line-height:1.6}
 textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:4px;padding:clamp(18px,4vw,40px) clamp(16px,4vw,44px);font:16px/1.75 "Noto Serif KR","Batang",serif;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.06);white-space:pre-wrap;overflow-wrap:anywhere;min-height:420px}
+.sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:4px;padding:clamp(18px,4vw,40px) clamp(16px,4vw,44px);font:16px/1.75 "휴먼명조","Batang","바탕","Noto Serif KR",serif;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.06);white-space:pre-wrap;overflow-wrap:anywhere;min-height:420px}
 .sheet .h{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px}
 .sheet .t{font-weight:700}
 .sheet hr{border:0;border-top:1px solid #999;margin:10px 0 14px}
@@ -61,7 +61,7 @@ textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
 .piece{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
 .piece h2{font-size:17px;margin:0 0 4px}
 .piece .hint{font-size:13px;color:var(--mute);margin:0 0 10px}
-.paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-height:72px;font-family:"Noto Serif KR","휴먼명조",serif;overflow-x:auto}
+.paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-height:72px;font-family:"휴먼명조","Batang","바탕","Noto Serif KR",serif;overflow-x:auto}
 .paper table{border-collapse:collapse}
 .pc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 textarea.sm{min-height:110px}
