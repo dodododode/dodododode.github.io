@@ -73,6 +73,9 @@ textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
 .drop{display:grid;place-items:center;text-align:center;min-height:110px;border:2px dashed var(--line);border-radius:10px;background:var(--side);color:var(--mute);font-weight:400;cursor:pointer;padding:12px;margin:0}
 .drop.on,.drop:hover{border-color:var(--blue);color:var(--blue)}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:2px solid var(--blue)}
 @media (max-width:760px){.two2,.trow{grid-template-columns:1fr}}
+.chk{border-top:1px solid var(--line);padding-top:10px}.chk>b{font-size:15px}.chk .cnt{display:inline-block;min-width:1.6em;text-align:center;background:var(--sel);color:var(--blue);border-radius:999px;font-size:12px;padding:1px 6px;margin-left:4px}
+.chk ul{margin:6px 0 0;padding-left:1.1em;display:grid;gap:6px;font-size:14px}.chk small{display:block;color:var(--mute);font-size:12.5px;word-break:break-all}
+.guide{margin-top:20px;background:var(--win);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.guide summary{cursor:pointer;font-weight:700;min-height:28px}.guide table{width:100%;margin:10px 0;font-size:14px;border-collapse:collapse}.guide td,.guide th{vertical-align:top}
 .pc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 textarea.sm{min-height:110px}
 .two{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
@@ -362,7 +365,7 @@ h1,h2,h3,.paper{word-break:keep-all}
  <section id="v-form" hidden>
   <h1>보고서 한글 파일 만들기</h1>
   <p class="lead">작년 문서를 올리고 새 제목만 적으면, 양식은 그대로 두고 제목·연도·요일을 바꾼 새 초안(.hwpx)을 만들어 드려요. 예전 문서가 없으면 제목만으로 틀과 예시 내용을 채워 드려요.</p>
-  <div class="seg" role="group" aria-label="만드는 방식" style="margin-bottom:16px"><button type="button" data-fm="old" aria-pressed="true">예전 문서로 만들기</button><button type="button" data-fm="new" aria-pressed="false">새로 쓰기</button></div>
+  <div class="seg" role="group" aria-label="만드는 방식" style="margin-bottom:16px"><button type="button" data-fm="old" aria-pressed="true">예전 문서로 만들기</button><button type="button" data-fm="new" aria-pressed="false">새로 쓰기</button><button type="button" data-fm="chk" aria-pressed="false">내기 전 점검</button></div>
   <div class="tool" id="fm-old">
    <div class="card">
     <label for="o-file">예전 문서 (.hwpx)</label>
@@ -372,13 +375,23 @@ h1,h2,h3,.paper{word-break:keep-all}
      <div class="f"><label for="o-new">새 제목</label><input id="o-new" placeholder="예: 2026년 교육활동 안전관리 계획"></div>
      <div class="two2 f"><div><label for="o-from">원래 연도</label><input id="o-from" inputmode="numeric"></div><div><label for="o-to">바꿀 연도</label><input id="o-to" inputmode="numeric"></div></div>
      <div class="f"><label class="lb"><input type="checkbox" id="o-wd" checked style="width:auto;min-height:0;margin-right:6px">날짜 옆 요일도 새 연도에 맞게 고치기</label>
-      <label class="lb"><input type="checkbox" id="o-ref" checked style="width:auto;min-height:0;margin-right:6px">'관련:' 근거 문서 줄의 연도는 그대로 두기</label></div>
+      <label class="lb"><input type="checkbox" id="o-ref" checked style="width:auto;min-height:0;margin-right:6px">'관련:' 근거 문서 줄의 연도는 그대로 두기</label>
+      <label class="lb"><input type="checkbox" id="o-mark" checked style="width:auto;min-height:0;margin-right:6px">날짜·시간·인원·금액을 <span style="color:#e00000;font-weight:700">빨간 글자</span>로 (고쳐야 할지 볼 곳)</label></div>
      <div class="pc"><button class="pri" id="o-dl">새 초안 받기 (.hwpx)</button></div>
     </div>
     <p class="note">파일은 이 컴퓨터 브라우저 안에서만 열고 고쳐요. 인터넷으로 보내지 않아요.</p>
    </div>
    <div class="res" aria-live="polite" id="o-res"><div class="out"><span class="k">이렇게 쓰세요</span><span>① 작년 같은 문서(.hwpx)를 올려요<br>② 새 제목과 연도를 확인해요<br>③ <b>새 초안 받기</b>를 눌러 한글에서 열고, 바뀐 내용만 고쳐 쓰면 돼요</span></div>
     <p class="note">.hwp 파일은 한글에서 <b>다른 이름으로 저장 → 파일 형식 'HWPX'</b>로 저장한 뒤 올려 주세요. 표·그림·글꼴 같은 양식은 원래 문서 그대로 남아요.</p></div>
+  </div>
+  <div class="tool" id="fm-chk" hidden>
+   <div class="card">
+    <label for="c-file">점검할 문서 (.hwpx)</label>
+    <label class="drop" id="c-drop"><input type="file" id="c-file" accept=".hwpx,.hwp"><span id="c-fname">여기를 눌러 파일을 고르거나 끌어다 놓으세요</span></label>
+    <p class="note">결재 올리기 전에 규칙으로 찾을 수 있는 실수를 모아 보여 줘요. 문서는 고치지 않고, 인터넷으로 보내지도 않아요.</p>
+    <ul class="rules"><li>날짜 표기(2026. 12. 6.)와 요일</li><li>시간 표기(09:00, 14:30)</li><li>표의 합계·소계가 맞는지</li><li>붙임·끝. 띄어쓰기</li><li>주민번호·휴대전화·이메일</li><li>채우지 않은 ○○</li></ul>
+   </div>
+   <div class="res" aria-live="polite" id="c-res"><div class="out"><span class="k">점검 결과</span><span>왼쪽에서 문서를 고르면 여기에 나와요.</span></div></div>
   </div>
   <div class="tool" id="fm-new" hidden>
    <div class="card">
@@ -405,8 +418,19 @@ h1,h2,h3,.paper{word-break:keep-all}
     <div class="pc"><button class="pri" id="f-dl">한글 파일 받기 (.hwpx)</button><button type="button" id="f-reset">예시로 되돌리기</button></div>
     <p class="note">글은 이 컴퓨터 브라우저에만 저장돼요. 인터넷으로 보내지 않아요. 한글 2014 이후 버전에서 열려요. 여백·글꼴·표 모양은 실제 기관 보고서 양식을 참고했어요.</p>
    </div>
-   <div><div class="paper docpv" id="f-pv" aria-label="미리보기"></div><p class="note">미리보기는 대략적인 모양이에요. 글꼴은 휴먼명조·HY헤드라인M·함초롬돋움으로 들어가요.</p></div>
+   <div><div class="paper docpv" id="f-pv" aria-label="미리보기"></div><div id="f-chk"></div><p class="note">미리보기는 대략적인 모양이에요. 글꼴은 휴먼명조·HY헤드라인M·함초롬돋움으로 들어가요.</p></div>
   </div>
+  <details class="guide"><summary>공문서 표기 한눈에 보기</summary>
+   <table class="lvx"><tr><th>구분</th><th>이렇게</th><th>이렇게 쓰지 않아요</th></tr>
+    <tr><td>날짜</td><td>2026. 12. 6.(일)</td><td>2026.12.6 · 2026. 12. 06.</td></tr>
+    <tr><td>기간</td><td>2026. 3. 2.(월)~12. 31.(목)</td><td>2026.3.2~12.31</td></tr>
+    <tr><td>시간</td><td>09:00, 14:30, 09:00~13:30</td><td>오전 9시, 2:30</td></tr>
+    <tr><td>금액</td><td>금113,560원(금일십일만삼천오백육십원)</td><td></td></tr>
+    <tr><td>붙임</td><td>붙임␣␣1. 계획서 1부.<br>␣␣␣␣␣2. 명단 1부.␣␣끝.</td><td>첨부, 별첨</td></tr>
+    <tr><td>항목 기호</td><td>1. → 가. → 1) → 가) → (1) → (가) → ① → ㉮<br>계획서는 Ⅰ → 1 → 가, □ → ○ → - → ·</td><td>단계 건너뛰기</td></tr>
+    <tr><td>쌍점</td><td>일시: 2026. 12. 10.(목) 15:00</td><td>일시 : …</td></tr></table>
+   <p class="note">␣는 빈칸 한 칸. 근거: 「행정업무의 운영 및 혁신에 관한 규정」 시행규칙 제2조, 행정안전부 「행정업무운영 편람」. 기관이 따로 정한 표기가 있으면 그것을 따르세요.<br>점검 항목과 표기 정리는 <a href="https://github.com/yoorrard/hangeul-gosu" target="_blank" rel="noopener">한글 고수</a>(MIT 라이선스, © 2026 유영재)를 참고했어요.</p>
+  </details>
  </section>
  <section id="v-count" hidden>
   <h1>글자 수 세기</h1>
@@ -740,7 +764,7 @@ const borderFill=([l,r,t,b,fill],i)=>`<hh:borderFill id="${i+1}" threeD="0" shad
 const header=()=>XH+`<hh:head ${NS} version="1.5" secCnt="1"><hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:refList>`+
  `<hh:fontfaces itemCnt="7">${LANGS.map(l=>`<hh:fontface lang="${l}" fontCnt="${FONTS.length}">${FONTS.map((f,i)=>`<hh:font id="${i}" face="${f}" type="TTF" isEmbedded="0"><hh:typeInfo familyType="${i===0?'FCAT_OLDSTYLE':'FCAT_GOTHIC'}" weight="6" proportion="4" contrast="0" strokeVariation="1" armStyle="1" letterform="1" midline="1" xHeight="1"/></hh:font>`).join('')}</hh:fontface>`).join('')}</hh:fontfaces>`+
  `<hh:borderFills itemCnt="${BF.length}">${BF.map(borderFill).join('')}</hh:borderFills>`+
- `<hh:charProperties itemCnt="${CH.length}">${CH.map(charPr).join('')}</hh:charProperties>`+
+ `<hh:charProperties itemCnt="${CH.length*2}">${CH.map(charPr).join('')}${CH.map((c,i)=>charPr([c[0],c[1],'#E00000',c[3],c[4]],CH.length+i)).join('')}</hh:charProperties>`+
  `<hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties>`+
  `<hh:paraProperties itemCnt="${PA.length}">${PA.map(paraPr).join('')}</hh:paraProperties>`+
  `<hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Normal" paraPrIDRef="0" charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles>`+
@@ -748,7 +772,10 @@ const header=()=>XH+`<hh:head ${NS} version="1.5" secCnt="1"><hh:beginNum page="
 
 /* 본문 */
 let pid=0,oid=0;
-const run=(c,t)=>`<hp:run charPrIDRef="${c}"><hp:t>${x(t)}</hp:t></hp:run>`;
+const run1=(c,t)=>`<hp:run charPrIDRef="${c}"><hp:t>${x(t)}</hp:t></hp:run>`;
+/* 아직 채우지 않은 ○○는 빨간 글자로 (확인할 곳) */
+const BLANK=/[○◯]+(?:\s?[.,]\s?[○◯]+)*[.]?|O{2,}/g;
+const run=(c,t)=>{t=String(t);if(!BLANK.test(t)){BLANK.lastIndex=0;return run1(c,t)}BLANK.lastIndex=0;let o='',l=0;for(const m of t.matchAll(BLANK)){if(m.index>l)o+=run1(c,t.slice(l,m.index));o+=run1(c+CH.length,m[0]);l=m.index+m[0].length}if(l<t.length)o+=run1(c,t.slice(l));return o};
 const para=(p,inner)=>`<hp:p id="${pid++}" paraPrIDRef="${p}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">${inner}</hp:p>`;
 /* rows: [[{t,c,p,bf}]], widths: 각 열 폭 */
 function table(rows,widths,heights,{head=0}={}){
@@ -785,7 +812,7 @@ function section(doc){
    else if(bs==='dark')t=table([[{t:` ${b.i}. ${b.text}`,c:C.dark,p:P.cellL,bf:6}]],[W],[2600]);
    else t=table([[{t:b.n,c:C.bandNo,p:P.center,bf:4},{t:b.text,c:C.band,p:P.cellL,bf:5}]],[2600,W-2600],[2400]);
    body+=tblPara(P.band,t);
-  }else if(b.type==='item'){body+=para(P.lv[b.lv],run(C.lv[b.lv],`${'□○-·'[b.lv]} ${b.text}`))}
+  }else if(b.type==='item'){body+=para(P.lv[b.lv],run1(C.lv[b.lv],`${'□○-·'[b.lv]} `)+run(C.lv[b.lv],b.text))}
   else if(b.type==='note'){body+=para(P.note,run(C.note,b.text))}
   else if(b.type==='box'){body+=tblPara(P.box,table([[{t:b.items.map(t=>'◇ '+t).join('\n'),c:C.box,p:P.boxL,bf:7}]],[W],[Math.max(2400,b.items.length*1600+800)]))}
   else if(b.type==='table'){
@@ -900,8 +927,15 @@ async function open(buf){const u=new Uint8Array(buf);if(isHwp(u))throw new Error
  const yc=yearsIn(all),yrs=Object.keys(yc).sort((a,b)=>yc[b]-yc[a]||b-a);
  return{files,secs,title,tparts:tps.map(p=>textOf(p).trim()),year:yrs[0]?+yrs[0]:null,years:yc}}
 /* 새 파일 만들기 */
-function make(o,{newTitle,from,to,weekday=true,skipRef=true}){
- const dec=new TextDecoder(),enc=new TextEncoder(),log={title:0,year:0,wd:0,skip:0};const ser=new XMLSerializer(),tdone={};
+function make(o,{newTitle,from,to,weekday=true,skipRef=true,mark=true}){
+ const dec=new TextDecoder(),enc=new TextEncoder(),log={title:0,year:0,wd:0,skip:0,mark:0};
+ // 빨간 글자 모양: 원래 글자 모양을 복사해 색만 빨강으로 (확인할 곳 표시)
+ const hi=o.files.findIndex(f=>f[0]==='Contents/header.xml'),hx=new DOMParser().parseFromString(dec.decode(o.files[hi][1]),'application/xml');
+ const cps=[...hx.getElementsByTagNameNS(HH,'charPr')],cpBox=cps.length?cps[0].parentNode:null;let nextId=Math.max(-1,...cps.map(c=>+c.getAttribute('id')))+1;const RED={};
+ const redOf=id=>{if(RED[id]!==undefined)return RED[id];const src=cps.find(c=>c.getAttribute('id')===id);if(!src||!cpBox)return null;
+  const c=src.cloneNode(true);c.setAttribute('id',String(nextId));c.setAttribute('textColor','#E00000');cpBox.appendChild(c);return RED[id]=String(nextId++)};
+ const MARK=/(?:20\d\d\s*\.\s*)?(?<![\d.])\d{1,2}\s*\.\s*\d{1,2}\s*\.(?:\s*\(\s*[일월화수목금토]\s*\))?|(?:20\d\d\s*년\s*)?\d{1,2}\s*월\s*\d{1,2}\s*일(?:\s*\(\s*[일월화수목금토]\s*\))?|(?<![\d:])\d{1,2}:\d\d(?:\s*~\s*\d{1,2}:\d\d)?|(?<![\d,])\d[\d,]*\s*(?:천원|백만원|원|명|개소|건|회)(?![가-힣])/g;
+ const skipP=new Set();const ser=new XMLSerializer(),tdone={};
  const files=o.files.map(([n,d])=>{
   if(!o.secs.includes(n))return[n,d];
   const x=new DOMParser().parseFromString(dec.decode(d),'application/xml');
@@ -911,7 +945,7 @@ function make(o,{newTitle,from,to,weekday=true,skipRef=true}){
    if(ti>=0&&!tdone[ti]){tdone[ti]=1;let first=true;for(const t of ts){const txt=[...t.childNodes].filter(c=>c.nodeType===3);
      txt.forEach((c,i)=>{c.nodeValue=ti===0&&first&&i===0?newTitle:''});if(txt.length)first=false}log.title++;changed=true}
    else if(from&&to&&from!==to){
-    if(skipRef&&/^\s*(관련|근거)\s*[:：)]?/.test(full)&&!/^\s*관련\s*(사항|부서)/.test(full)){log.skip++;continue}
+    if(skipRef&&/^\s*(관련|근거)\s*[:：)]?/.test(full)&&!/^\s*관련\s*(사항|부서)/.test(full)){log.skip++;skipP.add(p);continue}
     for(const t of ts)for(const c of t.childNodes){if(c.nodeType!==3)continue;let v=c.nodeValue;
      // 기준 연도와 앞뒤 1년을 같은 만큼 옮김 (예: 2025→2026이면 2024→2025, 2026→2027)
      const dY=to-from,near=y=>Math.abs(y-from)<=1;
@@ -921,13 +955,75 @@ function make(o,{newTitle,from,to,weekday=true,skipRef=true}){
       if(dt.getMonth()!==mo-1)return m;const nw=WD[dt.getDay()];if(nw!==w){log.wd++;return m.replace(/\(\s*[일월화수목금토]/,x=>x.replace(w,nw))}return m});
      if(v!==c.nodeValue){c.nodeValue=v;changed=true}}}
    if(changed)for(const l of [...p.childNodes].filter(c=>c.localName==='linesegarray'))p.removeChild(l)}
+  if(mark)for(const r of [...x.getElementsByTagNameNS(HP,'run')]){const p=r.parentNode;if(!p||skipP.has(p)||p.localName!=='p')continue;
+   const kids=[...r.childNodes].filter(c=>c.nodeType===1);if(!kids.length||kids.some(k=>k.localName!=='t'||[...k.childNodes].some(c=>c.nodeType!==3)))continue;
+   const txt=kids.map(k=>k.textContent).join('');MARK.lastIndex=0;if(!MARK.test(txt))continue;const red=redOf(r.getAttribute('charPrIDRef'));if(red===null)continue;
+   const seg=[];let last=0;MARK.lastIndex=0;for(const m of txt.matchAll(MARK)){if(m.index>last)seg.push([txt.slice(last,m.index),0]);seg.push([m[0],1]);last=m.index+m[0].length;log.mark++}if(last<txt.length)seg.push([txt.slice(last),0]);
+   for(const[t,isRed]of seg){const nr=r.cloneNode(false);if(isRed)nr.setAttribute('charPrIDRef',red);const nt=x.createElementNS(HP,kids[0].prefix?kids[0].prefix+':t':'t');nt.textContent=t;nr.appendChild(nt);p.insertBefore(nr,r)}
+   p.removeChild(r);for(const l of [...p.childNodes].filter(c=>c.localName==='linesegarray'))p.removeChild(l)}
   let s=ser.serializeToString(x);if(!s.startsWith('<?xml'))s=XH+s;return[n,enc.encode(s)]});
+ if(Object.keys(RED).length){cpBox.setAttribute('itemCnt',String(cpBox.getElementsByTagNameNS(HH,'charPr').length));let h=new XMLSerializer().serializeToString(hx);if(!h.startsWith('<?xml'))h=XH+h;files[hi]=['Contents/header.xml',enc.encode(h)]}
  // 미리보기 글·문서 제목 정보도 새 제목으로
  const fix=(n,f)=>{const i=files.findIndex(e=>e[0]===n);if(i>=0)files[i]=[n,enc.encode(f(dec.decode(files[i][1])))]};
  if(newTitle&&o.title){fix('Preview/PrvText.txt',s=>s.split(o.title).join(newTitle));}
  fix('Contents/content.hpf',s=>s.replace(/<opf:title>[^<]*<\/opf:title>|<opf:title\/>/,`<opf:title>${(newTitle||o.title).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</opf:title>`));
- return{bytes:HWPX.zip(files),log}}
-return{open,make}})();
+ return{bytes:HWPX.zip(files),files,log}}
+return{open,make,unzip}})();
+/* ===== 내기 전 점검: 규칙으로 찾을 수 있는 것만 (표기·요일·합계·붙임·개인정보·빈칸) =====
+   점검 항목과 공문서 표기 정리는 「한글 고수」(github.com/yoorrard/hangeul-gosu, MIT 라이선스, © 2026 유영재)를 참고했어요. */
+const CHECK=(()=>{
+const HP='http://www.hancom.co.kr/hwpml/2011/paragraph',WD='일월화수목금토';
+const ownTs=p=>[...p.getElementsByTagNameNS(HP,'t')].filter(t=>{let a=t.parentNode;while(a&&a!==p){if(a.localName==='p')return false;a=a.parentNode}return true});
+const textOf=p=>ownTs(p).map(t=>t.textContent).join('');
+const num=s=>{const v=String(s).replace(/[\s,]/g,'').replace(/(천원|백만원|원|명|건|회|개소|개|대|%)$/,'');return /^-?\d+(\.\d+)?$/.test(v)?Number(v):null};
+const cut=(s,i,n=34)=>{const a=Math.max(0,i-n/2);return (a>0?'…':'')+s.slice(a,a+n).trim()+(a+n<s.length?'…':'')};
+function read(files){const dec=new TextDecoder(),ps=[],tables=[];
+ for(const[n,d]of files){if(!/^Contents\/section\d+\.xml$/.test(n))continue;const x=new DOMParser().parseFromString(dec.decode(d),'application/xml');
+  for(const p of x.getElementsByTagNameNS(HP,'p')){const t=textOf(p);if(t.trim())ps.push(t)}
+  for(const tb of x.getElementsByTagNameNS(HP,'tbl')){const rows=[];for(const tr of [...tb.children].filter(e=>e.localName==='tr')){const row={};
+    for(const tc of [...tr.children].filter(e=>e.localName==='tc')){const a=[...tc.children].find(e=>e.localName==='cellAddr'),sl=[...tc.children].find(e=>e.localName==='subList');
+     if(!a||!sl)continue;row[+a.getAttribute('colAddr')]=[...sl.children].filter(e=>e.localName==='p').map(textOf).join(' ').trim()}
+    rows.push(row)}tables.push(rows)}}
+ return{ps,tables}}
+function run(files,{year=null,oldYear=null}={}){const{ps,tables}=read(files),out=[];const add=(k,msg,s)=>out.push({k,msg,s});
+ const all=ps.join('\n');if(!year){const c={};for(const m of all.matchAll(/(?<!\d)(20\d\d)(?=\s*[.년])/g))c[m[1]]=(c[m[1]]||0)+1;year=+(Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||new Date().getFullYear())}
+ const seen=new Set(),phones=[],mails=[];const once=(k,s)=>{const key=k+'|'+s;if(seen.has(key))return false;seen.add(key);return true};
+ for(const p of ps){let m;
+  // 날짜 표기: 2026. 12. 6. (온점 뒤 한 칸, 앞에 0 없이, 일 뒤 온점)
+  for(m of p.matchAll(/(?<![\d.])(20\d\d)(\s*)\.(\s*)(\d{1,2})(\s*)\.(\s*)(\d{1,2})(\.?)(?![\d])/g)){const[,y,s1,s2,mo,s3,s4,d,dot]=m;
+   if(s1||s2!==' '||s3||s4!==' '||/^0/.test(mo)||/^0/.test(d)||!dot){const good=`${y}. ${+mo}. ${+d}.`;if(once('date',m[0]))add('표기','날짜는 「'+good+'」처럼 써요',cut(p,m.index))}}
+  // 요일
+  for(m of p.matchAll(/(?:(20\d\d)\s*[.년]\s*)?(\d{1,2})\s*[.월]\s*(\d{1,2})\s*[.일]?\s*\(\s*([일월화수목금토])\s*\)/g)){const yy=m[1]?+m[1]:year,dt=new Date(yy,m[2]-1,m[3]);
+   if(dt.getMonth()===m[2]-1&&WD[dt.getDay()]!==m[4]&&once('wd',m[0]))add('요일',`${yy}년 ${+m[2]}월 ${+m[3]}일은 ${WD[dt.getDay()]}요일이에요`,cut(p,m.index))}
+  // 시간: 24시각제, 쌍점
+  for(m of p.matchAll(/(오전|오후)\s*\d{1,2}\s*시(\s*\d{1,2}\s*분)?|(?<![\d:])\d{1,2}\s*시\s*\d{1,2}\s*분/g))if(once('tm',m[0]))add('표기','시간은 「14:00」처럼 24시각제로 써요',cut(p,m.index));
+  for(m of p.matchAll(/(?<![\d:.])(\d):(\d\d)(?!\d)/g))if(once('tm1',m[0]))add('표기',`시간은 「0${m[1]}:${m[2]}」처럼 두 자리로 써요`,cut(p,m.index));
+  // 붙임·끝
+  if((m=p.match(/^\s*(첨부|별첨)\s*[:：]?\s/)))add('붙임',`「${m[1]}」 대신 「붙임」으로 써요`,cut(p,0));
+  if((m=p.match(/^\s*붙임(\s?)(?=\S)/))&&m[1].length<2&&!/^\s*붙임\s*\d+\s*$/.test(p))add('붙임','「붙임」 뒤는 두 칸 띄어요',cut(p,0));
+  if((m=p.match(/(\S)( ?)끝\.\s*$/))&&p.trim()!=='끝.'&&m[2].length<2)add('붙임','「끝.」 앞은 두 칸 띄어요',cut(p,p.length-20));
+  // 개인정보
+  for(m of p.matchAll(/(?<!\d)\d{6}\s*-\s*[1-4]\d{6}(?!\d)/g))add('개인정보','주민등록번호로 보여요',m[0].slice(0,8)+'*******');
+  for(m of p.matchAll(/(?<!\d)01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}(?!\d)/g))if(once('ph',m[0]))phones.push(m[0].replace(/\d{4}$/,'****'));
+  for(m of p.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g))if(once('em',m[0]))mails.push(m[0]);
+  // 비워 둔 곳
+  if(/[○◯]{2,}|[○◯][.,]\s?[○◯]|OO|ㅇㅇ/.test(p)&&once('blank',p))add('빈칸','아직 채우지 않은 ○○가 있어요',cut(p,p.search(/[○◯]{2,}|[○◯][.,]|OO|ㅇㅇ/)));
+  // 예전 연도가 남은 곳
+  if(oldYear&&new RegExp(`(?<!\\d)${oldYear}(?!\\d)`).test(p)&&!/^\s*(관련|근거)/.test(p)&&once('old',p))add('연도',`예전 연도 ${oldYear}가 남아 있어요`,cut(p,p.search(String(oldYear))));
+ }
+ if(phones.length)add('개인정보',`휴대전화 번호 ${phones.length}개가 있어요. 내보내도 되는지 확인하세요`,phones.slice(0,3).join(', ')+(phones.length>3?' …':''));
+ if(mails.length)add('개인정보',`이메일 주소 ${mails.length}개가 있어요. 내보내도 되는지 확인하세요`,mails.slice(0,3).join(', ')+(mails.length>3?' …':''));
+ if(!ps.some(p=>/끝\.\s*$/.test(p)))add('붙임','「끝.」 표시가 없어요 (공문이면 넣고, 계획서·보고서는 없어도 돼요)','');
+ // 표 합계
+ for(const rows of tables){if(rows.length<3)continue;
+  rows.forEach((row,ri)=>{const first=Object.keys(row).map(Number).sort((a,b)=>a-b)[0],lab=(row[first]||'').replace(/\s/g,'');
+   if(ri<2||!/^(합계|계|총계|소계|합)$/.test(lab))return;
+   let st=1;for(let k=ri-1;k>0;k--){const f=Object.keys(rows[k]).map(Number).sort((a,b)=>a-b)[0];if(/^(합계|계|총계|소계)$/.test((rows[k][f]||'').replace(/\s/g,''))){st=k+1;break}}
+   for(const c of Object.keys(row).map(Number)){if(c===first)continue;const sv=num(row[c]);if(sv===null)continue;
+    const vals=rows.slice(st,ri).map(r=>r[c]).filter(v=>v!==undefined&&v!=='');if(vals.length<2)continue;const ns=vals.map(num);if(ns.some(v=>v===null))continue;
+    const sum=Math.round(ns.reduce((a,b)=>a+b,0)*100)/100;if(Math.abs(sum-sv)>0.001)add('합계',`표의 「${lab}」 칸은 ${row[c]}, 위 칸을 더한 값은 ${sum.toLocaleString("ko-KR")}`,`${vals.slice(0,4).join(' + ')}${vals.length>4?' …':''}`)}})}
+ return out}
+return{run}})();
 /* ===== 제목만으로 틀과 예시 내용 만들기 ===== */
 const TEMPL=(()=>{
 const T={
@@ -1071,7 +1167,8 @@ const getDoc=()=>({title:$('#f-t').value.trim(),meta:$('#f-m').value.trim(),band
 function pv(){const d=getDoc(),GF="font-family:'함초롬돋움','맑은 고딕',sans-serif;",MG="font-family:'맑은 고딕',sans-serif;";
  let h=`<table width="100%" style="border-top:2px solid ${NAVY};border-bottom:2px solid ${NAVY};background:#dfe6f7;margin-bottom:4px"><tr><td align="center" style="${HF}font-size:20pt;padding:14px 6px;color:#111">${esc(d.title||'제목')}</td></tr></table>`;
  if(d.meta)h+=`<p style="${BF}text-align:right;font-size:13pt;margin:4px 0 0">${esc(d.meta)}</p>`;
- d.blocks.forEach(b=>{const t=esc(b.text||'');
+ const RB=v=>esc(v).replace(/([○◯]+(?:\s?[.,]\s?[○◯]+)*\.?|O{2,})/g,'<span style="color:#e00000">$1</span>');
+ d.blocks.forEach(b=>{const t=RB(b.text||'');
   if(b.type==='band'){h+=d.bandStyle==='line'?`<p style="${HF}font-size:16pt;border-bottom:2px solid ${NAVY};padding-bottom:3px;margin:18px 0 6px">${b.n}. ${t}</p>`:d.bandStyle==='plain'?`<p style="${HF}font-size:17pt;margin:18px 0 4px">${b.n}. ${t}</p>`:d.bandStyle==='dark'?`<p style="${MG}font-weight:bold;font-size:15pt;background:${NAVY};color:#fff;padding:5px 10px;margin:18px 0 6px">${b.i}. ${t}</p>`:
    `<table width="100%" style="margin:18px 0 6px;border:1px solid ${NAVY}"><tr><td width="44" align="center" style="background:${NAVY};color:#fff;${HF}font-size:16pt;padding:4px">${b.n}</td><td style="background:#dfe6f7;${HF}font-size:16pt;color:#111;padding:4px 8px">${t}</td></tr></table>`}
   else if(b.type==='item'){const F=[`${HF}font-size:16pt`,`${BF}font-size:15pt`,`${BF}font-size:15pt`,`${BF}font-size:14pt`][b.lv],ind=[0,1.1,2.1,2.8][b.lv];h+=`<p style="${F};margin:${[12,5,2,1][b.lv]}px 0 0 ${ind}em;padding-left:1.2em;text-indent:-1.2em;line-height:1.6;letter-spacing:-.02em">${'□○-·'[b.lv]} ${t}</p>`}
@@ -1085,7 +1182,7 @@ function pv(){const d=getDoc(),GF="font-family:'함초롬돋움','맑은 고딕'
  try{localStorage.setItem(FK,JSON.stringify(Object.fromEntries(Object.entries(IDS).map(([k,id])=>[k,$('#'+id).value]))))}catch(e){}}
 Object.values(IDS).forEach(id=>{$('#'+id).addEventListener('input',pv);$('#'+id).addEventListener('change',pv)});
 $('#f-dl').addEventListener('click',()=>{const d=getDoc();if(!d.title&&!d.blocks.length){toast('제목이나 본문을 먼저 적어 주세요');return}
- const bytes=HWPX.build(d),name=(d.title||'보고서').replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim().slice(0,80)+'.hwpx',blob=new Blob([bytes],{type:'application/hwp+zip'});
+ const bytes=HWPX.build(d);REMAKE.unzip(bytes.buffer).then(f=>{$('#f-chk').innerHTML='<div class="res" style="margin-top:12px">'+chkHtml(CHECK.run(f))+'</div>'}).catch(()=>{});const name=(d.title||'보고서').replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim().slice(0,80)+'.hwpx',blob=new Blob([bytes],{type:'application/hwp+zip'});
  if(navigator.msSaveOrOpenBlob){navigator.msSaveOrOpenBlob(blob,name);return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('한글 파일을 받았어요. 열어서 확인해 보세요')});
 $('#f-reset').addEventListener('click',()=>{for(const k in IDS)$('#'+IDS[k]).value=DEF[k];pv();toast('예시로 되돌렸어요')});
@@ -1106,7 +1203,17 @@ $('#f-tpl').addEventListener('click',()=>{const t=$('#f-t').value.trim();if(!t){
  if($('#f-x').value.trim()&&$('#f-x').value!==DEF.x&&!confirm('지금 본문을 지우고 예시 틀로 바꿀까요?'))return;
  const r=TEMPL.make(t);$('#f-x').value=r.body;$('#f-at').value=r.attach.join('\n');pv();toast('틀을 채웠어요. ○ 부분을 고쳐 쓰세요')});
 /* 방식 고르기 */
-function setFm(m){document.querySelectorAll('[data-fm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fm===m));$('#fm-old').hidden=m!=='old';$('#fm-new').hidden=m!=='new'}
+function setFm(m){document.querySelectorAll('[data-fm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fm===m));['old','new','chk'].forEach(k=>$('#fm-'+k).hidden=m!==k)}
+/* 점검 결과 그리기 */
+const KORD=['요일','합계','개인정보','빈칸','연도','표기','붙임'];
+function chkHtml(list,title='내기 전 점검'){if(!list.length)return `<div class="out"><span class="k">${title}</span><span><b>찾은 문제가 없어요.</b> 그래도 숫자와 이름은 한 번 더 눈으로 확인하세요.</span></div>`;
+ const g={};list.forEach(i=>(g[i.k]=g[i.k]||[]).push(i));
+ return `<div class="out"><span class="k">${title}</span><span><b>${list.length}곳</b>을 확인해 보세요.</span></div>`+KORD.filter(k=>g[k]).map(k=>`<div class="chk"><b>${k} <span class="cnt">${g[k].length}</span></b><ul>${g[k].slice(0,12).map(i=>`<li>${esc(i.msg)}${i.s?`<small>${esc(i.s)}</small>`:''}</li>`).join('')}${g[k].length>12?`<li class="note">… ${g[k].length-12}곳 더</li>`:''}</ul></div>`).join('')}
+async function chkFile(f){if(!f)return;$('#c-fname').textContent=f.name;let files;
+ try{const u=new Uint8Array(await f.arrayBuffer());if(u[0]===0xD0&&u[1]===0xCF)throw new Error('hwp');files=await REMAKE.unzip(u.buffer)}catch(e){$('#c-res').innerHTML=`<div class="out"><span class="k">열 수 없어요</span><span>${e.message==='hwp'?'옛 한글 파일(.hwp)이에요. 한글에서 「다른 이름으로 저장」→ 파일 형식 HWPX로 저장한 뒤 다시 올려 주세요.':'한글 파일(.hwpx)을 열지 못했어요.'}</span></div>`;return}
+ $('#c-res').innerHTML=chkHtml(CHECK.run(files))}
+$('#c-file').addEventListener('change',e=>chkFile(e.target.files[0]));
+{const z=$('#c-drop');['dragover','dragenter'].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.add('on')}));['dragleave','drop'].forEach(t=>z.addEventListener(t,()=>z.classList.remove('on')));z.addEventListener('drop',e=>{e.preventDefault();chkFile(e.dataTransfer.files[0])})}
 document.querySelectorAll('[data-fm]').forEach(b=>b.addEventListener('click',()=>setFm(b.dataset.fm)));
 /* 예전 문서로 만들기 */
 let OD=null;
@@ -1122,10 +1229,10 @@ const dz=$('#o-drop');['dragover','dragenter'].forEach(t=>dz.addEventListener(t,
 dz.addEventListener('drop',e=>{e.preventDefault();loadOld(e.dataTransfer.files[0])});
 $('#o-dl').addEventListener('click',()=>{if(!OD)return;const from=digits($('#o-from').value),to=digits($('#o-to').value),nt=$('#o-new').value.trim(),ot=$('#o-old').value.trim();
  if(ot!==OD.title){OD.title=ot;OD.tparts=[ot]}
- let r;try{r=REMAKE.make(OD,{newTitle:nt&&nt!==ot?nt:'',from,to,weekday:$('#o-wd').checked,skipRef:$('#o-ref').checked})}catch(e){toast('만들지 못했어요');return}
+ let r;try{r=REMAKE.make(OD,{newTitle:nt&&nt!==ot?nt:'',from,to,weekday:$('#o-wd').checked,skipRef:$('#o-ref').checked,mark:$('#o-mark').checked})}catch(e){toast('만들지 못했어요');return}
  const name=(nt||ot||'새 문서').replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim().slice(0,80)+'.hwpx',blob=new Blob([r.bytes],{type:'application/hwp+zip'});
  if(navigator.msSaveOrOpenBlob)navigator.msSaveOrOpenBlob(blob,name);else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
- const L=r.log;$('#o-res').innerHTML=`<div class="out"><span class="k">새 초안을 받았어요</span><span><b>${esc(name)}</b></span></div><div class="kv"><div><span>제목 바꿈</span><b>${L.title?'예':'아니요'}</b></div><div><span>연도 바꿈</span><b>${L.year}곳</b></div><div><span>요일 고침</span><b>${L.wd}곳</b></div>${L.skip?`<div><span>그대로 둔 '관련' 줄</span><b>${L.skip}줄</b></div>`:''}</div><p class="note">한글에서 열어 날짜·인원·예산처럼 해마다 바뀌는 내용을 확인해 고쳐 쓰세요.${L.title?'':' 제목은 문서에서 같은 글을 찾지 못해 그대로예요.'}</p>`;
+ const L=r.log;$('#o-res').innerHTML=`<div class="out"><span class="k">새 초안을 받았어요</span><span><b>${esc(name)}</b></span></div><div class="kv"><div><span>제목 바꿈</span><b>${L.title?'예':'아니요'}</b></div><div><span>연도 바꿈</span><b>${L.year}곳</b></div><div><span>요일 고침</span><b>${L.wd}곳</b></div>${L.skip?`<div><span>그대로 둔 '관련' 줄</span><b>${L.skip}줄</b></div>`:''}${L.mark?`<div><span>빨간 글자로 표시</span><b>${L.mark}곳</b></div>`:''}</div><p class="note">한글에서 열어 날짜·인원·예산처럼 해마다 바뀌는 내용을 확인해 고쳐 쓰세요.${L.title?'':' 제목은 문서에서 같은 글을 찾지 못해 그대로예요.'}${L.mark?' 빨간 글자는 확인한 뒤 검정으로 바꾸세요.':''}</p>`+chkHtml(CHECK.run(r.files,{year:to,oldYear:from}),'새 초안 점검');
  toast('새 초안을 받았어요')});
 }
 /* 화면 전환: 분류 4개 + 분류 안 도구 */
