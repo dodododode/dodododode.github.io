@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>크리스마스 네컷</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="커튼을 열고 들어오면 여덟 번 찍어 드려요. 마음에 드는 네 장으로 우리만의 사진을 만들어 보세요.">
+<meta name="description" content="커튼을 열고 배경지·스티커 고르고 여덟 번 찰칵. 마음에 드는 네 장으로 우리만의 사진을 만들어 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="크리스마스 네컷 사진관">
-<meta property="og:description" content="커튼을 열고 들어오면 여덟 번 찍어 드려요.">
+<meta property="og:description" content="커튼을 열고 배경지·스티커 고르고 여덟 번 찰칵.">
 <meta property="og:image" content="https://dodododode.github.io/xmas-booth/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,7 +16,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Playball&display=swap">
 <style>
 :root{color-scheme:light;--red:#9d1b2b;--deep:#5f0d19;--green:#1d4b3a;--cream:#f8edda;--paper:#fffaf0;--ink:#35110f;--soft:#76504a;--gold:#ffd27a;
 --serif:'Gowun Batang',AppleMyungjo,serif;--sans:'Gowun Dodum',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--pen:'Nanum Pen Script',cursive}
@@ -45,11 +45,16 @@ input,textarea{font:17px/1.6 var(--sans);color:var(--ink);background:var(--paper
 #home{position:relative;overflow:hidden;padding:0}
 #knit{position:absolute;inset:0;width:100%;height:100%}
 #booth{position:absolute;left:50%;transform:translateX(-50%);width:min(82vw,350px)}
-.frame{position:relative;padding:17px;border-radius:20px 20px 6px 6px;background:var(--deep);box-shadow:0 18px 40px #2a030a88}
+.frame{position:relative;padding:18px;border-radius:18px 18px 6px 6px;background:repeating-linear-gradient(91deg,#0000 0 5px,#3b1a0826 5px 6px,#0000 6px 13px,#fff2 13px 14px),linear-gradient(90deg,#8a5429,#b0743f 45%,#8f582c);box-shadow:0 18px 40px #2a030a88}
 .bulb{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff3cf;box-shadow:0 0 9px 2px #ffc65c;animation:tw 2.4s infinite alternate}
 .bulb:nth-child(odd){animation-delay:-1.2s}
 @keyframes tw{to{background:#ffd98f;box-shadow:0 0 4px 0 #ffb84a}}
-.door{position:relative;height:var(--dh,350px);overflow:hidden;background:linear-gradient(#fff2d3,#f3d6a4 64%,#d2a56c 64%,#b98a55)}
+.sign{background:linear-gradient(#fffaf0,#f3e3c6);color:#5a1a1a;border-radius:9px;text-align:center;font:33px/1.45 Playball,cursive;box-shadow:inset 0 0 0 2px #d3b283,0 3px 7px #3b1a0866;margin-bottom:11px}
+.inside{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;height:var(--dh,350px)}
+.sample{background:#fffaf0;padding:5px 5px 3px;display:grid;gap:4px;align-content:start;align-self:center;box-shadow:0 3px 8px #3b1a0877;transform:rotate(-1.5deg);width:calc((var(--dh,350px) - 58px)/3.05)}
+.sample svg,.guide svg{display:block;width:100%;height:auto}
+.sample i{font:19px/1.1 var(--pen);color:#8f1a29;text-align:center}
+.door{position:relative;height:100%;overflow:hidden;background:linear-gradient(#fff2d3,#f3d6a4 64%,#d2a56c 64%,#b98a55)}
 .half{position:absolute;top:0;width:51%;height:71%;z-index:2;transition:transform 1s cubic-bezier(.6,0,.2,1);filter:drop-shadow(0 7px 5px #3b05108a);
 background:linear-gradient(#0000 88%,#3f0610aa),repeating-linear-gradient(90deg,#6d0d1b 0,#c22a3b 9px,#d9485a 13px,#a51c2d 20px,#6d0d1b 27px)}
 .half::after{content:"";position:absolute;inset:auto 0 0;height:9px;background:repeating-linear-gradient(90deg,#e9bd62 0 4px,#b98426 4px 6px)}
@@ -62,7 +67,7 @@ background:linear-gradient(#0000 88%,#3f0610aa),repeating-linear-gradient(90deg,
 @keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
 #enter{position:absolute;z-index:4;left:50%;top:31%;transform:translate(-50%,-50%);background:var(--cream);color:var(--deep);white-space:nowrap;box-shadow:0 5px 0 #3b0510aa}
 .open #enter{opacity:0;transition:opacity .2s}
-.plate{padding:13px 10px 1px;text-align:center;color:var(--cream);line-height:1.45}
+.plate{padding:12px 10px 0;text-align:center;color:var(--cream);line-height:1.45}
 
 /* 카드 */
 #card{background:var(--green);display:grid;place-items:center}
@@ -72,16 +77,31 @@ background:linear-gradient(#0000 88%,#3f0610aa),repeating-linear-gradient(90deg,
 .letter .from{text-align:right}
 
 /* 촬영 */
+#shoot{background:#a51f30 var(--kred,none);background-size:20px;color:var(--cream)}
+#shoot .btn{background:var(--cream);color:var(--deep)}#shoot .btn.line{background:#5f0d19cc;color:var(--cream)}
+#shoot .soft,#tip{text-shadow:0 1px 3px #4a0811}
+#shoot .seg button{background:#5f0d19;box-shadow:none}#shoot .seg button[aria-pressed=true]{background:var(--cream);color:var(--deep)}
+#shoot .link{background:#5f0d1999;border-radius:22px;padding:9px 18px;text-decoration:none}
+#count{font:700 19px/1 var(--serif);background:var(--deep);padding:9px 16px;border-radius:18px}
+.device{background:linear-gradient(#fffdf8,#e9dcc6);padding:26px 13px 13px;border-radius:24px;box-shadow:0 12px 26px #3b0510aa;width:100%;position:relative}
+.device::before{content:"";position:absolute;top:9px;left:50%;width:9px;height:9px;margin-left:-13px;border-radius:50%;background:#23262e;box-shadow:17px 0 0 -1px #c4283a}
+.guide{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left}
+.guide>div:first-child{background:#fffaf0;padding:6px 6px 9px;box-shadow:0 5px 12px #3b0510aa;transform:rotate(-2deg)}
+#next{font-size:15px;opacity:.95}
+#deco,#pick{background:#efe4d3 var(--kcream,none);background-size:24px}
+#deco .panel,#pick .panel{background:#fffaf0ee;border-radius:18px;padding:20px 18px;width:100%}
+@media(min-width:760px){#shoot .col{max-width:880px;grid-template-columns:minmax(0,1fr) 220px;column-gap:34px;align-items:center}#shoot .col>*{grid-column:1/-1}#shoot .device{grid-column:1;justify-self:center;width:min(100%,calc((100vh - 330px)*1.33))}#shoot .guide{grid-column:2;grid-template-columns:1fr;text-align:center}#shoot .tray{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .view{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#2a0b0d;width:100%}
 .view video{width:100%;height:100%;object-fit:cover;display:block}
+.bw video,.bw .tray canvas{filter:grayscale(1) contrast(1.06)}.warm video,.warm .tray canvas{filter:sepia(.25) saturate(1.1)}
 .view video.mirror{transform:scaleX(-1)}
 #num{position:absolute;inset:0;display:grid;place-items:center;font:700 130px/1 var(--serif);color:#fff;text-shadow:0 3px 22px #000a;pointer-events:none}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
 #flash.on{animation:fl .5s}
 @keyframes fl{0%{opacity:1}100%{opacity:0}}
-#pose{min-height:2.7em;display:grid;place-items:center;font:700 25px/1.35 var(--serif);text-align:center}
+#pose{font:700 25px/1.35 var(--serif)}
 .tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
-.tray>*{aspect-ratio:4/3;border-radius:7px;background:#ead7bd;overflow:hidden;padding:0;position:relative}
+.tray>*{aspect-ratio:4/3;border-radius:7px;background:#5f0d19;box-shadow:inset 0 0 0 1.5px #ffffff38;overflow:hidden;padding:0;position:relative}
 .tray canvas{width:100%;height:100%;display:block}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{min-height:46px;padding:8px 17px;border-radius:23px;box-shadow:inset 0 0 0 1.5px #b9948a}
@@ -100,9 +120,9 @@ background:linear-gradient(#0000 88%,#3f0610aa),repeating-linear-gradient(90deg,
 /* 꾸미기 */
 #deco .col{max-width:920px;display:grid;gap:26px}
 .out{display:grid;justify-items:center;overflow:hidden;align-self:start}
-.slot{width:min(270px,72vw);height:13px;border-radius:7px;background:#4d1119;z-index:2;position:relative}
-#result{display:block;width:min(230px,60vw);margin-top:-6px;box-shadow:0 12px 26px #35110f55;-webkit-touch-callout:default}
-#result.wall{width:min(250px,64vw);border-radius:24px}
+.slot{width:min(330px,78vw);height:13px;border-radius:7px;background:#4d1119;z-index:2;position:relative}
+#result{display:block;width:min(300px,70vw);margin-top:-6px;box-shadow:0 12px 26px #35110f55;-webkit-touch-callout:default}
+#result.wall{border-radius:24px}
 #result.drop{animation:drop 1.9s cubic-bezier(.3,.1,.3,1)}
 @keyframes drop{from{transform:translateY(-101%)}to{transform:none}}
 .papers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
@@ -112,6 +132,11 @@ background:linear-gradient(#0000 88%,#3f0610aa),repeating-linear-gradient(90deg,
 .field{display:grid;gap:8px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px}
 .chk input{width:22px;height:22px;accent-color:var(--red)}
+#steps{position:sticky;top:0;z-index:8;display:flex;justify-content:center;gap:4px;padding:max(8px,env(safe-area-inset-top)) 8px 8px;background:#4d0b16;color:#f8edda99;font-size:14px}
+#steps span{padding:5px 11px;border-radius:14px;white-space:nowrap}#steps .on{background:var(--cream);color:var(--deep)}
+#goShoot{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:3;box-shadow:0 4px 14px #35110f66}
+#deco.before .after,#deco:not(.before) .pre{display:none}
+@media(max-width:759px){#deco.before{padding:16px 10px 26px}#deco.before .col{grid-template-columns:41vw minmax(0,1fr);gap:16px 10px}#deco.before .top{grid-column:1/-1}#deco.before .out{position:sticky;top:58px}#deco.before .slot{width:41vw}#deco.before #result{width:37vw}#deco.before .panel{padding:14px 12px;gap:13px}#deco.before .papers{grid-template-columns:repeat(3,minmax(0,1fr))}#deco.before .seg{gap:6px}#deco.before .seg button{padding:8px 13px}#deco.before h2{font-size:23px}}
 @media(min-width:760px){#deco .col{grid-template-columns:1fr 1fr;align-items:start}#deco .top{grid-column:1/-1}}
 
 #hold{position:fixed;inset:0;z-index:20;background:#240509f2;color:var(--cream);overflow:auto;padding:24px 18px;text-align:center}
@@ -122,18 +147,21 @@ background:linear-gradient(#0000 88%,#3f0610aa),repeating-linear-gradient(90deg,
 </head>
 <body>
 
+<nav id="steps" hidden aria-label="순서"><span data-s="deco0">꾸미기</span><span data-s="shoot">8포즈 촬영</span><span data-s="deco1">인화·저장</span></nav>
 <main>
 <section id="home" class="screen">
   <h1 class="sr">크리스마스 네컷 사진관</h1>
   <canvas id="knit" aria-hidden="true"></canvas>
   <div id="booth">
     <div class="frame" id="frame">
+      <div class="sign">Photobooth</div>
+      <div class="inside"><div class="sample" id="sample" aria-hidden="true"></div>
       <div class="door">
         <div class="rod"></div><div class="half l"></div><div class="half r"></div>
         <svg class="legs" viewBox="0 0 300 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="legs"></svg>
-        <button class="btn" id="enter">커튼 열기</button>
-      </div>
-      <p class="plate" id="plate">들어오면 여덟 번 찍어 드려요</p>
+        <button class="btn" id="enter">들어가기</button>
+      </div></div>
+      <p class="plate" id="plate">배경지·스티커 고르고 여덟 번 찰칵</p>
     </div>
   </div>
 </section>
@@ -147,8 +175,9 @@ background:linear-gradient(#0000 88%,#3f0610aa),repeating-linear-gradient(90deg,
 
 <section id="shoot" class="screen lit" hidden>
   <div class="col stack mid">
-    <div id="pose" aria-live="polite">카메라 앞에 앉아 볼까요?</div>
-    <div class="view"><video id="video" playsinline muted autoplay></video><div id="num"></div></div>
+    <div id="count">pose 1/8</div>
+    <div class="device"><div class="view"><video id="video" playsinline muted autoplay></video><div id="num"></div></div></div>
+    <div class="guide"><div id="guide" aria-hidden="true"></div><div><div id="pose" aria-live="polite"></div><p id="next" class="soft"></p></div></div>
     <div class="tray" id="tray"></div>
     <div id="ready" class="stack mid">
       <p id="tip">휴대폰을 세워 두면 손이 자유로워요. 여덟 번 이어서 찍어요.</p>
@@ -162,41 +191,46 @@ background:linear-gradient(#0000 88%,#3f0610aa),repeating-linear-gradient(90deg,
       <button class="btn" id="retry">카메라 다시 켜기</button>
       <button class="btn" id="ext" hidden>인터넷 앱으로 열기</button>
     </div>
-    <label class="link" style="cursor:pointer">앨범에서 사진 고르기<input id="files" type="file" accept="image/*" multiple class="sr"></label>
-    <p style="color:var(--soft);font-size:15px">사진은 이 기기 안에서만 만들어지고 어디에도 올라가지 않아요.</p>
+    <label class="link" style="cursor:pointer;position:relative">앨범에서 사진 고르기<input id="files" type="file" accept="image/*" multiple class="sr"></label>
+    <p class="soft" style="font-size:15px">사진은 이 기기 안에서만 만들어지고 어디에도 올라가지 않아요.</p>
   </div>
 </section>
 
 <section id="pick" class="screen lit" hidden>
-  <div class="col stack mid">
-    <h2>마음에 드는 네 장을 골라 주세요</h2>
+  <div class="col stack mid panel">
+    <h2>마음에 드는 네&nbsp;장을 골라 주세요</h2>
     <p>누른 순서대로 위에서부터 들어가요.</p>
     <div class="pick" id="grid"></div>
     <button class="btn" id="toDeco" disabled>네 장을 골라 주세요</button>
     <button class="link" id="again">처음부터 다시 찍기</button>
+    <button class="link" id="unpick">고르지 않고 돌아가기</button>
   </div>
 </section>
 
 <section id="deco" class="screen lit" hidden>
   <div class="col">
-    <h2 class="top" style="text-align:center">사진이 나왔어요</h2>
+    <h2 class="top" id="dTitle" style="text-align:center"></h2>
     <div class="out"><div class="slot"></div><img id="result" alt="완성된 네컷 사진"></div>
-    <div class="stack">
-      <div class="field"><span>모양</span><div class="seg" id="shape" role="group"><button data-v="strip">네컷 사진</button><button data-v="wall">휴대폰 배경화면</button></div></div>
+    <div class="stack panel">
+      <div class="field after" id="whichBox"><span>인화할 줄</span><div class="seg" id="which" role="group"><button data-v="1">1번 줄</button><button data-v="2">2번 줄</button><button data-v="both">두 줄 함께</button><button data-v="mine">직접 고르기</button></div></div>
+      <div class="field after"><span>크기</span><div class="seg" id="shape" role="group"><button data-v="story">스토리</button><button data-v="feed">피드</button><button data-v="wall">휴대폰 배경화면</button></div></div>
       <div class="field"><span>배경지</span><div class="papers" id="papers"></div></div>
       <div class="field"><span>사진 색</span><div class="seg" id="tone" role="group"><button data-v="bw">흑백</button><button data-v="color">컬러</button><button data-v="warm">따뜻하게</button></div></div>
-      <label class="field"><span>한 줄 글씨</span><input id="cap" maxlength="16" placeholder="16자까지 쓸 수 있어요" autocomplete="off"></label>
+      <div class="field"><span>스티커</span><div class="seg" id="deck" role="group"><button data-v="xmas">트리</button><button data-v="snow">눈사람</button><button data-v="heart">하트</button><button data-v="none">없음</button></div></div>
+      <label class="field"><span>한 줄 글씨</span><input id="cap" maxlength="16" placeholder="16자까지" autocomplete="off"></label>
       <label class="chk"><input type="checkbox" id="date" checked>오늘 날짜 넣기</label>
-      <button class="btn" id="save">사진 저장하기</button>
-      <div class="row"><button class="link" id="back">사진 다시 고르기</button><button class="link" id="again2">처음부터 다시 찍기</button></div>
+      <button class="btn pre" id="goShoot">이 틀로 사진 찍기</button><p class="pre" style="font-size:15px">찍은 뒤에도 다시 바꿀 수 있어요.</p>
+      <button class="btn after" id="save">사진 저장하기</button>
+      <div class="row after"><button class="link" id="again2">처음부터 다시 찍기</button></div>
     </div>
   </div>
 </section>
 
 <section id="make" class="screen lit" hidden>
   <div class="col stack">
-    <h2>카드를 넣은 선물 링크 만들기</h2>
-    <p>여기에 쓴 글은 커튼이 열리면 가장 먼저 보여요. 글은 링크 안에만 담기고 다른 곳에는 저장되지 않아요.</p>
+    <h2>사진관 링크에 카드 넣기</h2>
+    <p><a href="#" style="color:var(--red)">사진 찍는 화면 보기</a></p>
+    <p>안 써도 사진은 찍을 수 있어요. 여기에 쓴 글은 커튼이 열리면 가장 먼저 보여요. 글은 링크 안에만 담기고 다른 곳에는 저장되지 않아요.</p>
     <label class="field"><span>받는 사람</span><input id="mTo" maxlength="20" placeholder="사랑하는 여보에게" autocomplete="off"></label>
     <label class="field"><span>편지</span><textarea id="mMsg" maxlength="200" rows="6" placeholder="200자까지 쓸 수 있어요"></textarea></label>
     <label class="field"><span>보내는 사람</span><input id="mFrom" maxlength="20" placeholder="남편이" autocomplete="off"></label>
@@ -219,7 +253,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const press=(box,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
-const show=id=>{for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id;scrollTo(0,0)};
+let before=false;
+const show=id=>{for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id;const k=id==='deco'?(before?'deco0':'deco1'):id;$('steps').hidden=id==='home'||id==='make'||id==='card';for(const x of $('steps').children)x.classList.toggle('on',x.dataset.s===k||id==='pick'&&x.dataset.s==='deco1');scrollTo(0,0)};
 
 /* ---------- 뜨개 무늬 ---------- */
 const STAR=(()=>{const q=[[0,4],[1,4],[1,5],[2,4],[2,5],[2,6],[3,4],[3,5],[3,6],[4,6]],s=new Set;
@@ -247,7 +282,7 @@ function stitch(hex,w,h){const c=mk(Math.ceil(w),Math.ceil(h*1.5)),g=c.getContex
 // ctx에 (0,0)~(W,H)를 뜨개로 채움. pick(열,행)=0|1|2
 function knit(g,W,H,s,yarn,pick){const h=s*.84,sp=yarn.map(c=>stitch(c,s,h)),n=Math.ceil(W/s/2)+1;
   g.fillStyle=shade(yarn[0],-.5);g.fillRect(0,0,W,H);
-  for(let y=-1;y*h<H;y++)for(let x=-n;x<=n;x++)g.drawImage(sp[pick(x,y)],W/2+(x-.5)*s,y*h-h*.2)}
+  for(let y=-1;y*h-h*.2<H;y++)for(let x=-n;x<=n;x++)g.drawImage(sp[pick(x,y)],W/2+(x-.5)*s,y*h-h*.2)}
 
 /* ---------- 입구 ---------- */
 function drawHome(){const W=innerWidth,H=Math.max(innerHeight,620),d=Math.min(devicePixelRatio||1,3),c=$('knit');
@@ -260,7 +295,7 @@ function drawHome(){const W=innerWidth,H=Math.max(innerHeight,620),d=Math.min(de
     if(y<end){const a=y-top;if(a>=0&&a<11)return at(TITLE1,x-x1,a)?2:0;const b=a-14;return b>=0&&b<11&&at(TITLE2,x-x2,b)?2:0}
     return pat(x,y-end)});
   const t=end*h,avail=H-t-24;$('booth').style.top=t+'px';
-  $('booth').style.setProperty('--dh',Math.max(230,Math.min(410,avail-34-50))+'px');bulbs()}
+  $('booth').style.setProperty('--dh',Math.max(250,Math.min(390,avail-36-62-48))+'px');bulbs()}
 function bulbs(){const f=$('frame');f.querySelectorAll('.bulb').forEach(b=>b.remove());const w=f.clientWidth,h=f.clientHeight,o=[];
   const nx=Math.round(w/29),ny=Math.round(h/29);
   for(let i=1;i<nx;i++)o.push([i*w/nx,8.5]);
@@ -269,7 +304,7 @@ function bulbs(){const f=$('frame');f.querySelectorAll('.bulb').forEach(b=>b.rem
 { // 커튼 아래로 보이는 나란히 앉은 두 사람의 발
   const leg=(x,p,sock,str,shoe,f)=>`<g class="sw"><path d="M${x-11} -20h22v78h-22z" fill="${p}"/><path d="M${x-9} 56h18v46h-18z" fill="${sock}"/>${[62,74,86].map(y=>`<path d="M${x-9} ${y}h18v6h-18z" fill="${str}"/>`).join('')}<path d="M-10 94h20v14q18 1 19 17h-39z" transform="translate(${x} 0) scale(${f} 1)" fill="${shoe}"/></g>`;
   $('legs').innerHTML='<path d="M30 14h240v17H30z" fill="#7c4a22"/><path d="M42 31h13v113H42zM245 31h13v113h-13z" fill="#5f3617"/>'
-   +leg(96,'#33415e','#1f5140','#f7ead4','#4b2b18',-1)+leg(128,'#33415e','#1f5140','#f7ead4','#4b2b18',1)+leg(178,'#e9d8bd','#b02a3a','#f7ead4','#8d2433',-1)+leg(206,'#e9d8bd','#b02a3a','#f7ead4','#8d2433',1);
+   +leg(92,'#33415e','#1f5140','#f7ead4','#4b2b18',-1)+leg(128,'#33415e','#1f5140','#f7ead4','#4b2b18',1)+leg(178,'#e9d8bd','#b02a3a','#f7ead4','#8d2433',-1)+leg(206,'#e9d8bd','#b02a3a','#f7ead4','#8d2433',1);
 }
 /* ---------- 카드(링크 뒤 #c=에만 담김) ---------- */
 const SEP='\u0001';
@@ -279,11 +314,11 @@ let card=null;
 function route(){const h=location.hash;card=null;
   if(h==='#make'){stopCam();return show('make')}
   if(h.startsWith('#c='))try{const [to='',msg='',from='']=dec(h.slice(3)).split(SEP);if(to||msg||from)card={to:to.slice(0,20),msg:msg.slice(0,200),from:from.slice(0,20)}}catch{}
-  $('plate').textContent=card?'안에 카드가 한 장 놓여 있어요':'들어오면 여덟 번 찍어 드려요';
+  $('plate').textContent=card?'카드를 읽고 사진을 찍어요':'배경지·스티커 고르고 여덟 번 찰칵';
   if(card){$('cTo').textContent=card.to;$('cMsg').textContent=card.msg;$('cFrom').textContent=card.from}
   $('frame').classList.remove('open');show('home');drawHome()}
-$('enter').onclick=async()=>{unlock();$('frame').classList.add('open');await wait(calm?0:1050);if(card)show('card');else toShoot()};
-$('toShoot').onclick=()=>{unlock();toShoot()};
+$('enter').onclick=async()=>{unlock();$('frame').classList.add('open');await wait(calm?0:1050);if(card)show('card');else toStyle()};
+$('toShoot').onclick=()=>{unlock();toStyle()};
 
 const outside=()=>{const u=location.href;if(KAKAO)location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);};
 $('ext').onclick=outside;
@@ -294,8 +329,49 @@ function beep(f,len=.12,v=.12){if(!ac)return;const o=ac.createOscillator(),g=ac.
 function click(){beep(1568,.5,.13);beep(2093,.8,.1)}
 
 /* ---------- 촬영 ---------- */
-const POSES=['브이! 가볍게 한 장','산타처럼 호호호','루돌프 뿔 만들기','볼을 맞대고 찰칵','선물 받은 것처럼 깜짝','눈사람처럼 볼 빵빵','서로 마주 보기','제일 좋아하는 포즈로'];
 const N=8,PW=1200,PH=900;
+const POSES=['브이! 가볍게 한 장','산타처럼 호호호','루돌프 뿔 만들기','볼을 맞대고 찰칵','선물 받은 것처럼 깜짝','눈사람처럼 볼 빵빵','서로 마주 보기','제일 좋아하는 포즈'];
+/* 포즈 견본 그림: 산타 모자를 쓴 두 사람 */
+const hand=(x,y,t,rot=0)=>{const f=a=>`<path d="M0 0L${(Math.sin(a)*13).toFixed(1)} ${(-Math.cos(a)*13).toFixed(1)}"/>`;const A=t==='v'?[-.28,.28]:t==='o'?[-.75,-.36,0,.36,.95]:[];
+  return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 4L0 24" stroke="#77716d" stroke-width="13" stroke-linecap="round"/><g stroke="#f1ebe6" stroke-width="4.6" stroke-linecap="round">${A.map(f).join('')}</g><circle r="6.8" fill="#f1ebe6"/><path d="M-6 9H6" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`};
+function person(x,girl,o){const lx=(o.look||0)*6,ink='#1f1b1b',e=o.eye||'dot',puff=o.puff?5:0;
+  const eye=X=>e==='smile'?`<path d="M${X-4} 1q4-5 8 0" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`:e==='wide'?`<circle cx="${X}" cy="0" r="4.6" fill="#fff" stroke="${ink}" stroke-width="1.3"/><circle cx="${X}" cy="0" r="2.4" fill="${ink}"/>`:`<ellipse cx="${X}" cy="0" rx="2.5" ry="3.3" fill="${ink}"/><circle cx="${X+.9}" cy="-1.2" r=".9" fill="#fff"/>`;
+  const m={smile:`<path d="M-5 12q5 5 10 0" fill="none" stroke="${ink}" stroke-width="1.9" stroke-linecap="round"/>`,big:`<path d="M-8 10h16q-1 11-8 11t-8-11z" fill="${ink}"/><path d="M-4 18q4-4 8 0-4 4-8 0z" fill="#b9aaa7"/>`,o:`<ellipse cx="0" cy="15" rx="3.6" ry="5" fill="${ink}"/>`,puff:`<path d="M-2.5 13q2.5-2.5 5 0" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`}[o.mouth||'smile'];
+  return `<g transform="translate(${x} 84)"><path d="M-38 74q0-38 25-42h26q25 4 25 42z" fill="${girl?'#d9d2cc':'#4f4a4a'}"/><path d="M-12 31q12 9 24 0v7q-12 9-24 0z" fill="${girl?'#fff':'#6d6766'}"/>
+  <g transform="rotate(${o.tilt||0} 0 28)">${girl?`<path d="M-27-8q-7 34-4 50 12 6 15-6h32q3 12 15 6 3-16-4-50z" fill="#2b2626"/>`:''}<path d="M-7 22h14v14h-14z" fill="#d6ccc5"/>
+  <path d="M${-23-puff} 2q0-28 ${23+puff}-28t${23+puff} 28q0 25-${23+puff} 26t-${23+puff}-26z" fill="#f4eee9"/><circle cx="${-24-puff}" cy="4" r="${girl?0:4.5}" fill="#e3d9d2"/><circle cx="${24+puff}" cy="4" r="${girl?0:4.5}" fill="#e3d9d2"/>
+  <path d="${girl?'M-25 2q-2-30 25-30t25 30q-5-3-7-12-9 6-20 5-12 1-16-5-1 8-7 12z':'M-24-2q0-26 24-26t24 26q-4-4-5-11-15 5-24-1-9 4-13 2-2 7-6 10z'}" fill="${girl?'#2b2626':'#3a3433'}"/>
+  <g transform="translate(${lx} 4)"><ellipse cx="-14" cy="9" rx="5" ry="3" fill="#d3c2bd"/><ellipse cx="14" cy="9" rx="5" ry="3" fill="#d3c2bd"/>${eye(-9)}${eye(9)}${m}</g>
+  <path d="M-24-19q4-31 27-31 24 1 32 27-6 5-10-2-3-7-8-9l6 15z" fill="#7d7674"/><path d="M-23-19q23-10 46 0" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="33" cy="-20" r="6.6" fill="#fff"/></g></g>`}
+const P=[
+ [{tilt:-4},{tilt:4},[[28,98,'v',-14],[172,98,'v',14]]],
+ [{eye:'smile',mouth:'big',tilt:-5},{eye:'smile',mouth:'big',tilt:5},[[56,136,'f',60],[144,136,'f',-60]]],
+ [{eye:'smile'},{},[[40,40,'o',-25],[89,42,'o',18],[112,42,'o',-18],[161,40,'o',25]]],
+ [{eye:'smile',tilt:9,dx:10},{eye:'smile',tilt:-9,dx:-10},[]],
+ [{eye:'wide',mouth:'o'},{eye:'wide',mouth:'o'},[[37,104,'o',18],[92,106,'o',-18],[109,106,'o',18],[164,104,'o',-18]]],
+ [{mouth:'puff',puff:1},{mouth:'puff',puff:1,eye:'smile'},[]],
+ [{look:1.5,tilt:4},{look:-1.5,tilt:-4,eye:'smile'},[]],
+ [{eye:'smile',mouth:'big',tilt:-6},{mouth:'big',tilt:6},[[24,74,'o',-20],[176,74,'o',20]]]];
+const poseSVG=i=>{const [a,b,h]=P[i];return `<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#3d3939"/><path d="${Array.from({length:10},(_,k)=>`M${k*21+6} 0v150`).join('')}" stroke="#4d4848" stroke-width="8"/>${person(65+(a.dx||0),0,a)}${person(135+(b.dx||0),1,b)}${h.map(q=>hand(...q)).join('')}</svg>`};
+$('sample').innerHTML=[0,2,3,4].map(poseSVG).join('')+'<i>Merry Christmas</i>';
+// 견본 네컷과 스티커를 그림으로 준비
+const TINT={'#3d3939':'#7d1624','#4d4848':'#96202f','#d9d2cc':'#f0dcc0','#4f4a4a':'#1f5140','#6d6766':'#c23a48','#2b2626':'#3a2019','#3a3433':'#2c1a15','#7d7674':'#cf2f40','#f4eee9':'#fbdcc6','#d6ccc5':'#eec3a8','#e3d9d2':'#f4c9b0','#d3c2bd':'#f29a93','#f1ebe6':'#fbdcc6','#77716d':'#b8303f','#b9aaa7':'#e8707a'};
+const raster=(svg,w,h)=>new Promise(ok=>{const im=new Image;im.onload=()=>{const c=mk(w,h);c.getContext('2d').drawImage(im,0,0,w,h);ok(c)};im.onerror=()=>ok(null);im.src='data:image/svg+xml,'+encodeURIComponent(svg.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `))});
+const ol=(d,f)=>`<path d="${d}" fill="${f}" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>`,fl=(d,f)=>`<path d="${d}" fill="${f}"/>`,dot=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`;
+const treeD='M50 10L68 34H60L78 56H68L86 80H56V92H44V80H14L32 56H22L40 34H32Z',heartD='M50 86C8 56 10 20 32 18q13 0 18 14 5-14 18-14c22 2 24 38-18 68z',manD='M50 8a18 18 0 0 1 15 28q17 9 17 29a32 28 0 0 1-64 0q0-20 17-29A18 18 0 0 1 50 8z',giftD='M14 38h22q-12-20 2-22 9 0 12 13 3-13 12-13 14 2 2 22h22v14h-5v36H19V52h-5z';
+const ART={tree:ol(treeD,'#23694c')+fl(treeD,'#23694c')+fl('M44 80h12v12H44z','#7a4a25')+dot(50,30,4,'#ffd27a')+dot(41,50,4,'#e3485a')+dot(59,53,4,'#ffd27a')+dot(34,71,4,'#ffd27a')+dot(51,69,4,'#fff')+dot(67,72,4,'#e3485a')+fl('M50 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z','#ffc845'),
+ heart:ol(heartD,'#d3334a')+fl(heartD,'#d3334a')+'<path d="M26 38q1-9 9-10" fill="none" stroke="#ff9fab" stroke-width="6" stroke-linecap="round"/>',
+ pink:ol(heartD,'#f3a0ac')+fl(heartD,'#f3a0ac')+'<path d="M26 38q1-9 9-10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
+ man:ol(manD,'#dbe8f4')+fl(manD,'#f7fbff')+fl('M33 35q17 9 34 0l2 8q-7 4-12 4l3 17-10 1-3-17q-9 0-16-5z','#c92f42')+dot(44,23,2.6,'#2b2626')+dot(57,23,2.6,'#2b2626')+fl('M50 26l14 4-14 3z','#ef8a34')+dot(50,72,3,'#2b2626')+dot(50,83,3,'#2b2626')+fl('M34 12h32v5H34zM39-1h22v14H39z','#2b3f5e'),
+ gift:ol(giftD,'#c92f42')+fl(giftD,'#c92f42')+fl('M44 38h12v50H44zM14 38h72v4H14z','#ffd27a')+'<path d="M50 38q-20-2-15-16 10-3 15 16 5-19 15-16 5 14-15 16z" fill="none" stroke="#ffd27a" stroke-width="5"/>',
+ cane:'<path d="M36 90V36q0-20 18-20t18 20v6" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/><path d="M36 90V36q0-20 18-20t18 20v6" fill="none" stroke="#fbeee6" stroke-width="15" stroke-linecap="round"/><path d="M36 90V36q0-20 18-20t18 20v6" fill="none" stroke="#cf2f40" stroke-width="15" stroke-dasharray="9 10"/>',
+ flake:'<g stroke="#fff" stroke-width="15" stroke-linecap="round">'+[0,60,120].map(a=>`<path transform="rotate(${a} 50 50)" d="M50 12v76M38 20l12 11 12-11M38 80l12-11 12 11" fill="none"/>`).join('')+'</g><g stroke="#6b9fd0" stroke-width="6" stroke-linecap="round">'+[0,60,120].map(a=>`<path transform="rotate(${a} 50 50)" d="M50 12v76M38 20l12 11 12-11M38 80l12-11 12 11" fill="none"/>`).join('')+'</g>'};
+const DECKS={none:[],xmas:['tree','gift','cane','tree','gift'],snow:['man','flake','flake','man','flake'],heart:['heart','pink','pink','heart','pink']};
+const SPOT=[[1,.9,.14],[-1,1.9,-.16],[1,2.15,.12],[-1,3.75,-.1],[1,3.82,.16]];
+const samples=[],stick={};
+const ready=Promise.all([...POSES.map((_,i)=>{let v=poseSVG(i);v=v.replace(/#[0-9a-f]{6}/g,c=>TINT[c]||c);return raster(v,480,360).then(c=>samples[i]=c)}),...Object.keys(ART).map(k=>raster(`<svg viewBox="-8 -8 116 112">${ART[k]}</svg>`,260,251).then(c=>stick[k]=c))]);
+function guide(){const i=Math.min(shots.length,N-1);$('count').textContent=`pose ${i+1}/${N}`;$('guide').innerHTML=poseSVG(i);$('pose').textContent=POSES[i];$('next').textContent=i<N-1?`다음은 ${POSES[i+1]}`:'마지막 한 장이에요'}
+for(const [v,c,s] of [['--kred','red',10],['--kcream','cream',12]]){const t=mk(s*4,s*2*21);knit(t.getContext('2d'),t.width,t.height,s*2,[c==='red'?'#a51f30':'#f1e7d8'],()=>0);document.documentElement.style.setProperty(v,`url(${t.toDataURL()})`)}
 let shots=[],stream=null,face='user',secs=5,run=0,lock=null;
 const video=$('video');
 function tray(){$('tray').replaceChildren(...Array.from({length:N},(_,i)=>{const d=document.createElement('div');if(shots[i])d.append(thumb(shots[i]));return d}))}
@@ -312,18 +388,17 @@ async function openCam(){const me=++opening;stream&&stream.getTracks().forEach(t
     noCam(INAPP?'지금 열린 앱 안에서는 카메라를 켤 수 없어요. 인터넷 앱(사파리·크롬)에서 열면 바로 찍을 수 있어요.':e.name==='NotAllowedError'?'카메라 사용이 막혀 있어요. 주소창 옆 설정에서 카메라를 허용한 뒤 다시 켜 주세요.':e.name==='NotFoundError'?'이 기기에서 카메라를 찾지 못했어요. 앨범 사진으로도 만들 수 있어요.':'카메라를 켜지 못했어요. 다른 앱이 카메라를 쓰고 있다면 닫고 다시 켜 주세요.')}}
 function noCam(m){$('noCamMsg').textContent=m;$('noCam').hidden=false;$('ready').hidden=true;$('ext').hidden=!KAKAO}
 function toShoot(){show('shoot');idle();openCam()}
-function idle(){$('stop').hidden=true;$('ready').hidden=!$('noCam').hidden;$('num').textContent='';tray();$('tray').hidden=!shots.length;
-  $('pose').textContent=shots.length?`${shots.length}장 찍었어요`:'카메라 앞에 앉아 볼까요?';$('go').textContent=shots.length?'이어서 찍기':'촬영 시작'}
+function idle(){$('stop').hidden=true;$('ready').hidden=!$('noCam').hidden;$('num').textContent='';tray();$('tray').hidden=!shots.length;guide();$('go').textContent=shots.length?'이어서 찍기':'촬영 시작'}
 function halt(){run++;idle();try{lock&&lock.release()}catch{}lock=null}
 function grab(){const vw=video.videoWidth,vh=video.videoHeight;if(!vw)return null;const c=mk(PW,PH),g=c.getContext('2d'),k=Math.max(PW/vw,PH/vh);
   if(face==='user'){g.translate(PW,0);g.scale(-1,1)}g.drawImage(video,(PW-vw*k)/2,(PH-vh*k)/2,vw*k,vh*k);return c}
-$('go').onclick=async()=>{unlock();const me=++run;$('ready').hidden=true;$('stop').hidden=false;$('tray').hidden=false;
+$('go').onclick=async()=>{unlock();const me=++run;$('ready').hidden=true;$('stop').hidden=false;$('tray').hidden=false;scrollTo(0,0);
   try{lock=await navigator.wakeLock.request('screen')}catch{}
-  while(shots.length<N){$('pose').textContent=`${shots.length+1}번째, ${POSES[shots.length]}`;
+  while(shots.length<N){guide();
     for(let t=secs;t>0;t--){if(me!==run)return;$('num').textContent=t;if(t<=3)beep(880);await wait(1000)}
     if(me!==run)return;$('num').textContent='';const c=grab();if(!c){halt();return noCam('카메라 화면이 멈췄어요. 다시 켜 주세요.')}
     shots.push(c);click();$('flash').classList.remove('on');void $('flash').offsetWidth;$('flash').classList.add('on');tray();await wait(750)}
-  if(me!==run)return;halt();stopCam();toPick()};
+  if(me!==run)return;halt();stopCam();toDeco()};
 $('stop').onclick=halt;
 $('flip').onclick=()=>{face=face==='user'?'environment':'user';openCam()};
 $('retry').onclick=openCam;
@@ -332,7 +407,7 @@ document.addEventListener('visibilitychange',()=>{if($('shoot').hidden)return;if
 $('files').onchange=async e=>{const fs=[...e.target.files].slice(0,N);e.target.value='';if(!fs.length)return;halt();const got=[];
   for(const f of fs){const u=URL.createObjectURL(f);try{const im=new Image;im.src=u;await im.decode();const c=mk(PW,PH),k=Math.max(PW/im.naturalWidth,PH/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;c.getContext('2d').drawImage(im,(PW-w)/2,(PH-h)*(h>PH?.32:.5),w,h);got.push(c)}catch{}URL.revokeObjectURL(u)}
   shots=[...shots,...got].slice(-N);
-  if(shots.length>=4){stopCam();toPick()}else{idle();$('pose').textContent=`${shots.length}장 담았어요. 네 장부터 만들 수 있어요`}};
+  if(shots.length>=4){stopCam();toDeco()}else{idle();$('next').textContent=`${shots.length}장 담았어요. 네 장부터 만들 수 있어요`}};
 
 /* ---------- 고르기 ---------- */
 let sel=[];
@@ -341,11 +416,11 @@ function toPick(){sel=sel.filter(i=>i<shots.length);show('pick');
     b.onclick=()=>{const k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else if(sel.length<4)sel.push(i);marks()};return b}));marks()}
 function marks(){[...$('grid').children].forEach((b,i)=>{const k=sel.indexOf(i);b.setAttribute('aria-pressed',k>=0);b.lastChild.textContent=k>=0?k+1:''});
   const n=4-sel.length;$('toDeco').disabled=n>0;$('toDeco').textContent=n?(n===4?'네 장을 골라 주세요':`${n}장 더 골라 주세요`):'이 네 장으로 만들기'}
-const restart=()=>{shots=[];sel=[];toned.clear();toShoot()};
-$('again').onclick=$('again2').onclick=restart;$('back').onclick=toPick;
+const restart=()=>{S.which='1';shots=[];sel=[];toned.clear();toShoot()};
+$('again').onclick=$('again2').onclick=restart;
 
 /* ---------- 꾸미기 ---------- */
-const S={shape:'strip',paper:'red',tone:'bw'},toned=new Map;
+const S={deck:'xmas',which:'1',shape:'story',paper:'red',tone:'bw'},toned=new Map;
 const PAPERS=['red','cream','green','navy','candy','snow'],PNAME={red:'빨간 뜨개',cream:'크림 뜨개',green:'초록 뜨개',navy:'남색 뜨개',candy:'지팡이 사탕',snow:'눈 오는 밤'};
 function paper(g,W,H,name,u){ // u: 무늬 크기 단위
   if(YARN[name]){const Y=YARN[name];return knit(g,W,H,u,Y,name==='cream'?(x,y)=>{const v=pat(x,y);if(v!==1)return v;return 0}:pat)}
@@ -353,35 +428,43 @@ function paper(g,W,H,name,u){ // u: 무늬 크기 단위
   const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#142446');gr.addColorStop(1,'#33527f');g.fillStyle=gr;g.fillRect(0,0,W,H);
   let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;const n=W*H/(u*u*9);
   for(let i=0;i<n;i++){const x=R()*W,y=R()*H,z=u*(.12+R()*.42);g.fillStyle=`rgba(255,255,255,${.45+R()*.55})`;g.beginPath();g.arc(x,y,z,0,7);g.fill()}}
-function tone(i){const k=S.tone+i;if(toned.has(k))return toned.get(k);const src=shots[i];if(S.tone==='color')return src;
-  const c=mk(PW,PH),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0);const im=g.getImageData(0,0,PW,PH),d=im.data;
+function tone(i){const k=S.tone+i+before;if(toned.has(k))return toned.get(k);const src=(before?samples:shots)[i];if(S.tone==='color')return src;
+  const c=mk(src.width,src.height),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0);const im=g.getImageData(0,0,c.width,c.height),d=im.data;
   const lut=Uint8ClampedArray.from({length:256},(_,v)=>{const x=v/255;return 255*(x+.13*Math.sin((x-.5)*2*Math.PI)*.5+.035)});
   for(let p=0;p<d.length;p+=4){if(S.tone==='bw'){const v=lut[(d[p]*77+d[p+1]*150+d[p+2]*29)>>8];d[p]=v;d[p+1]=v;d[p+2]=v}else{d[p]=lut[d[p]]*1.04+6;d[p+1]=lut[d[p+1]]+1;d[p+2]=lut[d[p+2]]*.88}}
   g.putImageData(im,0,0);toned.set(k,c);return c}
 const today=()=>{const d=new Date;return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
-function strip(W,name){const m=W*.088,pw=W-m*2,ph=pw*.75,gap=W*.05,cap=$('cap').value.trim(),dt=$('date').checked,foot=cap||dt?W*(cap&&dt?.35:.25):m,H=Math.round(m+ph*4+gap*3+foot);
+function strip(W,ids){const m=W*.088,pw=W-m*2,ph=pw*.75,gap=W*.05,cap=$('cap').value.trim(),dt=$('date').checked,foot=cap||dt?W*(cap&&dt?.35:.25):m,H=Math.round(m+ph*4+gap*3+foot);
   const c=mk(W,H),g=c.getContext('2d');
-  if(name)paper(g,W,H,name,W/42);else{g.fillStyle='#fffaf0';g.fillRect(0,0,W,H)}
-  sel.forEach((i,k)=>{const y=m+k*(ph+gap),b=name?W*.012:0;g.fillStyle='#fffaf0';g.fillRect(m-b,y-b,pw+b*2,ph+b*2);g.drawImage(tone(i),m,y,pw,ph)});
+  g.fillStyle='#fffaf0';g.fillRect(0,0,W,H);
+  ids.forEach((i,k)=>g.drawImage(tone(i),m,m+k*(ph+gap),pw,ph));
+  const D=DECKS[S.deck],z=W*.2;D.forEach((n,k)=>{const im=stick[n],[px,py,a]=SPOT[k];if(!im)return;const yy=m+(ph+gap)*py;g.save();g.translate(px<0?m*.98:W-m*.98,yy);g.rotate(a);g.shadowColor='#0005';g.shadowBlur=W*.012;g.shadowOffsetY=W*.005;g.drawImage(im,-z/2,-z/2,z,z);g.restore()});
   if(cap||dt){const lh=foot-m*1.05,ly=H-foot+m*.42,mid=W/2;
-    if(name){g.fillStyle='#fffaf0';g.beginPath();g.rect(m-W*.012,ly,pw+W*.024,lh);g.fill();g.strokeStyle='#b02a3a';g.lineWidth=W*.004;g.setLineDash([W*.018,W*.012]);g.strokeRect(m+W*.008,ly+W*.02,pw-W*.016,lh-W*.04);g.setLineDash([])}
     g.textAlign='center';g.textBaseline='middle';
     if(cap){let z=W*.125;g.fillStyle='#8f1a29';do{g.font=`${z}px "Nanum Pen Script",cursive`;z*=.95}while(g.measureText(cap).width>pw*.9&&z>20);g.fillText(cap,mid,ly+lh*(dt?.4:.52))}
     if(dt){g.fillStyle='#4a2723';g.font=`${W*(cap?.062:.085)}px "Nanum Pen Script",cursive`;g.fillText(today(),mid,ly+lh*(cap?.76:.52))}}
   return c}
-function wall(){const W=1170,H=2532,c=mk(W,H),g=c.getContext('2d');paper(g,W,H,S.paper,W/40);
-  const s=strip(1000,null),h=1560,w=s.width*h/s.height,x=(W-w)/2,y=690;g.shadowColor='#0008';g.shadowBlur=50;g.shadowOffsetY=18;g.drawImage(s,x,y,w,h);return c}
+function compose(){const [W,H]={story:[1080,1920],feed:[1080,1350],wall:[1170,2532]}[S.shape],q=before?.6:1,c=mk(W*q,H*q),g=c.getContext('2d');g.scale(q,q);paper(g,W,H,S.paper,W/46);
+  const sets=before?[[0,2,4,3]]:S.which==='mine'?[sel]:S.which==='both'?[[0,1,2,3],[4,5,6,7]]:S.which==='2'?[[4,5,6,7]]:[[0,1,2,3]];
+  const ss=sets.map(x=>strip(before?450:900,x)),two=ss.length>1,box=S.shape==='wall'?[700,1620]:[H*.06,H*.88],gap=W*.045;
+  let h=box[1],w=ss[0].width*h/ss[0].height;const mx=two?(W*.9-gap)/2:W*.7;if(w>mx){h*=mx/w;w=mx}
+  const y=box[0]+(box[1]-h)/2,x0=(W-(w*ss.length+gap*(ss.length-1)))/2;
+  ss.forEach((s,k)=>{g.save();g.shadowColor='#0008';g.shadowBlur=36;g.shadowOffsetY=12;g.drawImage(s,x0+k*(w+gap),y,w,h);g.restore()});return c}
 let blob=null,url='',job=0;
 async function draw(drop){const me=++job;$('save').disabled=true;const t=$('cap').value+today();
-  await Promise.race([document.fonts.load('60px "Nanum Pen Script"',t).catch(()=>{}),wait(2500)]);await wait(0);if(me!==job||sel.length<4)return;
-  const c=S.shape==='wall'?wall():strip(1200,S.paper);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.93));if(me!==job||!b)return;
+  await Promise.race([document.fonts.load('60px "Nanum Pen Script"',t).catch(()=>{}),wait(2500)]);await wait(0);await ready;if(me!==job||!before&&shots.length<4)return;
+  const c=compose();const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.93));if(me!==job||!b)return;
   blob=b;const old=url;url=URL.createObjectURL(b);const im=$('result');im.classList.toggle('wall',S.shape==='wall');im.classList.remove('drop');im.src=url;if(drop){void im.offsetWidth;im.classList.add('drop')}
   setTimeout(()=>old&&URL.revokeObjectURL(old),3000);$('save').disabled=false}
 $('papers').append(...PAPERS.map(p=>{const b=document.createElement('button'),c=mk(150,150);paper(c.getContext('2d'),150,150,p,p in YARN?7:10);b.append(c);b.dataset.v=p;b.setAttribute('aria-label',PNAME[p]);b.onclick=()=>{S.paper=p;press($('papers'),p);draw()};return b}));
-for(const k of ['shape','tone'])$(k).onclick=e=>{const v=e.target.dataset.v;if(v){S[k]=v;press($(k),v);draw()}};
-press($('papers'),S.paper);press($('shape'),S.shape);press($('tone'),S.tone);
+for(const k of ['shape','tone','deck'])$(k).onclick=e=>{const v=e.target.dataset.v;if(v){S[k]=v;press($(k),v);if(k==='tone')$('shoot').className='screen '+v;draw()}};$('shoot').className='screen bw';
+press($('papers'),S.paper);press($('shape'),S.shape);press($('tone'),S.tone);press($('deck'),S.deck);
 let typing;$('cap').oninput=()=>{$('save').disabled=true;job++;clearTimeout(typing);typing=setTimeout(draw,350)};$('date').onchange=()=>draw();
-$('toDeco').onclick=()=>{$('result').removeAttribute('src');show('deco');draw(!calm)};
+function toStyle(){before=true;$('deco').className='screen before';$('dTitle').textContent='어떤 네컷으로 찍을까요?';$('result').removeAttribute('src');show('deco');draw(!calm)}
+$('goShoot').onclick=()=>{unlock();before=false;toShoot()};
+function toDeco(){before=false;$('deco').className='screen';$('dTitle').textContent='사진이 나왔어요';if(S.which!=='mine'&&shots.length<N||S.which==='mine'&&sel.length<4)S.which='1';for(const b of $('which').children)b.hidden=shots.length<N&&(b.dataset.v==='2'||b.dataset.v==='both');$('whichBox').hidden=shots.length<5;press($('which'),S.which);$('result').removeAttribute('src');show('deco');draw(!calm)}
+$('toDeco').onclick=()=>{S.which='mine';toDeco()};$('unpick').onclick=()=>{if(S.which==='mine')S.which='1';toDeco()};
+$('which').onclick=e=>{const v=e.target.dataset.v;if(!v)return;if(v==='mine')return toPick();S.which=v;press($('which'),v);draw()};
 $('save').onclick=async()=>{if(!blob)return;const name=(S.shape==='wall'?'christmas-wallpaper':'christmas-4cut')+'.jpg',f=new File([blob],name,{type:'image/jpeg'});
   if(!INAPP&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
   if(INAPP){const r=new FileReader;r.onload=()=>{$('holdImg').src=r.result;$('hold').hidden=false};return r.readAsDataURL(blob)}
